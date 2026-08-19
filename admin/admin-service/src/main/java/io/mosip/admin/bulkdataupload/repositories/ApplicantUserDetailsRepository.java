@@ -1,5 +1,6 @@
-package io.mosip.admin.bulkdataupload.entity;
+package io.mosip.admin.bulkdataupload.repositories;
 
+import io.mosip.admin.bulkdataupload.entity.ApplicantUserDetailsEntity;
 import io.mosip.kernel.core.dataaccess.spi.repository.BaseRepository;
 import org.springframework.stereotype.Repository;
 
