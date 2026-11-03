@@ -2,9 +2,9 @@ package io.mosip.masterdata;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration;
-import org.springframework.boot.autoconfigure.jdbc.DataSourceTransactionManagerAutoConfiguration;
-import org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration;
+import org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration;
+import org.springframework.boot.jdbc.autoconfigure.DataSourceTransactionManagerAutoConfiguration;
+import org.springframework.boot.hibernate.autoconfigure.HibernateJpaAutoConfiguration;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Import;
 
@@ -35,7 +35,7 @@ import io.mosip.masterdata.config.TestSecurityConfig;
 @SpringBootApplication(exclude = { DataSourceAutoConfiguration.class,
 		DataSourceTransactionManagerAutoConfiguration.class, HibernateJpaAutoConfiguration.class })
 @ComponentScan(basePackages = {"io.mosip.masterdata.*","io.mosip.kernel.core.datamapper.*",
-		"io.mosip.kernel.core.websub.*","io.mosip.kernel.idgenerator.*"
+		"io.mosip.kernel.core.websub.*","io.mosip.kernel.idgenerator.regcenterid.*","io.mosip.kernel.idgenerator.machineid.*"
 		,"io.mosip.kernel.websub.api.*","io.mosip.kernel.applicanttype.*","io.mosip.kernel.core.idgenerator.*"}
 )
 @Import(value = {TestConfig.class, TestSecurityConfig.class, MasterDataSourceConfig.class, RestClient.class,

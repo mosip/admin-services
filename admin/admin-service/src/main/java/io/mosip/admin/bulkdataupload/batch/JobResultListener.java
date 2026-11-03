@@ -3,13 +3,11 @@ package io.mosip.admin.bulkdataupload.batch;
 import io.mosip.admin.bulkdataupload.repositories.BulkUploadTranscationRepository;
 import io.mosip.admin.packetstatusupdater.util.AuditUtil;
 import io.mosip.admin.packetstatusupdater.util.EventEnum;
-import org.digibooster.spring.batch.security.listener.JobExecutionSecurityContextListener;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.batch.core.JobExecution;
-import org.springframework.batch.core.JobExecutionListener;
-import org.springframework.batch.core.StepExecution;
-import org.springframework.batch.item.file.FlatFileParseException;
+import org.springframework.batch.core.job.JobExecution;
+import org.springframework.batch.core.listener.JobExecutionListener;
+import org.springframework.batch.infrastructure.item.file.FlatFileParseException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -23,32 +21,23 @@ public class JobResultListener implements JobExecutionListener {
     private static final Logger logger = LoggerFactory.getLogger(JobResultListener.class);
     private static String STATUS_MESSAGE = " <br/> STATUS: %s, MESSAGE: %s";
     private AuditUtil auditUtil;
-    private JobExecutionSecurityContextListener jobExecutionSecurityContextListener;
     private BulkUploadTranscationRepository bulkUploadTranscationRepository;
     private static final String SECURITY_PARAM_NAME = "security-param";
     private static final ThreadLocal<Authentication> ORIGINAL_CONTEXT = new ThreadLocal<>();
 
     public JobResultListener(BulkUploadTranscationRepository bulkUploadTranscationRepository,
-                             AuditUtil auditUtil, JobExecutionSecurityContextListener jobExecutionSecurityContextListener) {
+                             AuditUtil auditUtil) {
         this.bulkUploadTranscationRepository = bulkUploadTranscationRepository;
         this.auditUtil = auditUtil;
-        this.jobExecutionSecurityContextListener = new JobExecutionSecurityContextListener();
     }
 
     @Override
     public void beforeJob(JobExecution jobExecution) {
         logger.info("Job started : {}", jobExecution.getJobParameters().getString("transactionId"));
-        this.jobExecutionSecurityContextListener.restoreContext(jobExecution);
 
         if(jobExecution.getStepExecutions().isEmpty()) {
             restoreContext(jobExecution);
         }
-        else {
-            for(StepExecution stepExecution : jobExecution.getStepExecutions()) {
-                this.jobExecutionSecurityContextListener.restoreContext(stepExecution.getJobExecution());
-            }
-        }
-        
     }
 
     @Override
@@ -82,7 +71,6 @@ public class JobResultListener implements JobExecutionListener {
             logger.error("Failed  to update job status {}", jobId, t);
         } finally {
             clearContext();
-            this.jobExecutionSecurityContextListener.clearContext(jobExecution);
         }
     }
 

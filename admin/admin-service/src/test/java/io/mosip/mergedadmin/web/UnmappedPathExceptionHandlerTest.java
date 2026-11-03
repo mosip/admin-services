@@ -113,7 +113,7 @@ public class UnmappedPathExceptionHandlerTest {
 	}
 
 	private static NoResourceFoundException exception(String path) {
-		return new NoResourceFoundException(HttpMethod.GET, path.substring(1));
+		return new NoResourceFoundException(HttpMethod.GET, path, path.substring(1));
 	}
 
 	private static ServiceModule adminModule(ObjectProvider<ApiExceptionHandler> exceptionHandler) {

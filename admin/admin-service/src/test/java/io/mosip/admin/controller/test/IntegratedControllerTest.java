@@ -28,9 +28,9 @@ import org.junit.runners.MethodSorters;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockMultipartFile;
@@ -58,7 +58,7 @@ public class IntegratedControllerTest {
 	@Autowired
 	public MockMvc mockMvc;
 
-	@MockBean
+	@MockitoBean
 	private PublisherClient<String, EventModel, HttpHeaders> publisher;
 
 	private ObjectMapper mapper;
@@ -69,7 +69,7 @@ public class IntegratedControllerTest {
 	@Autowired
 	private BulkDataService bulkDataService;
 
-	@MockBean
+	@MockitoBean
 	private AuditManagerProxyService proxyService;
 
 	private BulkDataResponseDto bulkDataResponseDto;
@@ -83,7 +83,7 @@ public class IntegratedControllerTest {
 
 	private AuditManagerRequestDto auditManagerRequestDto;
 
-	@MockBean
+	@MockitoBean
 	private BulkUploadTranscationRepository bulkDataOperation;
 
 	@Autowired

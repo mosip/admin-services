@@ -120,6 +120,8 @@ mvn clean install -Dmaven.javadoc.skip=true -Dgpg.skip=true
     - Click the Run button in your IDE, or
     - Run via command: `java -jar target/specific-service:<$version>.jar`
 
+    **Note**: To run admin-service unit tests from the IDE, run `mvn test-compile` in `admin/admin-service` first (and again after an IDE "Rebuild"), or set the IDE to delegate builds to Maven. The Maven build copies classes the tests need from `kernel-auth-adapter` into `target/test-classes`.
+
 5. Verify Swagger is accessible at: `http://localhost:8080/v1/admin/swagger-ui/index.html`
 
 ### Local Setup with Docker (Easy Setup for Demos)

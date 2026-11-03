@@ -6,7 +6,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.core.env.Environment;
 import org.springframework.http.*;
 import org.springframework.test.context.ContextConfiguration;
@@ -25,13 +25,13 @@ import static org.mockito.Mockito.*;
 @RunWith(SpringRunner.class)
 public class RestClientTest {
 
-    @MockBean
+    @MockitoBean
     private Environment environment;
 
     @Autowired
     private RestClient restClient;
 
-    @MockBean
+    @MockitoBean
     private RestTemplate restTemplate;
 
     @Test
@@ -52,20 +52,20 @@ public class RestClientTest {
     @Test
     public void postApi_withRetrieveApi_thenSuccess() throws Exception {
         when(environment.getProperty(any())).thenReturn("Property");
-        when(restTemplate.postForObject(any(), any(), any(), (Object[]) any()))
+        when(restTemplate.postForObject(any(), any(), any(), any(Object[].class)))
                 .thenReturn("Post For Object");
         ArrayList<String> pathsegments = new ArrayList<>();
 
         assertEquals("Post For Object", restClient.postApi(ApiName.RETRIEVE_IDENTITY_API, pathsegments,
                 "Query Param Name", "42", null, "Request Type", Object.class));
         verify(environment).getProperty(any());
-        verify(restTemplate).postForObject(any(), any(), any(), (Object[]) any());
+        verify(restTemplate).postForObject(any(), any(), any(), any(Object[].class));
     }
 
     @Test
     public void postApi_withLostRIDApi_thenSuccess() throws Exception {
         when(environment.getProperty(any())).thenReturn("Property");
-        when(restTemplate.postForObject(any(), any(), any(), (Object[]) any()))
+        when(restTemplate.postForObject(any(), any(), any(), any(Object[].class)))
                 .thenReturn("Post For Object");
 
         ArrayList<String> stringList = new ArrayList<>();
@@ -74,13 +74,13 @@ public class RestClientTest {
         assertEquals("Post For Object", restClient.postApi(ApiName.LOST_RID_API, stringList, "Query Param Name", "42",
                 null, "Request Type", Object.class));
         verify(environment).getProperty(any());
-        verify(restTemplate).postForObject(any(), any(), any(), (Object[]) any());
+        verify(restTemplate).postForObject(any(), any(), any(), any(Object[].class));
     }
 
     @Test
     public void postApi_withMediaType_thenSuccess() throws Exception {
         when(environment.getProperty(any())).thenReturn("Property");
-        when(restTemplate.postForObject(any(), any(), any(), (Object[]) any()))
+        when(restTemplate.postForObject(any(), any(), any(), any(Object[].class)))
                 .thenReturn("Post For Object");
         ArrayList<String> pathsegments = new ArrayList<>();
         MediaType mediaType = mock(MediaType.class);
@@ -88,13 +88,13 @@ public class RestClientTest {
         assertEquals("Post For Object", restClient.postApi(ApiName.LOST_RID_API, pathsegments, "Query Param Name", "42",
                 mediaType, "Request Type", Object.class));
         verify(environment).getProperty(any());
-        verify(restTemplate).postForObject(any(), any(), any(), (Object[]) any());
+        verify(restTemplate).postForObject(any(), any(), any(), any(Object[].class));
     }
 
     @Test
     public void postApi_withHttpEntity_thenSuccess() throws Exception {
         when(environment.getProperty(any())).thenReturn("Property");
-        when(restTemplate.postForObject(any(), any(), any(), (Object[]) any()))
+        when(restTemplate.postForObject(any(), any(), any(), any(Object[].class)))
                 .thenReturn("Post For Object");
         ArrayList<String> pathsegments = new ArrayList<>();
 
@@ -105,7 +105,7 @@ public class RestClientTest {
         assertEquals("Post For Object", restClient.postApi(ApiName.LOST_RID_API, pathsegments, "Query Param Name", "42",
                 null, httpEntity, Object.class));
         verify(environment).getProperty(any());
-        verify(restTemplate).postForObject(any(), any(), any(), (Object[]) any());
+        verify(restTemplate).postForObject(any(), any(), any(), any(Object[].class));
         verify(httpEntity).getBody();
         verify(httpEntity).getHeaders();
     }
@@ -113,21 +113,21 @@ public class RestClientTest {
     @Test
     public void postApi_onlyWithRequestType_thenSuccess() throws Exception {
         when(environment.getProperty(any())).thenReturn("Property");
-        when(restTemplate.postForObject(any(), any(), any(), (Object[]) any()))
+        when(restTemplate.postForObject(any(), any(), any(), any(Object[].class)))
                 .thenReturn("Post For Object");
         assertEquals("Post For Object", restClient.postApi(ApiName.LOST_RID_API, null, "Request Type", Object.class));
         verify(environment).getProperty(any());
-        verify(restTemplate).postForObject(any(), any(), any(), (Object[]) any());
+        verify(restTemplate).postForObject(any(), any(), any(), any(Object[].class));
     }
 
     @Test (expected = MasterDataServiceException.class)
     public void postApi_withoutPostForObject_returnErrorResponse() throws Exception {
         when(environment.getProperty(any())).thenReturn("Property");
-        when(restTemplate.postForObject(any(), any(), any(), (Object[]) any()))
+        when(restTemplate.postForObject(any(), any(), any(), any(Object[].class)))
                 .thenThrow(new MasterDataServiceException("An error occurred", "An error occurred"));
         restClient.postApi(ApiName.LOST_RID_API, null, "Request Type", Object.class);
         verify(environment).getProperty(any());
-        verify(restTemplate).postForObject(any(), any(), any(), (Object[]) any());
+        verify(restTemplate).postForObject(any(), any(), any(), any(Object[].class));
     }
 
     @Test
@@ -157,9 +157,9 @@ public class RestClientTest {
     @Test
     public void getApi_withHttpURL_thenSuccess() throws Exception {
         when(restTemplate.exchange(any(), any(), any(), (Class<Object>) any(),
-                (Object[]) any())).thenReturn(new ResponseEntity<>(HttpStatus.CONTINUE));
+                any(Object[].class))).thenReturn(new ResponseEntity<>(HttpStatus.CONTINUE));
         assertNull(restClient.getApi("https://dev.mosip.net", Object.class));
-        verify(restTemplate).exchange(any(), any(), any(), (Class<Object>) any(), (Object[]) any());
+        verify(restTemplate).exchange(any(), any(), any(), (Class<Object>) any(), any(Object[].class));
     }
 
 
@@ -183,9 +183,9 @@ public class RestClientTest {
         when(responseEntity.getBody())
                 .thenThrow(new MasterDataServiceException("An error occurred", "An error occurred"));
         when(restTemplate.exchange(any(), any(), any(), (Class<Object>) any(),
-                (Object[]) any())).thenReturn(responseEntity);
+                any(Object[].class))).thenReturn(responseEntity);
         restClient.getApi("https://dev.mosip.net/", Object.class);
-        verify(restTemplate).exchange(any(), any(), any(), (Class<Object>) any(), (Object[]) any());
+        verify(restTemplate).exchange(any(), any(), any(), (Class<Object>) any(), any(Object[].class));
         verify(responseEntity).getBody();
     }
 
@@ -201,7 +201,7 @@ public class RestClientTest {
     @Test
     public void setRequestHeader_withHttpURL_thenSuccess() throws Exception {
         when(environment.getProperty(any())).thenReturn("Property");
-        when(restTemplate.postForObject(any(), any(), any(), (Object[]) any()))
+        when(restTemplate.postForObject(any(), any(), any(), any(Object[].class)))
                 .thenReturn("Post For Object");
         ArrayList<String> pathsegments = new ArrayList<>();
         MediaType mediaType = mock(MediaType.class);
@@ -215,7 +215,7 @@ public class RestClientTest {
         assertEquals("Post For Object", restClient.postApi(ApiName.LOST_RID_API, pathsegments, "Query Param Name",
                 "42", mediaType, httpEntity, Object.class));
         verify(environment).getProperty(any());
-        verify(restTemplate).postForObject(any(), any(), any(), (Object[]) any());
+        verify(restTemplate).postForObject(any(), any(), any(), any(Object[].class));
         verify(httpEntity).getBody();
         verify(httpEntity).getHeaders();
     }

@@ -293,7 +293,7 @@ public class TemplateServiceImpl implements TemplateService {
 				if (template.getModuleId().equalsIgnoreCase(idAuthModuleId)) {
 					TemplateDto templateDto = MapperUtils.map(template, TemplateDto.class);
                     EventModel eventModel  =EventPublisherUtil.populateEventModel(templateDto, MasterDataConstant.PUBLISHER_ID, topic , "templates");
-					publisher.publishUpdate(topic, eventModel, MediaType.APPLICATION_JSON_UTF8_VALUE,
+					publisher.publishUpdate(topic, eventModel, MediaType.APPLICATION_JSON_VALUE,
 							null, hubURL);
 				}
 				idAndLanguageCodeID.setId(entity.getId());

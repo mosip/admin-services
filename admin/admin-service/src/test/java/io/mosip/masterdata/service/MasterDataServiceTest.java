@@ -35,13 +35,13 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.dao.DataRetrievalFailureException;
 import org.springframework.http.HttpHeaders;
-import org.springframework.orm.hibernate5.HibernateObjectRetrievalFailureException;
+import org.springframework.orm.ObjectRetrievalFailureException;
 import org.springframework.security.test.context.support.WithUserDetails;
 import org.springframework.test.context.junit4.SpringRunner;
 import org.springframework.test.util.ReflectionTestUtils;
@@ -75,7 +75,7 @@ import static org.mockito.Mockito.*;
 @AutoConfigureMockMvc
 public class MasterDataServiceTest {
 
-	@MockBean
+	@MockitoBean
 	private ApplicationRepository applicationRepository;
 
 	@Autowired
@@ -92,10 +92,10 @@ public class MasterDataServiceTest {
 
 	private RegistrationCenterMachineDeviceHistoryDto registrationCenterMachimeDeviceHistoryDto;
 	
-		@MockBean
+	@MockitoBean
 	private PublisherClient<String,EventModel,HttpHeaders> publisher;
 
-	@MockBean
+	@MockitoBean
 	BiometricAttributeRepository biometricAttributeRepository;
 
 	@Autowired
@@ -103,7 +103,7 @@ public class MasterDataServiceTest {
 
 	List<BiometricAttribute> biometricattributes = null;
 
-	@MockBean
+	@MockitoBean
 	private BiometricTypeRepository biometricTypeRepository;
 
 	@Autowired
@@ -113,7 +113,7 @@ public class MasterDataServiceTest {
 	private BiometricType biometricType2 = new BiometricType();
 
 	List<BiometricType> biometricTypeList = new ArrayList<>();
-	@MockBean
+	@MockitoBean
 	private LocationHierarchyRepository locationHierarchyRepository1;
 
 	@Autowired
@@ -133,18 +133,18 @@ public class MasterDataServiceTest {
 	private List<RegistrationCenter> registrationCenters = new ArrayList<RegistrationCenter>();
 	List<RegistrationCenterType> registrationCenterTypes = new ArrayList<RegistrationCenterType>();
 
-	@MockBean
+	@MockitoBean
 	private RegistrationCenterRepository registrationCenterRepository;
 	
-	@MockBean
+	@MockitoBean
 	private RegistrationCenterTypeRepository registrationCenterTypeRepository;
 
-	@MockBean
+	@MockitoBean
 	private BlocklistedWordsRepository wordsRepository;
 
 	List<BlocklistedWords> words;
 
-	@MockBean
+	@MockitoBean
 	DeviceSpecificationRepository deviceSpecificationRepository;
 
 	@Autowired
@@ -153,15 +153,15 @@ public class MasterDataServiceTest {
 	List<DeviceSpecification> deviceSpecifications = null;
 	List<DeviceSpecification> deviceSpecificationListWithDeviceTypeCode = null;
 
-	@MockBean
+	@MockitoBean
 	DocumentCategoryRepository documentCategoryRepository;
 
 	@Autowired
 	DocumentCategoryService documentCategoryService;
 
-	@MockBean
+	@MockitoBean
 	RegWorkingNonWorkingRepo regWorkingNonWorkingRepo;
-	@MockBean
+	@MockitoBean
 	private DaysOfWeekListRepo daysOfWeekRepo;
 
 	@Autowired
@@ -170,13 +170,13 @@ public class MasterDataServiceTest {
 	@Autowired
 	ExceptionalHolidayService exceptionalHolidayService;
 
-	@MockBean
+	@MockitoBean
 	ExceptionalHolidayRepository exceptionalHolidayRepository;
 	
-	@MockBean
+	@MockitoBean
 	private FilterColumnValidator filterColumnValidator;
 	
-	@MockBean
+	@MockitoBean
 	private MasterDataFilterHelper masterDataFilterHelper;
 
 	private DocumentCategory documentCategory1;
@@ -190,7 +190,7 @@ public class MasterDataServiceTest {
 	private RegistrationCenterDeviceHistoryService registrationCenterDeviceHistoryService;
 
 	private RegCenterMachineDeviceHistoryResponseDto regCenterMachineDeviceHistroyResponseDto;
-	@MockBean
+	@MockitoBean
 	private LanguageRepository languageRepository;
 
 	private List<Language> languages;
@@ -201,7 +201,7 @@ public class MasterDataServiceTest {
 	private LanguageDto hinDto;
 	private LanguageDto engDto;
 
-	@MockBean
+	@MockitoBean
 	LocationRepository locationHierarchyRepository;
 
 	@Autowired
@@ -213,7 +213,7 @@ public class MasterDataServiceTest {
 	@Autowired
 	LocationHierarchyService locationHierarchyLevelService;
 
-	@MockBean
+	@MockitoBean
 	private DeviceHistoryRepository deviceHistoryRepository;
 
 	List<Location> locationHierarchies = null;
@@ -235,10 +235,10 @@ public class MasterDataServiceTest {
 	RequestWrapper<LocationPutDto> requestLocationPutDto = null;
 	RequestWrapper<LocationPutDto> requestLocationPutDto1 = null;
 
-	@MockBean
+	@MockitoBean
 	private TemplateRepository templateRepository;
 
-	@MockBean
+	@MockitoBean
 	private TemplateFileFormatRepository templateFileFormatRepository;
 
 	@Autowired
@@ -258,16 +258,16 @@ public class MasterDataServiceTest {
 
 	private TemplateResponseDto templateResponseDto;
 	
-	@MockBean
+	@MockitoBean
 	private DynamicFieldRepository dynamicFieldRepository;
 	
 	@Autowired
 	private DynamicFieldService dynamicFieldService;
 
-	@MockBean
+	@MockitoBean
 	DocumentTypeRepository documentTypeRepository;
 	
-	@MockBean
+	@MockitoBean
 	DeviceRepository deviceRepository;
 
 	@Autowired
@@ -282,13 +282,13 @@ public class MasterDataServiceTest {
 	List<DynamicField> dynamicFields = null;
 	
 	// -----------------------------DeviceType-------------------------------------------------
-	@MockBean
+	@MockitoBean
 	private DeviceTypeRepository deviceTypeRepository;
 
-	@MockBean
+	@MockitoBean
 	private MetaDataUtils metaUtils;
 	
-	@MockBean
+	@MockitoBean
 	MasterdataCreationUtil masterdataCreationUtil;
 
 	// -----------------------------DeviceSpecification----------------------------------
@@ -309,10 +309,10 @@ public class MasterDataServiceTest {
 	@Autowired
 	RegistrationCenterValidator registrationCenterValidator;
 
-	@MockBean
+	@MockitoBean
 	ZoneUserRepository zoneUserRepository;
 
-	@MockBean
+	@MockitoBean
 	ZoneRepository zoneRepository;
 
 	@Before
@@ -773,10 +773,10 @@ public class MasterDataServiceTest {
 	RegCenterPostReqDto registrationCenterDto7 = null;
 	RegCenterPostReqDto registrationCenterDto8 = null;
 
-	@MockBean
+	@MockitoBean
 	ZoneUtils zoneUtils;
 
-	@MockBean
+	@MockitoBean
 	private AuditUtil auditUtil;
 
 	List<Zone> zones = null;
@@ -1870,7 +1870,7 @@ public class MasterDataServiceTest {
 	@Test(expected = MasterDataServiceException.class)
 	public void testLanguageFetchException() {
 		Mockito.when(languageRepository.findAllByIsDeletedFalseOrIsDeletedIsNull())
-				.thenThrow(HibernateObjectRetrievalFailureException.class);
+				.thenThrow(ObjectRetrievalFailureException.class);
 		languageService.getAllLaguages();
 	}
 

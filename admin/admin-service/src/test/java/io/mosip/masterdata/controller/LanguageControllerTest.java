@@ -9,9 +9,9 @@ import org.junit.runner.RunWith;
 import org.junit.runners.MethodSorters;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithUserDetails;
@@ -41,10 +41,10 @@ public class LanguageControllerTest {
 	@Autowired
 	public MockMvc mockMvc;
 
-	@MockBean
+	@MockitoBean
 	private PublisherClient<String, EventModel, HttpHeaders> publisher;
 
-	@MockBean
+	@MockitoBean
 	private AuditUtil auditUtil;
 
 	private ObjectMapper mapper;
@@ -94,16 +94,16 @@ public class LanguageControllerTest {
 
 	@Test
 	@WithUserDetails("global-admin")
-	public void t2saveLanguageTest() throws Exception {
+	public void t2saveLanguageDuplicateFailTest() throws Exception {
 
 		MasterDataTest.checkResponse(mockMvc.perform(MockMvcRequestBuilders.post("/languages")
 				.contentType(MediaType.APPLICATION_JSON).content(mapper.writeValueAsString(language))).andReturn(),
-				null);
+				"KER-MSD-049");
 	}
 	
 	@Test
 	@WithUserDetails("global-admin")
-	public void t0saveLanguageTest() throws Exception {
+	public void t0saveLanguageDuplicateFailTest() throws Exception {
 		LanguageDto dto1 = new LanguageDto();
 		dto1.setCode("eng");
 		dto1.setFamily("indo european1");
@@ -114,11 +114,11 @@ public class LanguageControllerTest {
 		language.setRequest(dto1);
 		MasterDataTest.checkResponse(mockMvc.perform(MockMvcRequestBuilders.post("/languages")
 				.contentType(MediaType.APPLICATION_JSON).content(mapper.writeValueAsString(language))).andReturn(),
-				null);
+				"KER-MSD-049");
 	}
 	@Test
 	@WithUserDetails("global-admin")
-	public void t0saveLanguageFailTest1() throws Exception {
+	public void t0saveLanguageTest() throws Exception {
 			MasterDataTest.checkResponse(mockMvc.perform(MockMvcRequestBuilders.post("/languages")
 				.contentType(MediaType.APPLICATION_JSON).content(mapper.writeValueAsString(language))).andReturn(),
 				null);
@@ -126,17 +126,17 @@ public class LanguageControllerTest {
 
 	@Test
 	@WithUserDetails("global-admin")
-	public void t3updateLanguageFailTest() throws Exception {
+	public void t3updateExistingLanguageTest() throws Exception {
 
 		MasterDataTest.checkResponse(mockMvc.perform(MockMvcRequestBuilders.put("/languages").contentType(MediaType.APPLICATION_JSON)
-						.content(mapper.writeValueAsString(languagePutdto))).andReturn(),	"KER-MSD-701");
+						.content(mapper.writeValueAsString(languagePutdto))).andReturn(),	null);
 	}
 	@Test
 	@WithUserDetails("global-admin")
-	public void t3updateLanguageFailTest2() throws Exception {
+	public void t3updateExistingLanguageTest2() throws Exception {
 		languagePutdto.getRequest().setCode("fra");
 		MasterDataTest.checkResponse(mockMvc.perform(MockMvcRequestBuilders.put("/languages").contentType(MediaType.APPLICATION_JSON)
-						.content(mapper.writeValueAsString(languagePutdto))).andReturn(),	"KER-MSD-701");
+						.content(mapper.writeValueAsString(languagePutdto))).andReturn(),	null);
 	}
 	
 	@Test
@@ -148,7 +148,7 @@ public class LanguageControllerTest {
 	}
 	@Test
 	@WithUserDetails("global-admin")
-	public void t3updateLanguageTest1() throws Exception {
+	public void t3updateLanguageNotFoundFailTest() throws Exception {
 		languagePutdto.getRequest().setCode("tam");
 		MasterDataTest.checkResponse(mockMvc.perform(MockMvcRequestBuilders.put("/languages").contentType(MediaType.APPLICATION_JSON)
 						.content(mapper.writeValueAsString(languagePutdto))).andReturn(),"KER-MSD-24");

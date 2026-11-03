@@ -15,7 +15,7 @@ import org.junit.runner.RunWith;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.dao.DataRetrievalFailureException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.security.test.context.support.WithUserDetails;
@@ -32,16 +32,16 @@ import static org.mockito.Mockito.*;
 @RunWith(SpringRunner.class)
 public class ZoneUtilTest {
 	
-	@MockBean
+	@MockitoBean
 	private PublisherClient<String,EventModel,HttpHeaders> publisher;
 	
-	@MockBean
+	@MockitoBean
 	private TemplateService templateService;
 
-	@MockBean
+	@MockitoBean
 	private ZoneRepository zoneRepository;
 
-	@MockBean
+	@MockitoBean
 	private ZoneUserRepository zoneUserRepository;
 	@Autowired
 	private ZoneUtils zoneUtils;

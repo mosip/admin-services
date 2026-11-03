@@ -43,11 +43,11 @@ public class AdminProxyServiceUtil {
 		if (query != null) {
 			String decodedQuery = URLDecoder.decode(query);
 			url = baseUrl + relativePath;
-			uri = UriComponentsBuilder.fromHttpUrl(url).query(decodedQuery).build().toUri();
+			uri = UriComponentsBuilder.fromUriString(url).query(decodedQuery).build().toUri();
 			logger.info("Requested Url is: {}" , uri);
 		} else {
 			url = baseUrl + relativePath;
-			uri = UriComponentsBuilder.fromHttpUrl(url).build().toUri();
+			uri = UriComponentsBuilder.fromUriString(url).build().toUri();
 
 			logger.info("Requested Url is: {}", uri);
 		}
@@ -118,7 +118,7 @@ public class AdminProxyServiceUtil {
 		ResponseEntity<?> response = null;
 
 		HttpHeaders headers = new HttpHeaders();
-		headers.setContentType(MediaType.APPLICATION_JSON_UTF8);
+		headers.setContentType(MediaType.APPLICATION_JSON);
 
 		HttpEntity<?> entity = new HttpEntity<>(body, headers);
 

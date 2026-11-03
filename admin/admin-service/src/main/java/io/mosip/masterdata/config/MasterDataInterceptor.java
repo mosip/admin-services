@@ -7,7 +7,7 @@ import jakarta.persistence.Embeddable;
 import jakarta.persistence.Id;
 import jakarta.persistence.IdClass;
 
-import org.hibernate.EmptyInterceptor;
+import org.hibernate.Interceptor;
 import org.hibernate.type.Type;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -20,7 +20,7 @@ import io.mosip.masterdata.validator.ValidLangCode;
  *
  */
 @Component
-public class MasterDataInterceptor extends EmptyInterceptor {
+public class MasterDataInterceptor implements Interceptor, Serializable {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(MasterDataInterceptor.class);
 
@@ -32,54 +32,53 @@ public class MasterDataInterceptor extends EmptyInterceptor {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see org.hibernate.EmptyInterceptor#onDelete(java.lang.Object,
-	 * java.io.Serializable, java.lang.Object[], java.lang.String[],
+	 * @see org.hibernate.Interceptor#onRemove(java.lang.Object,
+	 * java.lang.Object, java.lang.Object[], java.lang.String[],
 	 * org.hibernate.type.Type[])
 	 */
 	@Override
-	public void onDelete(Object entity, Serializable id, Object[] state, String[] propertyNames, Type[] types) {
+	public void onRemove(Object entity, Object id, Object[] state, String[] propertyNames, Type[] types) {
 
 		LOGGER.info("Delete call for : {}", entity.getClass().getSimpleName());
-		super.onDelete(entity, id, state, propertyNames, types);
 	}
 
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see org.hibernate.EmptyInterceptor#onFlushDirty(java.lang.Object,
-	 * java.io.Serializable, java.lang.Object[], java.lang.Object[],
+	 * @see org.hibernate.Interceptor#onFlushDirty(java.lang.Object,
+	 * java.lang.Object, java.lang.Object[], java.lang.Object[],
 	 * java.lang.String[], org.hibernate.type.Type[])
 	 */
 	@Override
-	public boolean onFlushDirty(Object entity, Serializable id, Object[] currentState, Object[] previousState,
+	public boolean onFlushDirty(Object entity, Object id, Object[] currentState, Object[] previousState,
 			String[] propertyNames, Type[] types) {
 		LOGGER.info("Update call for : {}", entity.getClass().getSimpleName());
-		return super.onFlushDirty(entity, id, currentState, previousState, propertyNames, types);
+		return false;
 	}
 
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see org.hibernate.EmptyInterceptor#onLoad(java.lang.Object,
-	 * java.io.Serializable, java.lang.Object[], java.lang.String[],
+	 * @see org.hibernate.Interceptor#onLoad(java.lang.Object,
+	 * java.lang.Object, java.lang.Object[], java.lang.String[],
 	 * org.hibernate.type.Type[])
 	 */
 	@Override
-	public boolean onLoad(Object entity, Serializable id, Object[] state, String[] propertyNames, Type[] types) {
+	public boolean onLoad(Object entity, Object id, Object[] state, String[] propertyNames, Type[] types) {
 
 		LOGGER.info("Get call for : {}", entity.getClass().getSimpleName());
-		return super.onLoad(entity, id, state, propertyNames, types);
+		return false;
 	}
 
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see org.hibernate.EmptyInterceptor#onSave(java.lang.Object,
-	 * java.io.Serializable, java.lang.Object[], java.lang.String[],
+	 * @see org.hibernate.Interceptor#onPersist(java.lang.Object,
+	 * java.lang.Object, java.lang.Object[], java.lang.String[],
 	 * org.hibernate.type.Type[])
 	 */
 	@Override
-	public boolean onSave(Object entity, Serializable id, Object[] state, String[] propertyNames, Type[] types) {
+	public boolean onPersist(Object entity, Object id, Object[] state, String[] propertyNames, Type[] types) {
 
 		Field[] fields = entity.getClass().getDeclaredFields();
 
@@ -114,7 +113,7 @@ public class MasterDataInterceptor extends EmptyInterceptor {
 			}
 		}
 		LOGGER.info("Create call for : {}", entity.getClass().getSimpleName());
-		return super.onSave(entity, id, state, propertyNames, types);
+		return false;
 
 	}
 

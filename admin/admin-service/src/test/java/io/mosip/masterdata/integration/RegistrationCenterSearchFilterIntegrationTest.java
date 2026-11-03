@@ -15,9 +15,9 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithUserDetails;
@@ -55,28 +55,28 @@ import io.mosip.masterdata.validator.FilterTypeValidator;
 @AutoConfigureMockMvc
 public class RegistrationCenterSearchFilterIntegrationTest {
 	
-		@MockBean
+	@MockitoBean
 	private PublisherClient<String,EventModel,HttpHeaders> publisher;
 	
 	@Autowired
 	private MockMvc mockMvc;
-	@MockBean
+	@MockitoBean
 	private PageUtils pageUtils;
 
-	@MockBean
+	@MockitoBean
 	private MasterDataFilterHelper masterDataFilterHelper;
 
-	@MockBean
+	@MockitoBean
 	private RegistrationCenterRepository registrationCenterRepository;
-	@MockBean
+	@MockitoBean
 	private RegistrationCenterServiceHelper serviceHelper;
-	@MockBean
+	@MockitoBean
 	private LocationUtils locationUtils;
-	@MockBean
+	@MockitoBean
 	private FilterTypeValidator filterTypeValidator;
-	@MockBean
+	@MockitoBean
 	private ZoneUtils zoneUtils;
-	@MockBean
+	@MockitoBean
 	private FilterColumnValidator filterColumnValidator;
 	@Autowired
 	private ObjectMapper objectMapper;
@@ -92,7 +92,7 @@ public class RegistrationCenterSearchFilterIntegrationTest {
 	private RequestWrapper<FilterValueDto> requestDto;
 	private List<Zone> zones;
 
-	@MockBean
+	@MockitoBean
 	private AuditUtil auditUtil;
 	
 	@Before

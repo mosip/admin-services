@@ -3,13 +3,12 @@ package io.mosip.admin.bulkdataupload.batch;
 import io.mosip.admin.bulkdataupload.repositories.BulkUploadTranscationRepository;
 import io.mosip.admin.packetstatusupdater.util.AuditUtil;
 import io.mosip.admin.packetstatusupdater.util.EventEnum;
-import org.digibooster.spring.batch.security.listener.JobExecutionSecurityContextListener;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.batch.core.JobExecution;
-import org.springframework.batch.core.JobExecutionListener;
-import org.springframework.batch.core.StepExecution;
-import org.springframework.batch.item.file.FlatFileParseException;
+import org.springframework.batch.core.job.JobExecution;
+import org.springframework.batch.core.listener.JobExecutionListener;
+import org.springframework.batch.core.step.StepExecution;
+import org.springframework.batch.infrastructure.item.file.FlatFileParseException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -26,8 +25,6 @@ public class PacketJobResultListener implements JobExecutionListener {
 
 	private final AuditUtil auditUtil;
 
-	private final JobExecutionSecurityContextListener jobExecutionSecurityContextListener;
-
 	private final BulkUploadTranscationRepository bulkUploadTranscationRepository;
 
 	private static final String SECURITY_PARAM_NAME = "security-param";
@@ -35,20 +32,16 @@ public class PacketJobResultListener implements JobExecutionListener {
 
 	public PacketJobResultListener(
 			BulkUploadTranscationRepository bulkUploadTranscationRepository,
-			AuditUtil auditUtil,
-			JobExecutionSecurityContextListener jobExecutionSecurityContextListener) {
+			AuditUtil auditUtil) {
 
 		this.bulkUploadTranscationRepository = bulkUploadTranscationRepository;
 		this.auditUtil = auditUtil;
-		this.jobExecutionSecurityContextListener = jobExecutionSecurityContextListener;
 	}
 
 	@Override
 	public void beforeJob(JobExecution jobExecution) {
 		String jobId = jobExecution.getJobParameters().getString("transactionId");
 		logger.info("Job started : {}", jobId);
-
-		this.jobExecutionSecurityContextListener.restoreContext(jobExecution);
 
 		if (jobExecution.getExecutionContext().containsKey(SECURITY_PARAM_NAME)) {
 			Authentication authentication =
@@ -115,7 +108,6 @@ public class PacketJobResultListener implements JobExecutionListener {
 			logger.error("Failed to update job status {}", jobId, t);
 		} finally {
 			clearContext();
-			this.jobExecutionSecurityContextListener.clearContext(jobExecution);
 		}
 	}
 

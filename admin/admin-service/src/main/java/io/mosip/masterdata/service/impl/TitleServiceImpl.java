@@ -242,7 +242,7 @@ public class TitleServiceImpl implements TitleService {
 					masterdataCreationUtil.updateMasterDataDeactivate(Title.class, titles.getCode());
 				}
 				EventModel eventModel = EventPublisherUtil.populateEventModel(titles, MasterDataConstant.PUBLISHER_ID, topic,"titles");
-				publisher.publishUpdate(topic, eventModel, MediaType.APPLICATION_JSON_UTF8_VALUE, null, hubURL);
+				publisher.publishUpdate(topic, eventModel, MediaType.APPLICATION_JSON_VALUE, null, hubURL);
 			} else {
 				auditUtil.auditRequest(String.format(MasterDataConstant.FAILURE_UPDATE, TitleDto.class.getSimpleName()),
 						MasterDataConstant.AUDIT_SYSTEM,

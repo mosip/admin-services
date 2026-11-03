@@ -25,7 +25,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.security.test.context.support.WithUserDetails;
@@ -64,7 +64,7 @@ public class PacketUploadServiceTest {
     @Autowired
     private PacketKeeper packetKeeper;
 
-    @MockBean
+    @MockitoBean
     private MachineAdapter machineAdapter;
 
     @Value("${mosip.admin.packetupload.packetsync.url}")
@@ -146,7 +146,7 @@ public class PacketUploadServiceTest {
         mockRestServiceServer.expect(MockRestRequestMatchers.requestTo(packetSyncURL))
                 .andRespond(MockRestResponseCreators.withSuccess()
                         .body(objectMapper.writeValueAsString(syncResponse))
-                        .contentType(MediaType.APPLICATION_JSON_UTF8));
+                        .contentType(MediaType.APPLICATION_JSON));
 
         ResponseWrapper<String> uploadResponse = new ResponseWrapper<>();
         uploadResponse.setResponse("successful");
@@ -154,7 +154,7 @@ public class PacketUploadServiceTest {
         mockRestServiceServer.expect(MockRestRequestMatchers.requestTo(packetReceiverURL))
                 .andRespond(MockRestResponseCreators.withSuccess()
                         .body(objectMapper.writeValueAsString(uploadResponse))
-                        .contentType(MediaType.APPLICATION_JSON_UTF8));
+                        .contentType(MediaType.APPLICATION_JSON));
 
         Mockito.when(onlineCrypto.decrypt(Mockito.anyString(), Mockito.any())).thenReturn("decrypted-bytest".getBytes(StandardCharsets.UTF_8));
         Mockito.when(onlineCrypto.encrypt(Mockito.anyString(), Mockito.any())).thenReturn("encrypted-bytest".getBytes(StandardCharsets.UTF_8));

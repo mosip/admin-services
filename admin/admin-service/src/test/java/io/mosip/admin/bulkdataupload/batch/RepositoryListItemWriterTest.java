@@ -12,8 +12,8 @@ import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.MockitoJUnitRunner;
-import org.springframework.batch.core.JobExecutionException;
-import org.springframework.batch.item.Chunk;
+import org.springframework.batch.core.job.JobExecutionException;
+import org.springframework.batch.infrastructure.item.Chunk;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.ApplicationContext;
 

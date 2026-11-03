@@ -5,14 +5,13 @@ import io.mosip.admin.bulkdataupload.batch.JobResultListener;
 import io.mosip.admin.bulkdataupload.batch.PacketJobResultListener;
 import io.mosip.admin.bulkdataupload.repositories.BulkUploadTranscationRepository;
 import io.mosip.admin.packetstatusupdater.util.AuditUtil;
-import org.digibooster.spring.batch.security.listener.JobExecutionSecurityContextListener;
 
-import org.springframework.batch.core.Job;
-import org.springframework.batch.core.Step;
+import org.springframework.batch.core.job.Job;
+import org.springframework.batch.core.step.Step;
 import org.springframework.batch.core.job.builder.JobBuilder;
 import org.springframework.batch.core.launch.JobLauncher;
 
-import org.springframework.batch.core.launch.support.RunIdIncrementer;
+import org.springframework.batch.core.job.parameters.RunIdIncrementer;
 import org.springframework.batch.core.launch.support.TaskExecutorJobLauncher;
 import org.springframework.batch.core.repository.JobRepository;
 import org.springframework.batch.core.step.builder.StepBuilder;
@@ -55,12 +54,12 @@ public class SpringBatchConfig {
 
     @Bean
     public JobResultListener jobResultListener() {
-        return new JobResultListener(bulkUploadTranscationRepository, auditUtil, new JobExecutionSecurityContextListener());
+        return new JobResultListener(bulkUploadTranscationRepository, auditUtil);
     }
     
     @Bean
     public PacketJobResultListener packetjobResultListener() {
-        return new PacketJobResultListener(bulkUploadTranscationRepository, auditUtil, new JobExecutionSecurityContextListener());
+        return new PacketJobResultListener(bulkUploadTranscationRepository, auditUtil);
     }
 
     @Bean(name = "customStepBuilderFactory")

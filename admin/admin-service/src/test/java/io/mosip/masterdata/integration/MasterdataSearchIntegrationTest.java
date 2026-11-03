@@ -33,9 +33,9 @@ import org.mockito.ArgumentMatchers;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.dao.DataRetrievalFailureException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -62,70 +62,70 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @RunWith(SpringRunner.class)
 @AutoConfigureMockMvc
 public class MasterdataSearchIntegrationTest {
-	
-		@MockBean
+
+	@MockitoBean
 	private PublisherClient<String,EventModel,HttpHeaders> publisher;
 
 	@Autowired
 	private MockMvc mockMvc;
 
-	@MockBean
+	@MockitoBean
 	private FilterTypeValidator filterTypeValidator;
 
-	@MockBean
+	@MockitoBean
 	private FilterColumnValidator filterColumnValidator;
 
-	@MockBean
+	@MockitoBean
 	private MasterdataSearchHelper masterdataSearchHelper;
 
-	@MockBean
+	@MockitoBean
 	private MasterDataFilterHelper masterDataFilterHelper;
 
 	@Autowired
 	private MasterDataFilterHelper masterDataFilterHelper1;
 
-	@MockBean
+	@MockitoBean
 	private LocationService locationService;
 
 	@Autowired
 	private ObjectMapper objectMapper;
 
-	@MockBean
+	@MockitoBean
 	private MachineRepository machineRepository;
 
-	@MockBean
+	@MockitoBean
 	private DeviceRepository deviceRepository;
-	@MockBean
+	@MockitoBean
 	private UserDetailsRepository userDetailsRepository;
 
-	@MockBean
+	@MockitoBean
 	private RegistrationCenterTypeRepository registrationCenterTypeRepository;
 
-	@MockBean
+	@MockitoBean
 	private TemplateRepository templateRepository;
 
-	@MockBean
+	@MockitoBean
 	private ZoneRepository zoneRepository;
 
-	@MockBean
+	@MockitoBean
 	private ZoneUserRepository zoneUserRepository;
 
-	@MockBean
+	@MockitoBean
 	private LocationRepository locationRepository;
 
-	@MockBean
+	@MockitoBean
 	private GenderTypeRepository genderTypeRepository;
 
-	@MockBean
+	@MockitoBean
 	private HolidayRepository holidayRepository;
 
-	@MockBean
+	@MockitoBean
 	private MachineUtil machineUtil;
 
-	@MockBean
+	@MockitoBean
 	private DeviceUtils deviceUtil;
 
-	@MockBean
+	@MockitoBean
 	private AuditUtil auditUtil;
 
 	private List<Zone> zones;

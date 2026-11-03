@@ -13,7 +13,7 @@ import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -31,10 +31,10 @@ import static org.junit.Assert.assertNotNull;
 @RunWith(SpringRunner.class)
 public class PageUtilsTest {
 	
-		@MockBean
+	@MockitoBean
 	private PublisherClient<String,EventModel,HttpHeaders> publisher;
 	
-	@MockBean
+	@MockitoBean
 	private TemplateService templateService;
 
 	private PageUtils pageUtils;

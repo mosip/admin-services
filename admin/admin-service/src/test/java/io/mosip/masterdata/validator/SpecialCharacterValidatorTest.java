@@ -4,6 +4,7 @@ import static org.junit.Assert.assertEquals;
 
 import jakarta.validation.ConstraintValidatorContext;
 
+import org.mockito.MockitoAnnotations;
 import org.junit.Before;
 import org.junit.FixMethodOrder;
 import org.junit.Test;
@@ -11,7 +12,7 @@ import org.junit.runner.RunWith;
 import org.junit.runners.MethodSorters;
 import org.mockito.Mock;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit4.SpringRunner;
 
@@ -35,6 +36,7 @@ public class SpecialCharacterValidatorTest {
 	
 	@Before
 	public void setup() {
+		MockitoAnnotations.openMocks(this);
 		validator = new SpecialCharacterValidator();
 		validator.setAllowedCharactersRegex(allowedCharactersRegex);
 	}

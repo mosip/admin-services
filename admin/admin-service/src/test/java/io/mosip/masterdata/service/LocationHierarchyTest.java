@@ -8,26 +8,26 @@ import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.ArgumentMatchers;
+import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.powermock.api.mockito.PowerMockito;
-import org.powermock.core.classloader.annotations.PrepareForTest;
-import org.powermock.modules.junit4.PowerMockRunner;
-import org.powermock.reflect.Whitebox;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.mockito.Mockito;
+import org.mockito.junit.MockitoJUnitRunner;
+import org.springframework.test.util.ReflectionTestUtils;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import static org.mockito.Mockito.mock;
 
-@RunWith(PowerMockRunner.class)
-@PrepareForTest(LocationServiceImpl.class)
+@RunWith(MockitoJUnitRunner.class)
 public class LocationHierarchyTest {
 
 	@Mock
 	List<Location> mockList;
-	@Autowired
+	@Mock
 	LocationRepository locationRepo;
+	@InjectMocks
+	LocationServiceImpl locationService;
 
 	List<Location> locationHierarchies = null;
 
@@ -75,10 +75,10 @@ public class LocationHierarchyTest {
 		@SuppressWarnings("unchecked")
 		List<Location> mockPoint = mock(List.class);
 
-		LocationServiceImpl hierarchyImplSpy = PowerMockito.spy(new LocationServiceImpl());
+		// getLocationHierarchyList (private) only delegates to the repository, so stub the repository
 		//FieldSetter.setField(hierarchyImplSpy, LocationServiceImpl.class.getDeclaredField("parentHierarchyList"),
 		//		mockList);
-		PowerMockito.doReturn(mockPoint).when(hierarchyImplSpy, "getLocationHierarchyList", ArgumentMatchers.any(),
+		Mockito.doReturn(mockPoint).when(locationRepo).findLocationHierarchyByCodeAndLanguageCode(ArgumentMatchers.any(),
 				ArgumentMatchers.any());
 
 		// PowerMockito.whenNew(Locat)
@@ -87,7 +87,7 @@ public class LocationHierarchyTest {
 		// locationRepo.findLocationHierarchyByCodeAndLanguageCode(Mockito.anyString(),
 		// Mockito.anyString()));
 
-		Whitebox.invokeMethod(hierarchyImplSpy, "getParentList", "KAR", "KAN",mockPoint);
+		ReflectionTestUtils.invokeMethod(locationService, "getParentList", "KAR", "KAN", mockPoint);
 	}
 
 }

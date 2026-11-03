@@ -38,7 +38,7 @@ public class ReqResFilter implements Filter {
 				chain.doFilter(request, response);
 				return;
 			}
-			requestWrapper = new ContentCachingRequestWrapper(httpServletRequest);
+			requestWrapper = new ContentCachingRequestWrapper(httpServletRequest, 0); // 0 = no cache limit
 			responseWrapper = new ContentCachingResponseWrapper(httpServletResponse);
 			chain.doFilter(requestWrapper, responseWrapper);
 //			System.out.println("Request : " + new String(requestWrapper.getContentAsByteArray(),"UTF-8"));

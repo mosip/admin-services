@@ -28,14 +28,14 @@ import org.mockito.Mockito;
 import org.springdoc.core.models.GroupedOpenApi;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.actuate.autoconfigure.endpoint.web.WebEndpointProperties;
-import org.springframework.boot.actuate.endpoint.web.servlet.WebMvcEndpointHandlerMapping;
+import org.springframework.boot.webmvc.actuate.endpoint.web.WebMvcEndpointHandlerMapping;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration;
-import org.springframework.boot.autoconfigure.jdbc.DataSourceTransactionManagerAutoConfiguration;
-import org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration;
+import org.springframework.boot.jdbc.autoconfigure.DataSourceTransactionManagerAutoConfiguration;
+import org.springframework.boot.hibernate.autoconfigure.HibernateJpaAutoConfiguration;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
@@ -142,7 +142,7 @@ public class FullApplicationContextTest {
 	@ComponentScan(value = { "io.mosip.admin.*", "io.mosip.mergedadmin.*", "io.mosip.commons.*", "io.mosip.kernel.idvalidator.rid.*",
 			"io.mosip.kernel.biometrics.*", "io.mosip.kernel.authcodeflowproxy.*",
 			"io.mosip.masterdata.*", "io.mosip.kernel.core.datamapper.*", "io.mosip.kernel.core.websub.*",
-			"io.mosip.kernel.idgenerator.*", "io.mosip.kernel.websub.api.*", "io.mosip.kernel.applicanttype.*",
+			"io.mosip.kernel.idgenerator.regcenterid.*","io.mosip.kernel.idgenerator.machineid.*", "io.mosip.kernel.websub.api.*", "io.mosip.kernel.applicanttype.*",
 			"io.mosip.kernel.core.idgenerator.*", "io.mosip.kernel.core.logger.config" },
 			excludeFilters = {
 					@ComponentScan.Filter(type = FilterType.ASSIGNABLE_TYPE, classes = { DataMapperImpl.class }),
@@ -196,10 +196,10 @@ public class FullApplicationContextTest {
 	private static final String MASTERDATA_PACKAGE = "io.mosip.masterdata.";
 
 	/** Both services audit through the audit manager; keep those calls inside the test. */
-	@MockBean
+	@MockitoBean
 	private io.mosip.admin.packetstatusupdater.util.AuditUtil adminAuditUtil;
 
-	@MockBean
+	@MockitoBean
 	private io.mosip.masterdata.utils.AuditUtil masterdataAuditUtil;
 
 	@Autowired

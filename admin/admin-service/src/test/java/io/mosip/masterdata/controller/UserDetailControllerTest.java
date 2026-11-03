@@ -21,9 +21,9 @@ import org.junit.runners.MethodSorters;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -54,10 +54,10 @@ public class UserDetailControllerTest
 	@Autowired
 	public MockMvc mockMvc;
 
-	@MockBean
+	@MockitoBean
 	private PublisherClient<String, EventModel, HttpHeaders> publisher;
 
-	@MockBean
+	@MockitoBean
 	private AuditUtil auditUtil;
 	
 	@Value("${zone.user.details.url}")
@@ -492,7 +492,7 @@ public class UserDetailControllerTest
 	@Test
 	@WithUserDetails("global-admin")
 	public void getUsersDetailsTest_Succes() throws Exception {
-		 DefaultResponseCreator responseCreator = withStatus(HttpStatus.UNAUTHORIZED).body(response).contentType(MediaType.APPLICATION_JSON_UTF8);
+		 DefaultResponseCreator responseCreator = withStatus(HttpStatus.UNAUTHORIZED).body(response).contentType(MediaType.APPLICATION_JSON);
 		mockRestServiceServer.expect(requestTo("https://dev.mosip.net/v1/authmanager/userdetails/admin?firstName=a&lastName=a&userName=a&pageStart=0&pageFetch=100"))
 		.andRespond(responseCreator);
 
@@ -529,7 +529,7 @@ public class UserDetailControllerTest
 				"   \"errorMessage\" : \"ErrorMessage\"}"+
 				" }\r\n" +
 				"}";
-		 DefaultResponseCreator responseCreator = withStatus(HttpStatus.UNAUTHORIZED).body(res).contentType(MediaType.APPLICATION_JSON_UTF8);
+		 DefaultResponseCreator responseCreator = withStatus(HttpStatus.UNAUTHORIZED).body(res).contentType(MediaType.APPLICATION_JSON);
 		mockRestServiceServer.expect(requestTo("https://dev.mosip.net/v1/authmanager/userdetails/admin?firstName=a&lastName=a&userName=a&pageStart=0&pageFetch=100"))
 		.andRespond(responseCreator);
 
@@ -554,7 +554,7 @@ public class UserDetailControllerTest
 				"   \"errorMessage\" : \"ErrorMessage\"}"+
 				" }\r\n" +
 				"}";
-		 DefaultResponseCreator responseCreator = withStatus(HttpStatus.OK).body(res).contentType(MediaType.APPLICATION_JSON_UTF8);
+		 DefaultResponseCreator responseCreator = withStatus(HttpStatus.OK).body(res).contentType(MediaType.APPLICATION_JSON);
 		mockRestServiceServer.expect(requestTo("https://dev.mosip.net/v1/authmanager/userdetails/admin?firstName=a&lastName=a&userName=a&pageStart=0&pageFetch=100"))
 		.andRespond(responseCreator);
 
@@ -591,7 +591,7 @@ public class UserDetailControllerTest
 				"   \"errorMessage\" : \"ErrorMessage\"}"+
 				" }\r\n" +
 				"}";
-		 DefaultResponseCreator responseCreator = withStatus(HttpStatus.OK).body(res).contentType(MediaType.APPLICATION_JSON_UTF8);
+		 DefaultResponseCreator responseCreator = withStatus(HttpStatus.OK).body(res).contentType(MediaType.APPLICATION_JSON);
 		mockRestServiceServer.expect(requestTo("https://dev.mosip.net/v1/authmanager/userdetails/admin?firstName=a&lastName=a&userName=a&pageStart=0&pageFetch=100"))
 		.andRespond(responseCreator);
 
@@ -603,7 +603,7 @@ public class UserDetailControllerTest
 	@Test
 	@WithUserDetails("global-admin")
 	public void getUsersDetails_ValidSearch_ExpectForbidden_Test() throws Exception {
-		 DefaultResponseCreator responseCreator = withStatus(HttpStatus.FORBIDDEN).body(response).contentType(MediaType.APPLICATION_JSON_UTF8);
+		 DefaultResponseCreator responseCreator = withStatus(HttpStatus.FORBIDDEN).body(response).contentType(MediaType.APPLICATION_JSON);
 		mockRestServiceServer.expect(requestTo("https://dev.mosip.net/v1/authmanager/userdetails/admin?firstName=a&lastName=a&userName=a&pageStart=0&pageFetch=100"))
 		.andRespond(responseCreator);
 
@@ -640,7 +640,7 @@ public class UserDetailControllerTest
 				"   \"errorMessage\" : \"ErrorMessage\"}"+
 				" }\r\n" +
 				"}";
-		 DefaultResponseCreator responseCreator = withStatus(HttpStatus.FORBIDDEN).body(res).contentType(MediaType.APPLICATION_JSON_UTF8);
+		 DefaultResponseCreator responseCreator = withStatus(HttpStatus.FORBIDDEN).body(res).contentType(MediaType.APPLICATION_JSON);
 		mockRestServiceServer.expect(requestTo("https://dev.mosip.net/v1/authmanager/userdetails/admin?firstName=a&lastName=a&userName=a&pageStart=0&pageFetch=100"))
 		.andRespond(responseCreator);
 
@@ -652,7 +652,7 @@ public class UserDetailControllerTest
 	@Test
 	@WithUserDetails("global-admin")
 	public void getUsersDetailsTest_WithInternalServerError() throws Exception {
-		 DefaultResponseCreator responseCreator = withStatus(HttpStatus.INTERNAL_SERVER_ERROR).body(response).contentType(MediaType.APPLICATION_JSON_UTF8);
+		 DefaultResponseCreator responseCreator = withStatus(HttpStatus.INTERNAL_SERVER_ERROR).body(response).contentType(MediaType.APPLICATION_JSON);
 		mockRestServiceServer.expect(requestTo("https://dev.mosip.net/v1/authmanager/userdetails/admin?firstName=a&lastName=a&userName=a&pageStart=0&pageFetch=100"))
 		.andRespond(responseCreator);
 

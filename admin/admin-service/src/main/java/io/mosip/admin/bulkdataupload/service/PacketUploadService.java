@@ -226,7 +226,7 @@ public class PacketUploadService {
                 UriComponentsBuilder uriComponentsBuilder = UriComponentsBuilder.fromUriString(packetSyncURL);
                 URI uri = uriComponentsBuilder.build().toUri();
                 HttpHeaders httpHeaders = new HttpHeaders();
-                httpHeaders.setContentType(MediaType.APPLICATION_JSON_UTF8);
+                httpHeaders.setContentType(MediaType.APPLICATION_JSON);
                 httpHeaders.add("timestamp", DateUtils2.formatToISOString(LocalDateTime.now()));
                 httpHeaders.add("Center-Machine-RefId", refId);
                 HttpEntity<String> httpEntity = new HttpEntity<String>(javaObjectToJsonString(encodedData), httpHeaders);

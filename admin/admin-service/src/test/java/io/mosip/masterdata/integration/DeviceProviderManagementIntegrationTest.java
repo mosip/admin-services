@@ -17,10 +17,10 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrint;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.MockMvcPrint;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.dao.DataRetrievalFailureException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -62,31 +62,31 @@ import io.mosip.masterdata.utils.AuditUtil;
 @AutoConfigureMockMvc(print = MockMvcPrint.LOG_DEBUG, printOnlyOnFailure = false)
 public class DeviceProviderManagementIntegrationTest {
 	
-		@MockBean
+	@MockitoBean
 	private PublisherClient<String,EventModel,HttpHeaders> publisher;
 
-	@MockBean
+	@MockitoBean
 	private MOSIPDeviceServiceRepository deviceServiceRepository;
 
-	@MockBean
+	@MockitoBean
 	private DeviceProviderRepository deviceProviderRepository;
 
-	@MockBean
+	@MockitoBean
 	private RegisteredDeviceRepository regDeviceRepository;
 
-	@MockBean
+	@MockitoBean
 	private DeviceProviderHistoryRepository deviceProviderHistoryRepository;
 
-	@MockBean
+	@MockitoBean
 	private RegisteredDeviceHistoryRepository registeredDeviceHistoryRepository;
 
-	@MockBean
+	@MockitoBean
 	private MOSIPDeviceServiceHistoryRepository deviceServiceHistoryRepository;
 
 	@Autowired
 	private MockMvc mockBean;
 
-	@MockBean
+	@MockitoBean
 	private AuditUtil auditUtil;
 
 	private MOSIPDeviceService deviceService;

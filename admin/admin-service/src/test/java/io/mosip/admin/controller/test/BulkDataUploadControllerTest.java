@@ -11,6 +11,7 @@ import io.mosip.kernel.core.websub.model.EventModel;
 import io.mosip.kernel.core.websub.spi.PublisherClient;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
+import org.mockito.MockitoAnnotations;
 import org.junit.Before;
 import org.junit.FixMethodOrder;
 import org.junit.Test;
@@ -18,9 +19,9 @@ import org.junit.runner.RunWith;
 import org.junit.runners.MethodSorters;
 import org.mockito.Mock;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.http.HttpHeaders;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.security.test.context.support.WithUserDetails;
@@ -42,7 +43,7 @@ public class BulkDataUploadControllerTest {
 	@Autowired
 	public MockMvc mockMvc;
 
-	@MockBean
+	@MockitoBean
 	private PublisherClient<String, EventModel, HttpHeaders> publisher;
 
 	private ObjectMapper mapper;
@@ -63,6 +64,7 @@ public class BulkDataUploadControllerTest {
 
 	@Before
 	public void setUp() throws Exception {
+		MockitoAnnotations.openMocks(this);
 		bulkUploadTranscation =new BulkUploadTranscation();
 		bulkUploadTranscation.setId("123456");
 		bulkUploadTranscation.setCategory("masterdata");

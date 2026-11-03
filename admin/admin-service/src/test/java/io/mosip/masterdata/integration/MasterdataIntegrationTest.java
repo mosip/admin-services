@@ -194,10 +194,10 @@ import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrint;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.MockMvcPrint;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.dao.DataRetrievalFailureException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -283,29 +283,29 @@ public class MasterdataIntegrationTest {
 			+ "						{\"mosip.kernel.crypto.symmetric-algorithm-name\":\"AES\",\"mosip.kernel.virus-scanner.port\":\"3310\",\"mosip.kernel.email.max-length\":\"50\",\"mosip.kernel.email.domain.ext-max-lenght\":\"7\",\"mosip.kernel.rid.sequence-length\":\"5\",\"mosip.kernel.uin.uin-generation-cron\":\"0 * * * * *\",\"mosip.kernel.rid.centerid-length\":\"5\",\"mosip.kernel.email.special-char\":\"!#$%&'*+-\\/=?^_`{|}~.\",\"mosip.kernel.rid.requesttime-length\":\"14\",\"mosip.kernel.vid.length.sequence-limit\":\"3\",\"mosip.kernel.keygenerator.asymmetric-key-length\":\"2048\",\"mosip.kernel.uin.min-unused-threshold\":\"100000\",\"mosip.kernel.prid.sequence-limit\":\"3\",\"auth.role.prefix\":\"ROLE_\",\"mosip.kernel.email.domain.ext-min-lenght\":\"2\",\"auth.server.validate.url\":\"http:\\/\\/localhost:8091\\/auth\\/validate_token\",\"mosip.kernel.machineid.length\":\"4\",\"mosip.supported-languages\":\"eng,ara,fra,hin,deu\",\"mosip.kernel.prid.length\":\"14\",\"auth.header.name\":\"Authorization\",\"mosip.kernel.crypto.asymmetric-algorithm-name\":\"RSA\",\"mosip.kernel.phone.min-length\":\"9\",\"mosip.kernel.uin.length\":\"10\",\"mosip.kernel.virus-scanner.host\":\"104.211.209.102\",\"mosip.kernel.email.min-length\":\"7\",\"mosip.kernel.rid.machineid-length\":\"5\",\"mosip.kernel.prid.repeating-block-limit\":\"3\",\"mosip.kernel.vid.length.repeating-block-limit\":\"2\",\"mosip.kernel.rid.length\":\"29\",\"mosip.kernel.phone.max-length\":\"15\",\"mosip.kernel.prid.repeating-limit\":\"2\",\"mosip.kernel.uin.restricted-numbers\":\"786,666\",\"mosip.kernel.email.domain.special-char\":\"-\",\"mosip.kernel.vid.length.repeating-limit\":\"2\",\"mosip.kernel.registrationcenterid.length\":\"4\",\"mosip.kernel.phone.special-char\":\"+ -\",\"mosip.kernel.uin.uins-to-generate\":\"200000\",\"mosip.kernel.vid.length\":\"16\",\"mosip.kernel.tokenid.length\":\"36\",\"mosip.kernel.uin.length.repeating-block-limit\":\"2\",\"mosip.kernel.tspid.length\":\"4\",\"mosip.kernel.tokenid.sequence-limit\":\"3\",\"mosip.kernel.uin.length.repeating-limit\":\"2\",\"mosip.kernel.uin.length.sequence-limit\":\"3\",\"mosip.kernel.keygenerator.symmetric-key-length\":\"256\",\"mosip.kernel.data-key-splitter\":\"#KEY_SPLITTER#\"}\r\n"
 			+ "}";
 	
-	@MockBean
+	@MockitoBean
 	private PublisherClient<String,EventModel,HttpHeaders> publisher;
 
 	@Autowired
 	ZoneUtils zoneUtils;
 
-	@MockBean
+	@MockitoBean
 	AuditUtil auditUtil;
 
 	@Autowired
 	ZoneUserRepository zoneUserRepository;
 
-	@MockBean
+	@MockitoBean
 	ZoneUserHistoryRepository zoneUserHistoryRepo;
 
 	@Autowired
 	private MockMvc mockMvc;
 	@Qualifier("restTemplateConfig")
-	@MockBean
+	@MockitoBean
 	private RestTemplate restTemplate;
-	@MockBean
+	@MockitoBean
 	private BlocklistedWordsRepository wordsRepository;
-	@MockBean
+	@MockitoBean
 	private LocationRepository locationRepository;
 	List<Location> locationHierarchies;
 
@@ -315,30 +315,30 @@ public class MasterdataIntegrationTest {
 	List<UserDetails> uds = new ArrayList<>();
 	UserDetailsDto userDetailsDto=new UserDetailsDto();
 	
-	@MockBean
+	@MockitoBean
 	private UserDetailsHistoryRepository userDetailsRepository;
 
-	@MockBean
+	@MockitoBean
 	private UserDetailsRepository userRepository;
 
-	@MockBean
+	@MockitoBean
 	private DeviceRepository deviceRepository;
 
-	@MockBean
+	@MockitoBean
 	private DocumentTypeRepository documentTypeRepository;
 
-	@MockBean
+	@MockitoBean
 	private DocumentCategoryRepository documentCategoryRepository;
 
-	@MockBean
+	@MockitoBean
 	private ValidDocumentRepository validDocumentRepository;
 
-	@MockBean
+	@MockitoBean
 	private BiometricAttributeRepository biometricAttributeRepository;
 	private BiometricAttributeDto biometricAttributeDto;
 	private BiometricAttribute biometricAttribute;
 
-	@MockBean
+	@MockitoBean
 	private TemplateRepository templateRepository;
 	private Template template;
 	private TemplateDto templateDto;
@@ -348,28 +348,28 @@ public class MasterdataIntegrationTest {
 	private TemplateFileFormatDto templateFileFormatDto;
 	private TemplateFileFormat templateFileFormat;
 
-	@MockBean
+	@MockitoBean
 	private TemplateFileFormatRepository templateFileFormatRepository;
 
 	private RequestWrapper<TemplateFileFormatDto> templateFileFormatRequestDto = new RequestWrapper<TemplateFileFormatDto>();
 
-	@MockBean
+	@MockitoBean
 	private TemplateTypeRepository templateTypeRepository;
 	private TemplateType templateType;
 	private TemplateTypeDto templateTypeDto;
-	@MockBean
+	@MockitoBean
 	private DeviceSpecificationRepository deviceSpecificationRepository;
 
-	@MockBean
+	@MockitoBean
 	DeviceTypeRepository deviceTypeRepository;
 
-	@MockBean
+	@MockitoBean
 	MachineSpecificationRepository machineSpecificationRepository;
 
-	@MockBean
+	@MockitoBean
 	MachineRepository machineRepository;
 
-	@MockBean
+	@MockitoBean
 	MachineTypeRepository machineTypeRepository;
 
 	List<DocumentType> documentTypes;
@@ -390,7 +390,7 @@ public class MasterdataIntegrationTest {
 
 	List<BlocklistedWords> words;
 
-	@MockBean
+	@MockitoBean
 	private GenderTypeRepository genderTypeRepository;
 
 	private List<Gender> genderTypes;
@@ -399,24 +399,24 @@ public class MasterdataIntegrationTest {
 
 	private GenderID genderId;
 
-	@MockBean
+	@MockitoBean
 	private HolidayRepository holidayRepository;
 
 	private List<Holiday> holidays;
 
-	@MockBean
+	@MockitoBean
 	IdTypeRepository idTypeRepository;
 
-	@MockBean
+	@MockitoBean
 	ReasonCategoryRepository reasonCategoryRepository;
 
-	@MockBean
+	@MockitoBean
 	ReasonListRepository reasonListRepository;
 
-	@MockBean
+	@MockitoBean
 	RegistrationCenterTypeRepository registrationCenterTypeRepository;
 	
-	@MockBean
+	@MockitoBean
 	private DaysOfWeekListRepo daysOfWeekListRepo;
 
 	private List<ReasonCategory> reasoncategories;
@@ -433,7 +433,7 @@ public class MasterdataIntegrationTest {
 
 	private String reasonCategoryRequest = null;
 
-	@MockBean
+	@MockitoBean
 	RegistrationCenterHistoryRepository repositoryCenterHistoryRepository;
 
 	RegistrationCenterHistory center;
@@ -443,7 +443,7 @@ public class MasterdataIntegrationTest {
 	Title title;
 	List<RegistrationCenterHistory> centers = new ArrayList<>();
 
-	@MockBean
+	@MockitoBean
 	RegistrationCenterRepository registrationCenterRepository;
 
 	RegistrationCenter registrationCenter;
@@ -462,7 +462,7 @@ public class MasterdataIntegrationTest {
 	RegistrationCenterMachineDeviceHistoryID registrationCenterMachineDeviceHistoryID = null;
 
 	RegistrationCenterMachineDeviceID rcmdIdH = null;
-	@MockBean
+	@MockitoBean
 	private TitleRepository titleRepository;
 
 	private List<Title> titleList;
@@ -471,7 +471,7 @@ public class MasterdataIntegrationTest {
 
 	private CodeAndLanguageCodeID titleId;
 
-	@MockBean
+	@MockitoBean
 	private LanguageRepository languageRepository;
 
 	private LanguageDto languageDto;
@@ -493,7 +493,7 @@ public class MasterdataIntegrationTest {
 	
 	private RegistrationCenterMachineDeviceDto registrationCenterMachineDeviceDto;
 	
-	@MockBean
+	@MockitoBean
 	private RegWorkingNonWorkingRepo regWorkingNonWorkingRepo;
 	private ObjectMapper mapper;
 
@@ -503,10 +503,10 @@ public class MasterdataIntegrationTest {
 	@Autowired
 	private ObjectMapper objectMapper;
 
-	@MockBean
+	@MockitoBean
 	private MachineHistoryRepository machineHistoryRepository;
 
-	@MockBean
+	@MockitoBean
 	private DeviceHistoryRepository deviceHistoryRepository;
 
 	public static LocalDateTime localDateTimeUTCFormat = LocalDateTime.now();
@@ -516,7 +516,7 @@ public class MasterdataIntegrationTest {
 
 	public static final String UTC_DATE_TIME_FORMAT_DATE_STRING = "2018-12-02T02:50:12.208Z";
 
-	@MockBean
+	@MockitoBean
 	private IndividualTypeRepository individualTypeRepository;
 	private IndividualTypeResponseDto individualTypeResponseDto;
 	private List<IndividualType> individualTypes = new ArrayList<>();
@@ -527,10 +527,10 @@ public class MasterdataIntegrationTest {
 
 	@Autowired
 	ZoneRepository zoneRepository;
-	@MockBean
+	@MockitoBean
 	private FoundationalTrustProviderRepository foundationalTrustProviderRepository;
 
-	@MockBean
+	@MockitoBean
 	private FoundationalTrustProviderRepositoryHistory foundationalTrustProviderRepositoryHistory;
 
 	private FoundationalTrustProviderDto foundationalTrustProviderDto;
@@ -825,7 +825,7 @@ public class MasterdataIntegrationTest {
 	}
 
 	/* Applicant type code */
-	@MockBean
+	@MockitoBean
 	private ApplicantValidDocumentRepository applicantValidRepository;
 
 	@Test
@@ -6934,13 +6934,13 @@ public class MasterdataIntegrationTest {
 		zonesInvalide.add(zoneInv);
 	}
 
-	@MockBean
+	@MockitoBean
 	RegistrationCenterValidator registrationCenterValidator;
 
-	@MockBean
+	@MockitoBean
 	MachineIdGenerator<String> machineIdGenerator;
 
-	@MockBean
+	@MockitoBean
 	MasterdataCreationUtil masterdataCreationUtil;
 
 	@Test
@@ -7532,19 +7532,19 @@ public class MasterdataIntegrationTest {
 		deviceProvider.setId("10003");
 	}
 
-	@MockBean
+	@MockitoBean
 	MOSIPDeviceServiceRepository mosipDeviceServiceRepository;
 
-	@MockBean
+	@MockitoBean
 	MOSIPDeviceServiceHistoryRepository mosipDeviceServiceHistoryRepository;
 
-	@MockBean
+	@MockitoBean
 	RegistrationDeviceTypeRepository registrationDeviceTypeRepository;
 
-	@MockBean
+	@MockitoBean
 	RegistrationDeviceSubTypeRepository registrationDeviceSubTypeRepository;
 
-	@MockBean
+	@MockitoBean
 	DeviceProviderRepository deviceProviderRepository;
 
 	@Test
@@ -7790,7 +7790,7 @@ public class MasterdataIntegrationTest {
 		deviceProviderPutDto.setCertificateAlias("device");
 	}
 
-	@MockBean
+	@MockitoBean
 	DeviceProviderHistoryRepository deviceProviderHistoryRepository;
 
 	@Test
@@ -8463,10 +8463,10 @@ public class MasterdataIntegrationTest {
 	// -----------------------------------Create RegisteredDevice
 	// Testcase-------------
 
-	@MockBean
+	@MockitoBean
 	RegisteredDeviceRepository registeredDeviceRepository;
 
-	@MockBean
+	@MockitoBean
 	RegisteredDeviceHistoryRepository registeredDeviceHistoryRepo;
 
 	private RegisteredDevicePostReqDto registeredDeviceDto = null;
@@ -9110,7 +9110,7 @@ public class MasterdataIntegrationTest {
 		assertThat(responseWrapper.getErrors().get(0).getErrorCode(), is("KER-MSD-247"));
 	}
 //-----------------------------------module----------------------------
-	@MockBean
+	@MockitoBean
 	ModuleRepository moduleRepository;
 	
 	@Test
@@ -9190,7 +9190,7 @@ public class MasterdataIntegrationTest {
 		assertThat(responseWrapper.getErrors().get(0).getErrorCode(), is("KER-MSD-245"));
 	}
 	//----------------------------Location hierarchy-------------------------
-	@MockBean
+	@MockitoBean
 	LocationHierarchyRepository locationHierarchyRepository;
 	short level = 0;
 	

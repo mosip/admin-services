@@ -28,9 +28,9 @@ import org.mockito.Mockito;
 import org.mockito.MockitoAnnotations;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -58,7 +58,7 @@ import static org.springframework.test.web.client.response.MockRestResponseCreat
 @AutoConfigureMockMvc
 public class UserDetailsServiceTest {
 	
-		@MockBean
+	@MockitoBean
 	private PublisherClient<String,EventModel,HttpHeaders> publisher;
 
 	@Autowired
@@ -90,7 +90,7 @@ public class UserDetailsServiceTest {
 	
 	private StringBuilder userDetailsUri;
 	
-	@MockBean
+	@MockitoBean
 	private AuditUtil auditUtil;
 
 
@@ -102,6 +102,7 @@ public class UserDetailsServiceTest {
 
 	@Before
 	public void setup() {
+		MockitoAnnotations.openMocks(this);
 		userDetailsUri = new StringBuilder();
 		userDetailsUri.append(authUserDetailsBaseUri).append(authUserDetailsUri);
 		doNothing().when(auditUtil).auditRequest(Mockito.anyString(), Mockito.anyString(), Mockito.anyString(),Mockito.anyString());

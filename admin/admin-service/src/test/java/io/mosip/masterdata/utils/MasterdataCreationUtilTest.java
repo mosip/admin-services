@@ -6,7 +6,7 @@ package io.mosip.masterdata.utils;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.http.HttpHeaders;
 import org.springframework.security.test.context.support.WithUserDetails;
 import org.springframework.test.context.junit4.SpringRunner;
@@ -26,13 +26,13 @@ import io.mosip.masterdata.utils.MasterdataCreationUtil;
 @RunWith(SpringRunner.class)
 public class MasterdataCreationUtilTest {
 
-	@MockBean
+	@MockitoBean
 	private MasterdataCreationUtil masterdataCreationUtil;
 	
-		@MockBean
+	@MockitoBean
 	private PublisherClient<String,EventModel,HttpHeaders> publisher;
 	
-	@MockBean
+	@MockitoBean
 	private TemplateService templateService;
 
 	private String id;

@@ -13,9 +13,9 @@ import org.junit.runners.MethodSorters;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithUserDetails;
@@ -48,7 +48,7 @@ public class ZoneUserControllerTest {
 	@Autowired
 	public MockMvc mockMvc;
 
-	@MockBean
+	@MockitoBean
 	private PublisherClient<String, EventModel, HttpHeaders> publisher;
 	
 	@Value("${zone.user.details.url}")
@@ -57,7 +57,7 @@ public class ZoneUserControllerTest {
 	private RestTemplate restTemplate;
 
 
-	@MockBean
+	@MockitoBean
 	private AuditUtil auditUtil;
 	private ObjectMapper mapper;
 	private RequestWrapper<SearchDtoWithoutLangCode> sr = new RequestWrapper<>();

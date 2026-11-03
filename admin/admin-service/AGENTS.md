@@ -22,7 +22,10 @@ java -jar target/admin-service-*.jar
 ```
 
 - Main class: `io.mosip.mergedadmin.AdminBootApplication`.
-- Configuration comes from the config server (`bootstrap.properties`: `spring.cloud.config.name=admin`).
+- Configuration comes from the config server (`application.properties`:
+  `spring.config.import=optional:configserver:`, `spring.cloud.config.name=application,kernel,admin`). There is no
+  Spring Cloud bootstrap context; keep `spring-cloud-starter-bootstrap` off the classpath (a dependency that
+  brings it, like `kernel-keymanager-service`, must exclude it).
 - Swagger UI: `/v1/admin/swagger-ui.html` (one UI, one group per module); masterdata's group directly:
   `/v1/masterdata/swagger-ui.html`.
 - Actuator: `/v1/admin/actuator`.
@@ -40,6 +43,13 @@ mvn test -Dtest=ApplicantTypeControllerTest     # a single test class
   `io.mosip.masterdata.TestBootApplication`. `io.mosip.mergedadmin.FullApplicationContextTest` starts the
   complete application and checks how the modules fit together (URL prefixes, error shapes, Swagger groups,
   shared beans).
+- `kernel-auth-adapter` is kept off the unit-test classpath (surefire `classpathDependencyExcludes`): its
+  `BeanConfig` would clash with the test `restTemplate` beans. The OpenID bridge classes it bundles
+  (`io.mosip.kernel.openid.bridge`, e.g. `LoginService`, needed by `kernel-authcodeflowproxy-api`) are
+  unpacked into `target/test-classes` by the `maven-dependency-plugin` execution
+  `unpack-auth-adapter-openid-for-tests`, on every build, from `${kernel.auth.adapter.version}`.
+  - From an IDE, run `mvn test-compile` once (and again after an IDE "Rebuild"), or delegate the IDE build to
+    Maven; otherwise `FullApplicationContextTest` fails with `LoginService` not found.
 
 ## Packages — what goes where
 
@@ -101,7 +111,7 @@ repository, `dto/`, `entity/`, `exception/`, `RequestWrapper`/`ResponseWrapper`)
   - test scan filters in `FullApplicationContextTest`
   - configuration values naming a class: `hibernate.empty.interceptor`
 - Move files with `git mv` so their history follows them.
-- Keep the line endings of the file you edit: some files use CRLF (e.g. `src/main/resources/bootstrap.properties`).
+- Keep the line endings of the file you edit: some files use CRLF (e.g. `src/main/resources/application.properties`).
   Check `git diff --numstat` for unexpected whole-file changes before committing.
 - Add tests for module wiring to `FullApplicationContextTest`.
 
@@ -118,6 +128,9 @@ repository, `dto/`, `entity/`, `exception/`, `RequestWrapper`/`ResponseWrapper`)
 - Don't add another `AntPathMatcher` bean, another `@Primary ObjectMapper`, or another datasource for
   `mosip_master`.
 - Don't set `server.servlet.context-path`; prefixes come from `ApiPathPrefixConfig`.
+- Don't add `kernel-openid-bridge-api` as a dependency; it is retired and `kernel-auth-adapter` carries its
+  classes. Don't put `kernel-auth-adapter` on the unit-test classpath or unpack its `io/mosip/kernel/auth/**`
+  for tests: its `BeanConfig` clashes with the test `restTemplate` beans.
 
 ## Adding a service module
 

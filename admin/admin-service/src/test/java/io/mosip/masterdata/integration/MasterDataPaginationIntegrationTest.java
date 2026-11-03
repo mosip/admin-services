@@ -17,9 +17,9 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.dao.DataRetrievalFailureException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -108,58 +108,58 @@ public class MasterDataPaginationIntegrationTest {
 	List<DeviceType> deviceTypelist;
 	List<DeviceSpecification> deviceSpecificationlist;
 	
-		@MockBean
+	@MockitoBean
 	private PublisherClient<String,EventModel,HttpHeaders> publisher;
 
-	@MockBean
+	@MockitoBean
 	BlocklistedWordsRepository wordsRepository;
 
-	@MockBean
+	@MockitoBean
 	TitleRepository titleRepository;
 
-	@MockBean
+	@MockitoBean
 	DocumentCategoryRepository documentCategoryRepository;
 
-	@MockBean
+	@MockitoBean
 	DocumentTypeRepository documentTypeRepository;
 
-	@MockBean
+	@MockitoBean
 	ValidDocumentRepository validDocumentRepository;
 
-	@MockBean
+	@MockitoBean
 	IndividualTypeRepository individualTypeRepository;
 
-	@MockBean
+	@MockitoBean
 	LocationRepository locationRepository;
 
-	@MockBean
+	@MockitoBean
 	TemplateRepository templateRepository;
 
-	@MockBean
+	@MockitoBean
 	HolidayRepository holidayRepository;
 
-	@MockBean
+	@MockitoBean
 	RegistrationCenterTypeRepository registrationCenterTypeRepository;
 
-	@MockBean
+	@MockitoBean
 	GenderTypeRepository genderTypeRepository;
 
-	@MockBean
+	@MockitoBean
 	MachineTypeRepository machineTypeRepository;
 
-	@MockBean
+	@MockitoBean
 	MachineSpecificationRepository machineSpecificationRepository;
 
-	@MockBean
+	@MockitoBean
 	DeviceTypeRepository deviceTypeRepository;
 
-	@MockBean
+	@MockitoBean
 	DeviceSpecificationRepository deviceSpecificationRepository;
 
 	@Autowired
 	private MockMvc mockMvc;
 
-	@MockBean
+	@MockitoBean
 	private AuditUtil auditUtil;
 
 	@Before

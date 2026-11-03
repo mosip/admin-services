@@ -21,9 +21,9 @@ import org.junit.runner.RunWith;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithUserDetails;
@@ -138,17 +138,17 @@ public class MasterdataControllerTest {
 	@Autowired
 	public MockMvc mockMvc;
 	
-		@MockBean
+	@MockitoBean
 	private PublisherClient<String,EventModel,HttpHeaders> publisher;
 
-	@MockBean
+	@MockitoBean
 	AuditUtil auditUtil;
 
 	@Qualifier("restTemplateConfig")
-	@MockBean
+	@MockitoBean
 	private RestTemplate restTemplate;
 
-	@MockBean
+	@MockitoBean
 	private BiometricTypeService biometricTypeService;
 
 	private BiometricTypeDto biometricTypeDto1 = new BiometricTypeDto();
@@ -157,20 +157,20 @@ public class MasterdataControllerTest {
 	private List<BiometricTypeDto> biometricTypeDtoList = new ArrayList<>();
 	private BiometricTypeResponseDto biometricTypeResponseDto;
 
-	@MockBean
+	@MockitoBean
 	private ApplicationService applicationService;
 
 	private ApplicationDto applicationDto = new ApplicationDto();
 
 	private List<ApplicationDto> applicationDtoList = new ArrayList<>();
 
-	@MockBean
+	@MockitoBean
 	private BiometricAttributeService biometricAttributeService;
 
-	@MockBean
+	@MockitoBean
 	private RegWorkingNonWorkingService regWorkingNonWorkingService;
 
-	@MockBean
+	@MockitoBean
 	private ExceptionalHolidayService exceptionalHolidayService;
 
 	// private final String BIOMETRIC_ATTRIBUTE_EXPECTED = "{
@@ -185,23 +185,23 @@ public class MasterdataControllerTest {
 
 	private List<DocumentCategoryDto> documentCategoryDtoList = new ArrayList<>();
 
-	@MockBean
+	@MockitoBean
 	private DocumentCategoryService documentCategoryService;
 	private DocumentCategoryResponseDto documentCategoryResponseDto = new DocumentCategoryResponseDto();
 
-	@MockBean
+	@MockitoBean
 	private DocumentTypeService documentTypeService;
 	
-	@MockBean
+	@MockitoBean
 	private DeviceService deviceService;
 	
-	@MockBean
+	@MockitoBean
 	private DeviceSpecificationService deviceSpecificationService;
 	
-	@MockBean
+	@MockitoBean
 	private DeviceTypeService deviceTypeService;
 	
-	@MockBean
+	@MockitoBean
 	private DynamicFieldService dynamicFieldService;
 
 	// private final String DOCUMENT_TYPE_EXPECTED = "{ \"documents\": [ { \"code\":
@@ -214,7 +214,7 @@ public class MasterdataControllerTest {
 
 	List<DocumentTypeDto> documentTypeDtos = null;
 
-	@MockBean
+	@MockitoBean
 	private IdTypeRepository repository;
 
 	private IdType idType;
@@ -223,7 +223,7 @@ public class MasterdataControllerTest {
 
 	private BlockListedWordsResponse blockListedWordsResponse;
 
-	@MockBean
+	@MockitoBean
 	private LanguageService languageService;
 
 	// private static final String LANGUAGE_JSON_STRING = "{ \"languages\": [ {
@@ -236,19 +236,19 @@ public class MasterdataControllerTest {
 
 	private static String LOCATION_JSON_EXPECTED_POST = null;
 	LocationHierarchyDto locationHierarchyDto = null;
-	@MockBean
+	@MockitoBean
 	private LocationService locationService;
 
-	@MockBean
+	@MockitoBean
 	private MachineService machineService;
 
-	@MockBean
+	@MockitoBean
 	private MachineSpecificationService machineSpecificationService;
 
-	@MockBean
+	@MockitoBean
 	private MachineTypeService machineTypeService;
 
-	@MockBean
+	@MockitoBean
 	private LocationHierarchyService locationHierarchyService;
 
 	LocationDto locationDto = null;
@@ -259,18 +259,18 @@ public class MasterdataControllerTest {
 	LocationHierarchyLevelResponseDto locationHierarchyLevelResponseDto = null;
 	LocationHierarchyLevelDto locationHierarchyLevelDto = null;
 
-	@MockBean
+	@MockitoBean
 	private HolidayRepository holidayRepository;
-	@MockBean
+	@MockitoBean
 	private RegistrationCenterRepository registrationCenterRepository;
 
-	@MockBean
+	@MockitoBean
 	private RegistrationCenterService registrationCenterService;
 	
-	@MockBean
+	@MockitoBean
 	RegistrationCenterTypeService registrationCenterTypeService;
 
-	@MockBean
+	@MockitoBean
 	HolidayService holidayService;
 
 	private RegistrationCenter registrationCenter;
@@ -278,26 +278,26 @@ public class MasterdataControllerTest {
 
 	private ApplicationResponseDto applicationResponseDto = new ApplicationResponseDto();
 
-	@MockBean
+	@MockitoBean
 	private TemplateService templateService;
 
 	private CodeAndLanguageCodeID codeAndLanguageCodeId;
 
-	@MockBean
+	@MockitoBean
 	private BlocklistedWordsService blocklistedWordsService;
 
 	private List<TemplateDto> templateDtoList = new ArrayList<>();
 
-	@MockBean
+	@MockitoBean
 	private TemplateFileFormatService templateFileFormatService;
 	
-	@MockBean
+	@MockitoBean
 	private ZoneService zoneService;
 	
-	@MockBean
+	@MockitoBean
 	LocalDateTimeUtil localDateTimeUtil;
 
-	@MockBean
+	@MockitoBean
 	DynamicFieldRepository dynamicFieldRepository;
 
 	private ObjectMapper mapper;

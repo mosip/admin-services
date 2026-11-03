@@ -28,9 +28,9 @@ import org.junit.runners.MethodSorters;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -62,107 +62,107 @@ public class IntegratedRepositoryTest {
 	@Autowired
 	public MockMvc mockMvc;
 
-	@MockBean
+	@MockitoBean
 	private PublisherClient<String, EventModel, HttpHeaders> publisher;
 
-	@MockBean
+	@MockitoBean
 	private AuditUtil auditUtil;
 	private ObjectMapper mapper;
 
-	@MockBean
+	@MockitoBean
 	private MachineHistoryRepository historyRepository;
 
 	@Autowired
 	private ValidDocumentRepository validDocumentRepository;
 
-	@MockBean
+	@MockitoBean
 	private UserDetailsHistoryRepository userHistoryRepository;
 
 	private List<MachineHistory> machinesHistories = new ArrayList<>();
 	private List<UserDetailsHistory> usersHistories = new ArrayList<>();
 
-	@MockBean
+	@MockitoBean
 	private LocationHierarchyRepository locHierarchyRepo;
 
-	@MockBean
+	@MockitoBean
 	private TemplateFileFormatRepository templateFileFormatRepository;
 
-	@MockBean
+	@MockitoBean
 	private DocumentTypeRepository documentTypeRepository;
 
-	@MockBean
+	@MockitoBean
 	private DocumentCategoryRepository documentCategoryRepository;
 
-	@MockBean
+	@MockitoBean
 	private RegistrationCenterTypeRepository registrationCenterTypeRepository;
 
-	@MockBean
+	@MockitoBean
 	private DeviceTypeRepository deviceTypeRepository;
 
-	@MockBean
+	@MockitoBean
 	private BlocklistedWordsRepository blocklistedWordsRepository;
 
-	@MockBean
+	@MockitoBean
 	private TemplateRepository templateRepository;
 
-	@MockBean
+	@MockitoBean
 	private ZoneRepository zoneRepository;
 
-	@MockBean
+	@MockitoBean
 	private ExceptionalHolidayRepository expHoliday;
 
-	@MockBean
+	@MockitoBean
 	private ValidDocumentRepository vdocumentRepository;
 
-	@MockBean
+	@MockitoBean
 	private DeviceSpecificationRepository deviceSpecificationRepository;
 
-	@MockBean
+	@MockitoBean
 	private MachineTypeRepository machineTypeRepository;
 
-	@MockBean
+	@MockitoBean
 	private MachineSpecificationRepository machineSpecificationRepository;
 
-	@MockBean
+	@MockitoBean
 	private DynamicFieldRepository dynamicFieldRepository;
 
-	@MockBean
+	@MockitoBean
 	private DaysOfWeekListRepo daysOfWeekRepo;
 
-	@MockBean
+	@MockitoBean
 	@Qualifier("workingDaysRepo")
 	private RegWorkingNonWorkingRepo workingDaysRepo;
 
-	@MockBean
+	@MockitoBean
 	private MachineRepository machineRepository;
 
-	@MockBean
+	@MockitoBean
 	private DeviceRepository deviceRepository;
 
-	@MockBean
+	@MockitoBean
 	private RegistrationCenterRepository registrationCenterRepository;
 
-	@MockBean
+	@MockitoBean
 	private ZoneUserHistoryRepository zoneUserHistoryRepo;
 
-	@MockBean
+	@MockitoBean
 	private ZoneUserRepository zoneUserRepo;
 
-	@MockBean
+	@MockitoBean
 	private LanguageRepository languageRepository;
-	@MockBean
+	@MockitoBean
 	private LocationRepository locReg;
 
-	@MockBean
+	@MockitoBean
 	private UserDetailsRepository userDetailsRepository;
 
-	@MockBean
+	@MockitoBean
 	private IdentitySchemaRepository identitySchemaRepository;
 
-	@MockBean
+	@MockitoBean
 	private UISpecService uiSpecService;
 
-	@MockBean
+	@MockitoBean
 	private TitleRepository titleRepository;
 
 	IdentitySchema is = null;
