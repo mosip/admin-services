@@ -52,7 +52,7 @@ admin-service runs on your machine. Everything it calls runs in Docker.
 |---|---|---|---|
 | admin-service | 8086 | real | runs on the host, not in Docker |
 | PostgreSQL | 5456 | real | `postgres` / `mosip123`; `masteruser`, `keymgruser` / `mosip123` |
-| Config server | 51200 | real | native mode over `deps/mosip-config` (port 51000 inside the container) |
+| Config server | 51200 | real | native mode over `deps/mosip-config` and `deps/keymanager/keymanager-local.properties` (port 51000 inside the container) |
 | WireMock | 8083 | mock | IAM, auditmanager, authmanager userdetails, WebSub hub, regproc, idrepo, digitalcard |
 | Keymanager | 8089 | real | no token check; keys created on first start |
 | keymanager-keys-init | – | – | runs `chown` on the keystore volume before keymanager starts, then exits |
@@ -108,7 +108,7 @@ admin-service runs on your machine. Everything it calls runs in Docker.
    ```
    Every line should be `[ OK ]`.
 4. After a change, restart admin-service, then run `smoke` again. The containers keep running.
-   - Overlay edit (`deps/mosip-config/admin-local.properties`): IDE: stop and run again. Jar: Ctrl+C, then `run`.
+   - Local config edit (`admin-service/src/main/resources/application-local.properties`): IDE: stop and run again. Jar: Ctrl+C, `build`, then `run`.
    - Code change: IDE: stop and run again (the IDE recompiles). Jar: Ctrl+C, `build`, then `run`.
 5. To stop, stop admin-service, then `./run-local-stack.sh down` (the database and keys are kept), or leave the containers running for next time.
 
@@ -127,8 +127,8 @@ The API test rig always tests 8086. To test the second instance with the rig, se
 
 | What | Where | Notes |
 |---|---|---|
-| admin-service config | `deps/mosip-config/admin-local.properties` | **All local changes go here**: localhost URLs and ports, DB, and the values a cluster injects from secrets |
-| Keymanager config | `deps/mosip-config/keymanager-local.properties` | PKCS12 keystore, DB, placeholder salts, Spring Security off |
+| admin-service config | `../admin-service/src/main/resources/application-local.properties` | **All local changes go here**: localhost URLs and ports, DB, and the values a cluster injects from secrets. Active only with the `local` profile |
+| Keymanager config | `deps/keymanager/keymanager-local.properties` | PKCS12 keystore, DB, placeholder salts, Spring Security off |
 | Shared config | `deps/mosip-config/*-default.properties`, `identity-mapping.json`, `applicanttype.mvel` | Verbatim copies from the `mosip-config` repo. Do not edit them (see `deps/mosip-config/README.md`) |
 | Containers, ports, images | `deps/docker-compose.yml` | |
 | Database setup | `deps/init.sql`, `deps/keymanager/db_scripts/mosip_keymgr/` | Run once, on an empty volume. The keymanager scripts are a verbatim copy (see `deps/keymanager/README.md`) |
@@ -143,22 +143,23 @@ Each folder under `deps/` and `tools/jwt/` has a `README.md` with what it contai
 
 ### How admin-service gets its configuration
 
-admin-service gets its configuration from the config server, which serves the files in `deps/mosip-config`. When the same key is in more than one file, the file higher in this list wins:
+admin-service gets the shared configuration from the config server, which serves the `*-default` files in `deps/mosip-config`. Its local values are in its own `admin-service/src/main/resources/application-local.properties`, loaded only with the `local` profile (`-Dspring.profiles.active=default,local`). When the same key is set more than once, the source higher in this list wins:
 
-1. `admin-local.properties`: local values; **put your changes here**. Loaded only with the `local` profile (`-Dspring.profiles.active=default,local`)
-2. `admin-default.properties`
-3. `kernel-default.properties`
-4. `application-default.properties`
+1. `-D` options and environment variables
+2. `application-local.properties`: local values; **put your changes here**
+3. `admin-default.properties`
+4. `kernel-default.properties`
+5. `application-default.properties`
 
-**Do not use `-D` options to change a value.** Values from the config server win over `-D` options, so a `-D` option has no effect when a file above sets the same key. Only these `-D` options work, because no served file sets them:
+`application-local.properties` beats the config server because it sets `spring.cloud.config.override-none=true`. Keep the `-D` options for what differs per run:
 
 | `-D` option | Purpose |
 |---|---|
-| `-Dspring.profiles.active=default,local` | Turns on the `local` profile, so `admin-local.properties` is loaded |
+| `-Dspring.profiles.active=default,local` | Turns on the `local` profile, so `application-local.properties` is loaded |
 | `-Dspring.cloud.config.uri=http://localhost:51200/config` | Where the config server is |
 | `-Dserver.port=8096` | A different port, for example for a second instance |
 
-**After you edit a file:** restart admin-service. The config server needs no restart; it reads the files again on every request. Details and checks: `deps/mosip-config/README.md`.
+**After you edit `application-local.properties`:** restart admin-service; for the jar, `build` first (the file is packaged in it). After a `*-default` refresh, restart admin-service; the config server needs no restart. Details and checks: `deps/mosip-config/README.md`.
 
 ## Script commands
 
@@ -283,7 +284,7 @@ Tests the masterdata and admin APIs (`/v1/masterdata/**`, `/v1/admin/**`) in thr
 | Main class | `io.mosip.testrig.apirig.masterdata.testrunner.MosipTestRunner` |
 | Working directory | `api-test` |
 | VM options | `-Dmodules=masterdata -Denv.user=api-internal.local -Denv.endpoint=http://localhost:8083 -Denv.testLevel=smokeAndRegression` |
-| Environment variables | `keycloak-external-url=http://localhost:8083`, `db-server=localhost`, `db-port=5456`, `postgres-password=mosip123`, `mosip_components_base_urls=` (empty) |
+| Environment variables | `keycloak-external-url=http://localhost:8083`, `db-server=localhost`, `db-port=5456`, `postgres-password=mosip123`, `mosip_components_base_urls=` (empty), `actuatorMasterDataEndpoint=/v1/admin/actuator/env` |
 
 **Run from the command line** (bash: macOS, Linux, or Git Bash on Windows), in the `api-test` folder:
 
@@ -297,6 +298,7 @@ Tests the masterdata and admin APIs (`/v1/masterdata/**`, `/v1/admin/**`) in thr
    SEP=':'; [[ "$OS" == "Windows_NT" ]] && SEP=';'
    env 'keycloak-external-url=http://localhost:8083' 'db-server=localhost' 'db-port=5456' \
        'postgres-password=mosip123' 'mosip_components_base_urls=' \
+       'actuatorMasterDataEndpoint=/v1/admin/actuator/env' \
      java -Dmodules=masterdata -Denv.user=api-internal.local -Denv.endpoint=http://localhost:8083 \
        -Denv.testLevel=smokeAndRegression -cp "target/classes${SEP}$(cat target/cp.txt)" \
        io.mosip.testrig.apirig.masterdata.testrunner.MosipTestRunner
@@ -328,7 +330,7 @@ admin-service uses keymanager to sign data and to serve its certificates (`/v1/a
 | Keys | Keystore `admin-local-ks.p12` in the Docker volume `admin-local_keymanager-keys` |
 | Key records | Database `mosip_keymgr`, built from `deps/keymanager/db_scripts` (keymanager tag `v1.4.1`) |
 | Start-up | `deps/keymanager/bootstrap.sh`: creates the `ROOT`, `KERNEL` and `KERNEL:SIGN` keys on the first start and reuses them afterwards |
-| Config | `deps/mosip-config/keymanager-local.properties` |
+| Config | `deps/keymanager/keymanager-local.properties` |
 
 **Good to know**
 
@@ -340,8 +342,8 @@ More details, and how to move to a new keymanager release: `deps/keymanager/READ
 
 ## Rules
 
-- Local changes go in the `*-local.properties` overlays. Keep the `*-default` files, `identity-mapping.json`, `applicanttype.mvel` and `deps/mosip-data/xlsx` identical to their source repos, and refresh them by copying.
-- Change a served config value in the overlay, not as a `-D` option, because the config server overrides `-D` options. Only `server.port` and `spring.cloud.config.uri` work as `-D` options.
+- Local changes go in admin-service's `application-local.properties` and in `keymanager-local.properties`. Keep the `*-default` files, `identity-mapping.json`, `applicanttype.mvel` and `deps/mosip-data/xlsx` identical to their source repos, and refresh them by copying.
+- Change a served config value in `application-local.properties`, which wins over the config server.
 - Tokens: edit `tools/jwt/tokens.properties` and run `tokens`. Never edit `keycloak-authmanager.json` by hand. The JWT issuer must stay `http://localhost:8083/auth/realms/mosip`.
 - Commit `keycloak-authmanager.json` only together with a `tokens.properties` change. Never commit `keys/jwt-signing-key.pem`.
 - After editing a WireMock mapping file, recreate the `wiremock` container or run `curl -X POST http://localhost:8083/__admin/mappings/reset`.
@@ -365,7 +367,7 @@ After any fix, run `./run-local-stack.sh smoke` (add the port if the app is not 
 | `Bind for 0.0.0.0:<port> failed: port is already allocated` | Another process or stack uses 5456, 51200, 8083 or 8089 | 1. `lsof -nP -iTCP:<port> -sTCP:LISTEN` to see what holds the port.<br>2. If it is a container of another stack: `docker ps --filter publish=<port>`, then `docker stop <name>`. Otherwise stop that process.<br>3. `./run-local-stack.sh up`<br>4. `status`: all four containers `healthy` |
 | postgres `exited` on the first `up` or `wipe` | `init.sql` or a `db_scripts` file failed; the init stops at the first error | 1. `./run-local-stack.sh logs postgres` and find `psql:<file>:<line>: ERROR`.<br>2. Fix that file.<br>3. `./run-local-stack.sh wipe`: a failed init leaves a half-built database that a plain `up` does not rebuild.<br>4. `status`: postgres `healthy` |
 | config-server `unhealthy` | Usually a slow start (Docker short of CPU or memory). Rarely, an exception at start | 1. `./run-local-stack.sh logs config-server`.<br>2. Still starting (no exception): run `./run-local-stack.sh up` again.<br>3. An exception: check that `deps/mosip-config` exists and is readable, then `up`.<br>4. `curl -s -o /dev/null -w '%{http_code}' http://localhost:51200/config/admin/default,local` returns `200` |
-| The app does not see a config change | The file name or profile is wrong, or the app was not restarted | 1. `curl -s http://localhost:51200/config/admin/default,local \| grep <key>` to see whether the value is served.<br>2. Not served: the file must be `deps/mosip-config/admin-local.properties`, and the app must run with `-Dspring.profiles.active=default,local`.<br>3. Restart admin-service (the config server needs no restart) |
+| The app does not see a config change | The profile is wrong, or the app was not restarted (the jar not rebuilt) | 1. The change must be in `admin-service/src/main/resources/application-local.properties`, and the app must run with `-Dspring.profiles.active=default,local`.<br>2. Restart admin-service; for the jar, `build` first.<br>3. Check the value the app uses: `curl -s http://localhost:8086/v1/admin/actuator/env/<key>` |
 | wiremock `exited`, log shows `MappingFileException: Error loading file .../<name>.json` | A mapping file is not valid JSON | 1. `python3 -m json.tool deps/wiremock/mappings/<name>.json` to find the line.<br>2. Fix the file (for `keycloak-authmanager.json`, fix `tools/jwt` and run `tokens` instead).<br>3. `./run-local-stack.sh up`<br>4. `status`: wiremock `healthy` |
 | WireMock returns 404 for a call | No stub matches the call | 1. `curl -s http://localhost:8083/__admin/requests/unmatched` to see the method, URL and body.<br>2. Add a stub to `deps/wiremock/mappings/admin-services.json`.<br>3. `curl -X POST http://localhost:8083/__admin/mappings/reset` to reload.<br>4. Repeat the call |
 | API returns 401 with a token | The token was signed with another key than the JWKS admin-service loaded (a new key was created, or a changed `keycloak-authmanager.json` was pulled), or the user is not in `tokens.properties` | 1. Reload WireMock: `curl -X POST http://localhost:8083/__admin/mappings/reset`.<br>2. Restart admin-service so it reloads the JWKS.<br>3. Get a new token (see the "Authentication" section) and repeat the call.<br>4. Still 401: add the user and roles to `tools/jwt/tokens.properties`, run `./run-local-stack.sh tokens`, then steps 2 and 3 |
@@ -379,7 +381,7 @@ Every line from `deps/keymanager/bootstrap.sh` starts with `keymanager-bootstrap
 | Symptom | Cause | Steps to fix |
 |---|---|---|
 | keymanager `unhealthy` | One of the errors below | 1. `./run-local-stack.sh logs`<br>2. Find the `keymanager-bootstrap: ERROR` line and follow its row |
-| `keymanager-bootstrap: ERROR: keymanager exited` | Keymanager stopped while starting: usually a value is missing from `keymanager-local.properties` (`Could not resolve placeholder`), or `mosip_keymgr` cannot be reached | 1. In the log, find the first `Caused by` above the error.<br>2. `Could not resolve placeholder 'x'`: add `x` to `deps/mosip-config/keymanager-local.properties`. A database error: check that postgres is `healthy`.<br>3. `docker compose -f deps/docker-compose.yml restart keymanager`<br>4. `status`: keymanager `healthy` |
+| `keymanager-bootstrap: ERROR: keymanager exited` | Keymanager stopped while starting: usually a value is missing from `keymanager-local.properties` (`Could not resolve placeholder`), or `mosip_keymgr` cannot be reached | 1. In the log, find the first `Caused by` above the error.<br>2. `Could not resolve placeholder 'x'`: add `x` to `deps/keymanager/keymanager-local.properties`. A database error: check that postgres is `healthy`.<br>3. `docker compose -f deps/docker-compose.yml restart keymanager`<br>4. `status`: keymanager `healthy` |
 | `keymanager-bootstrap: ERROR: {...}` after `generateMasterKey ...` | Keymanager refused to create a key. With a `KER-KMA-...` code, the keystore and `mosip_keymgr` are out of step | 1. `./run-local-stack.sh wipe` (resets both together).<br>2. Same error again: check that the keystore settings in `keymanager-local.properties` were not changed.<br>3. `status`: keymanager `healthy` |
 | `keymanager-bootstrap: ERROR: KERNEL:SIGN certificate not available` | The keys were created but cannot be read back | 1. `./run-local-stack.sh wipe`<br>2. `status`: keymanager `healthy` |
 | `keymanager-bootstrap: ERROR: health timeout` | No healthy response within 4 minutes: Docker short of CPU or memory, or config-server not answering | 1. `status`: config-server must be `healthy`; if not, follow its row.<br>2. `docker stats --no-stream`: give Docker Desktop at least 4 GB (the stack uses about 1.8 GB) and stop unrelated containers.<br>3. `docker compose -f deps/docker-compose.yml restart keymanager`<br>4. `status`: keymanager `healthy` |
@@ -391,9 +393,9 @@ Every line from `deps/keymanager/bootstrap.sh` starts with `keymanager-bootstrap
 
 | Symptom | Cause | Steps to fix |
 |---|---|---|
-| App: `Could not resolve placeholder 'x'` | A value the cluster injects is missing | 1. Add `x` to `deps/mosip-config/admin-local.properties`.<br>2. Restart admin-service |
+| App: `Could not resolve placeholder 'x'` | A value the cluster injects is missing | 1. Add `x` to `admin-service/src/main/resources/application-local.properties`.<br>2. Restart admin-service |
 | App: `Connection refused: localhost:51000` | The config server address is missing, so the default port is used | 1. Add `-Dspring.cloud.config.uri=http://localhost:51200/config` to the VM options.<br>2. Restart admin-service |
-| App: `No servers available for service: localhost` | The `local` overlay is not applied, so `spring.cloud.loadbalancer.enabled=false` is missing | 1. Check the VM option `-Dspring.profiles.active=default,local`.<br>2. `curl -s http://localhost:51200/config/admin/default,local \| grep loadbalancer` shows the value.<br>3. Restart admin-service |
+| App: `No servers available for service: localhost` | The `local` profile is not active, so `application-local.properties` (with `spring.cloud.loadbalancer.enabled=false`) is not loaded | 1. Check the VM option `-Dspring.profiles.active=default,local`.<br>2. Restart admin-service |
 | `Port 8086 already in use` | Another instance is running | 1. `lsof -nP -iTCP:8086 -sTCP:LISTEN` to find it.<br>2. Stop it, or run the second instance with `run 8096` and check it with `smoke 8096` |
 | `run`: `admin-service jar not found` | The jar is not built | 1. `./run-local-stack.sh build`<br>2. `./run-local-stack.sh run` |
 | `run`: `config server not reachable` | The stack is not up | 1. `./run-local-stack.sh up`<br>2. `./run-local-stack.sh run` |
@@ -407,10 +409,10 @@ local-dev-setup/
 ├─ deps/
 │  ├─ docker-compose.yml           postgres, config-server, wiremock, keymanager, masterdata-loader
 │  ├─ init.sql                     mosip_master + mosip_keymgr
-│  ├─ mosip-config/                config served by the config server
+│  ├─ mosip-config/                verbatim mosip-config copies, served by the config server
 │  ├─ mosip-data/xlsx/             sample test data, loaded by masterdata-loader
 │  ├─ wiremock/mappings/           keycloak-authmanager.json (generated), admin-services.json, api-test-rig.json
-│  └─ keymanager/                  bootstrap.sh, db_scripts/mosip_keymgr (keymanager v1.4.1)
+│  └─ keymanager/                  bootstrap.sh, keymanager-local.properties, db_scripts/mosip_keymgr (keymanager v1.4.1)
 ├─ keys/
 │  └─ jwt-signing-key.pem          signs the WireMock IAM tokens (created by tokens, gitignored)
 └─ tools/jwt/                      token generator and token definitions

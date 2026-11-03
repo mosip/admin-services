@@ -25,13 +25,18 @@ How-to for humans: `README.md`. Per-folder rules and refresh steps: the `README.
 
 ## Local configuration
 
-**Config served by the config server** (`deps/mosip-config/`)
+**admin-service** (in the app, `local` profile only)
 
 | File | Purpose | Edit? |
 |---|---|---|
-| `admin-local.properties` | admin-service overlay: all local changes | Yes |
-| `keymanager-local.properties` | keymanager overlay | Yes |
-| `*-default.properties`, `identity-mapping.json`, `applicanttype.mvel` | Verbatim `mosip-config` copies | No |
+| `../admin-service/src/main/resources/application-local.properties` | All local admin-service values; wins over the config server (`spring.cloud.config.override-none=true`) | Yes |
+
+**Config served by the config server**
+
+| File | Purpose | Edit? |
+|---|---|---|
+| `deps/keymanager/keymanager-local.properties` | keymanager overlay | Yes |
+| `deps/mosip-config/*-default.properties`, `identity-mapping.json`, `applicanttype.mvel` | Verbatim `mosip-config` copies | No |
 
 **Stack and database**
 
@@ -95,7 +100,7 @@ All commands run from `admin/local-dev-setup/`.
 (cd ../admin-service && mvn test)               # for code changes
 ```
 
-Skip this step for a config-only change (an overlay in `deps/mosip-config/`).
+For a change to `application-local.properties` only, `build` is enough (the file is packaged in the jar). Skip this step for a `keymanager-local.properties` change.
 
 ### 3. Start the agent instance
 
@@ -109,7 +114,7 @@ Watch `<log>`, not a fixed sleep (start-up takes about 10 s):
 |---|---|
 | `Started AdminBootApplication` | Ready, go to step 4 |
 | `APPLICATION FAILED TO START` | Start-up failed; read the log above it |
-| `Could not resolve placeholder` | A value is missing from `admin-local.properties` |
+| `Could not resolve placeholder` | A value is missing from `application-local.properties` |
 | `Port 8096 was already in use` | An earlier agent instance is still running; stop it first |
 
 ### 4. Check the instance
@@ -149,6 +154,7 @@ rig ──► WireMock :8083 (env.endpoint) ──► gateway stubs (deps/wiremo
    SEP=':'; [[ "$OS" == "Windows_NT" ]] && SEP=';'
    env 'keycloak-external-url=http://localhost:8083' 'db-server=localhost' 'db-port=5456' \
        'postgres-password=mosip123' 'mosip_components_base_urls=' \
+       'actuatorMasterDataEndpoint=/v1/admin/actuator/env' \
      java -Dmodules=masterdata -Denv.user=api-internal.local -Denv.endpoint=http://localhost:8083 \
        -Denv.testLevel=smokeAndRegression -cp "target/classes${SEP}$(cat target/cp.txt)" \
        io.mosip.testrig.apirig.masterdata.testrunner.MosipTestRunner > <log> 2>&1 &
@@ -167,14 +173,14 @@ rig ──► WireMock :8083 (env.endpoint) ──► gateway stubs (deps/wiremo
 
 | Changed file | What to restart |
 |---|---|
-| `deps/mosip-config/admin-local.properties` | Your 8096 instance (step 3), then step 4 |
-| `deps/mosip-config/keymanager-local.properties` | `docker compose -f deps/docker-compose.yml restart keymanager`, wait for `healthy`, then step 4 |
+| `../admin-service/src/main/resources/application-local.properties` | `build`, your 8096 instance (step 3), then step 4 |
+| `deps/keymanager/keymanager-local.properties` | `docker compose -f deps/docker-compose.yml restart keymanager`, wait for `healthy`, then step 4 |
 
 ## Do
 
 - Read the folder's `README.md` before changing or refreshing it (`deps/mosip-config`, `deps/mosip-data`, `deps/keymanager`, `deps/wiremock`, `tools/jwt`): contents, rules, refresh steps, versions in use. Update the versions there after a refresh.
-- Edit only this tree. Put local config in the service's own overlay: `admin-local.properties` or `keymanager-local.properties`.
-- Change a value the config server serves in the overlay. The app uses bootstrap config, so config-server values override `-D` flags; only keys no served file sets (`server.port`, `spring.cloud.config.uri`) work as `-D`.
+- Edit only this tree and admin-service's `application-local.properties`. Put local config in the service's own local file: `application-local.properties` (admin-service) or `keymanager-local.properties`.
+- Change a value the config server serves in `application-local.properties`. Order for admin-service, highest first: `-D` and environment, `application-local.properties`, the config server's `*-default` files.
 - Users, clients and roles: edit `tools/jwt/tokens.properties`, then run `tokens`. Commit `keycloak-authmanager.json` only together with that change. A run that created a new key re-signs every token: restart admin-service.
 - Keep the JWT issuer `http://localhost:8083/auth/realms/mosip`.
 - WireMock stubs: put a stub in the file of the caller that sends the request; check priorities across all three mapping files first (catch-alls stay at 10); reload with POST `/__admin/mappings/reset`.
@@ -187,7 +193,7 @@ rig ──► WireMock :8083 (env.endpoint) ──► gateway stubs (deps/wiremo
 ## Don't
 
 - Edit the verbatim copies: `*-default` files, `identity-mapping.json`, `applicanttype.mvel`, `deps/mosip-data/xlsx`, `deps/keymanager/db_scripts`. Refresh them by copying from the source repo.
-- Add `kernel-local` or `application-local` overlays: they would apply to every service and beat `admin-default`.
+- Add `-local` files to `deps/mosip-config/` (verbatim copies only): admin-service's local values live in the app, keymanager's in `deps/keymanager/`, and `kernel-local` / `application-local` would apply to every service.
 - Change `admin-services/db_scripts` to make the local stack work: they are the real DB scripts for every environment.
 - Hand-edit `keycloak-authmanager.json`, or commit `keys/jwt-signing-key.pem`.
 - Run `tokens` after a clone, `up`, `down` or `wipe`: the committed JSON already has the tokens.
@@ -203,7 +209,7 @@ Full steps for each row: `README.md`, "Troubleshooting". `wipe` deletes the data
 | Symptom | Cause | Fix |
 |---|---|---|
 | App: `Connection refused` on `localhost:51000` | `-Dspring.cloud.config.uri` missing | Add `-Dspring.cloud.config.uri=http://localhost:51200/config`, restart the app |
-| App: `Could not resolve placeholder 'x'` | `x` missing from the overlay | Add it to `admin-local.properties`, restart the app |
+| App: `Could not resolve placeholder 'x'` | `x` missing from the local config | Add it to `application-local.properties`, restart the app (jar: `build` first) |
 | App: `No servers available for service: localhost` | `local` profile not active, so `spring.cloud.loadbalancer.enabled=false` is missing | Use `-Dspring.profiles.active=default,local`, restart the app |
 | App: `Port 8086 was already in use` | Another instance is running | Stop it, or use `run 8096` |
 | API returns 401 with a token | The app holds an old JWKS | Reload WireMock (`mappings/reset`), restart the app, get a new token |

@@ -1140,7 +1140,6 @@ public class MasterdataIntegrationTest {
 		devicePutDto.setZoneCode("MOR");
 
 		LocalDateTime specificDate = LocalDateTime.of(2018, Month.JANUARY, 1, 10, 10, 30);
-		Timestamp validDateTime = Timestamp.valueOf(specificDate);
 		deviceDto = new DeviceDto();
 		deviceDto.setDeviceSpecId("123");
 		//deviceDto.setId("1");
@@ -1176,7 +1175,7 @@ public class MasterdataIntegrationTest {
 		pageDeviceEntity = new PageImpl<>(devicelist);
 
 		objectList = new ArrayList<>();
-		Object objects[] = { "1001", "Laptop", "129.0.0.0", "123", "129.0.0.0", "1212", "eng", true, validDateTime,
+		Object objects[] = { "1001", "Laptop", "129.0.0.0", "123", "129.0.0.0", "1212", "eng", true, specificDate,
 				"NTH", "LaptopCode" };
 		objectList.add(objects);
 
@@ -4061,7 +4060,9 @@ public class MasterdataIntegrationTest {
 	public void getDeviceLangCodeAndDeviceTypeSuccessTest() throws Exception {
 		when(deviceRepository.findByLangCodeAndDtypeCode(Mockito.anyString(), Mockito.anyString()))
 				.thenReturn(objectList);
-		mockMvc.perform(get("/devices/{languagecode}/{deviceType}", "ENG", "LaptopCode")).andExpect(status().isOk());
+		// Hibernate 7 returns timestamp columns of native queries as LocalDateTime
+		mockMvc.perform(get("/devices/{languagecode}/{deviceType}", "ENG", "LaptopCode")).andExpect(status().isOk())
+				.andExpect(jsonPath("$.response.devices[0].validityEndDateTime", is("2018-01-01T10:10:30.000Z")));
 	}
 
 	@Test

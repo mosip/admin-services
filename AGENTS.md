@@ -120,8 +120,8 @@ All properties are externalized to a Spring Cloud Config Server. Local developme
 
 | Library | admin-service | hotlist-service, kernel-syncdata-service | Why |
 |---|---|---|---|
-| Spring Boot | 4.1.0 (`spring-boot-starter-parent`) | 3.2.3 (via `kernel-bom`) | Core framework |
-| Spring Cloud | 2025.1.2 | 2023.0.x (via `kernel-bom`) | Config client |
+| Spring Boot | 4.1.1 (`spring-boot-starter-parent`) | 3.2.3 (via `kernel-bom`) | Core framework |
+| Spring Cloud | 2025.1.3 | 2023.0.x (via `kernel-bom`) | Config client |
 | springdoc-openapi | 3.0.1 | 2.5.0 | OpenAPI 3 / Swagger UI |
 | PostgreSQL driver | 42.7.2 | 42.2.2 (hotlist), 42.6.1 (syncdata) | Production DB |
 | H2 | 2.4.240 | — | Test DB only |

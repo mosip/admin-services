@@ -543,8 +543,12 @@ public class MapperUtils {
 			deviceLangCodeDtypeDto.setDeviceSpecId((String) arr[5]);
 			deviceLangCodeDtypeDto.setLangCode((String) arr[6]);
 			deviceLangCodeDtypeDto.setIsActive((boolean) arr[7]);
-			if (arr[8] != null) {
-				deviceLangCodeDtypeDto.setValidityEndDateTime(((Timestamp) arr[8]).toLocalDateTime());
+			// Hibernate 7 returns timestamp columns of native queries as LocalDateTime, earlier
+			// versions as java.sql.Timestamp
+			if (arr[8] instanceof LocalDateTime validityEndDateTime) {
+				deviceLangCodeDtypeDto.setValidityEndDateTime(validityEndDateTime);
+			} else if (arr[8] instanceof Timestamp validityEndTimestamp) {
+				deviceLangCodeDtypeDto.setValidityEndDateTime(validityEndTimestamp.toLocalDateTime());
 			}
 			deviceLangCodeDtypeDto.setDeviceTypeCode((String) arr[10]);
 			deviceLangCodeDtypeDtoList.add(deviceLangCodeDtypeDto);

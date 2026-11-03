@@ -2,7 +2,7 @@
 
 WireMock (`wiremock/wiremock:3.13.2`, host port 8083) has two jobs:
 
-- **Mock services for admin-service.** `../mosip-config/admin-local.properties` points the IAM (Keycloak / authmanager), auditmanager, WebSub hub, regproc, packet receiver, idrepo and digitalcard URLs at `http://localhost:8083`. Keymanager is not mocked; it runs for real.
+- **Mock services for admin-service.** admin-service's `application-local.properties` (in `admin-service/src/main/resources`) points the IAM (Keycloak / authmanager), auditmanager, WebSub hub, regproc, packet receiver, idrepo and digitalcard URLs at `http://localhost:8083`. Keymanager is not mocked; it runs for real.
 - **Gateway for the API test rig.** The rig's environment endpoint is `http://localhost:8083`. WireMock answers its login and setup calls and forwards its masterdata and admin API calls to admin-service on the host.
 
 At start, WireMock reads every file in `mappings/` (mounted read-only) and merges all stubs into **one list**.
