@@ -11,6 +11,7 @@ import io.mosip.biometrics.util.ConvertRequestDto;
 import io.mosip.kernel.core.http.RequestWrapper;
 import io.mosip.kernel.core.websub.model.EventModel;
 import io.mosip.kernel.core.websub.spi.PublisherClient;
+import org.mockito.MockitoAnnotations;
 import org.junit.Before;
 import org.junit.FixMethodOrder;
 import org.junit.Test;
@@ -19,9 +20,9 @@ import org.junit.runners.MethodSorters;
 import org.mockito.Mock;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithUserDetails;
@@ -57,7 +58,7 @@ public class AdminControllerTest {
 	@Mock
 	private AdminServiceImpl adminServiceImpl;
 
-	@MockBean
+	@MockitoBean
 	private PublisherClient<String, EventModel, HttpHeaders> publisher;
 
 	private ObjectMapper mapper;
@@ -91,6 +92,7 @@ public class AdminControllerTest {
 
 	@Before
 	public void setUp() throws Exception {
+		MockitoAnnotations.openMocks(this);
 		mapper = new ObjectMapper();
 		mapper.registerModule(new JavaTimeModule());
 		//doNothing().when(auditUtil).setAuditRequestDto(Mockito.any(),Mockito.anyString());
@@ -122,7 +124,7 @@ public class AdminControllerTest {
 				.andRespond(withSuccess().body(str).contentType(MediaType.APPLICATION_JSON));
 
 		AdminDataUtil.checkResponse(
-				(mockMvc.perform(MockMvcRequestBuilders.post("/lostRid").contentType(MediaType.APPLICATION_JSON)
+				(mockMvc.perform(MockMvcRequestBuilders.post("/v1/admin/lostRid").contentType(MediaType.APPLICATION_JSON)
 						.content(mapper.writeValueAsString(searchInfoReq))).andReturn()),
 				null);
 
@@ -141,7 +143,7 @@ public class AdminControllerTest {
 				.andRespond(withSuccess().body(biometricResponse).contentType(MediaType.APPLICATION_JSON));
 
 		AdminDataUtil.checkErrorResponse(
-				(mockMvc.perform(MockMvcRequestBuilders.get("/lostRid/details/"+"10002100800001020230223050340")).andReturn()),
+				(mockMvc.perform(MockMvcRequestBuilders.get("/v1/admin/lostRid/details/"+"10002100800001020230223050340")).andReturn()),
 				null);
 
 

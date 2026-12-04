@@ -1,6 +1,6 @@
 package io.mosip.admin.bulkdataupload.batch;
 
-import org.springframework.batch.core.ChunkListener;
+import org.springframework.batch.core.listener.ChunkListener;
 import org.springframework.batch.core.scope.context.ChunkContext;
 
 import io.mosip.admin.bulkdataupload.repositories.BulkUploadTranscationRepository;

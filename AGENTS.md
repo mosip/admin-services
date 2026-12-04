@@ -92,7 +92,7 @@ All services are stateless and validate tokens via `kernel-auth-adapter` (OpenID
 
 ### Configuration
 
-All properties are externalized to a Spring Cloud Config Server. Local development uses `application-local.properties` or `application-local1.properties`. Secrets (DB passwords, Keycloak client secrets) must come via environment variables, never in property files:
+All properties are externalized to a Spring Cloud Config Server. Local development also reads from the config server (admin-service: `application.properties` imports it via `spring.config.import=optional:configserver:` and sets the config server URI, label and `spring.profiles.active`). Secrets (DB passwords, Keycloak client secrets) must come via environment variables, never in property files:
 
 | Property | Purpose |
 |---|---|
@@ -118,13 +118,14 @@ All properties are externalized to a Spring Cloud Config Server. Local developme
 
 ## Key Dependencies
 
-| Library | Version | Why |
-|---|---|---|
-| Spring Boot | 3.2.3 | Core framework |
-| springdoc-openapi | 2.5.0 | OpenAPI 3 / Swagger UI |
-| PostgreSQL driver | 42.2.2 | Production DB |
-| H2 | 1.4.197 | Test DB only |
-| PowerMock + Mockito | 2.0.7 / 2.23.4 | Unit test mocking (incl. static methods) |
+| Library | admin-service | hotlist-service, kernel-syncdata-service | Why |
+|---|---|---|---|
+| Spring Boot | 4.1.1 (`spring-boot-starter-parent`) | 3.2.3 (via `kernel-bom`) | Core framework |
+| Spring Cloud | 2025.1.3 | 2023.0.x (via `kernel-bom`) | Config client |
+| springdoc-openapi | 3.0.1 | 2.5.0 | OpenAPI 3 / Swagger UI |
+| PostgreSQL driver | 42.7.2 | 42.2.2 (hotlist), 42.6.1 (syncdata) | Production DB |
+| H2 | 2.4.240 | — | Test DB only |
+| Mockito | 5.23.0 (no PowerMock) | 3.11.2 (+ PowerMock 2.0.9 in hotlist) | Unit test mocking |
 
 ## CI/CD
 

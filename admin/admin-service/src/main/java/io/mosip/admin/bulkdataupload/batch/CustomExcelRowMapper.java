@@ -2,7 +2,7 @@ package io.mosip.admin.bulkdataupload.batch;
 
 import org.springframework.batch.extensions.excel.RowMapper;
 import org.springframework.batch.extensions.excel.support.rowset.RowSet;
-import org.springframework.batch.support.DefaultPropertyEditorRegistrar;
+import org.springframework.batch.infrastructure.support.DefaultPropertyEditorRegistrar;
 import org.springframework.beans.*;
 import org.springframework.beans.factory.BeanFactory;
 import org.springframework.beans.factory.BeanFactoryAware;

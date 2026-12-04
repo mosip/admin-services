@@ -235,7 +235,7 @@ public class RestClient {
 			try {
 				HttpEntity<Object> httpEntity = (HttpEntity<Object>) requestType;
 				HttpHeaders httpHeader = httpEntity.getHeaders();
-				Iterator<String> iterator = httpHeader.keySet().iterator();
+				Iterator<String> iterator = httpHeader.headerNames().iterator();
 				while (iterator.hasNext()) {
 					String key = iterator.next();
 					List<String> header=httpHeader.get(key);

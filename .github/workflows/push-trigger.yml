@@ -20,6 +20,7 @@ on:
       - 1.*
       - develop*
       - MOSIP*
+      - issue*
 
 jobs:
   build-maven-admin-services:
@@ -27,6 +28,7 @@ jobs:
     with:
       SERVICE_LOCATION: ./admin
       BUILD_ARTIFACT: admin
+      MAVEN_NON_EXEC_ARTIFACTS: admin-service.jar
     secrets:
       OSSRH_USER: ${{ secrets.OSSRH_USER }}
       OSSRH_SECRET: ${{ secrets.OSSRH_SECRET }}
@@ -58,9 +60,6 @@ jobs:
             BUILD_ARTIFACT: 'admin'
           - SERVICE_LOCATION: 'admin/hotlist-service'
             SERVICE_NAME: 'hotlist-service'
-            BUILD_ARTIFACT: 'admin'
-          - SERVICE_LOCATION: 'admin/kernel-masterdata-service'
-            SERVICE_NAME: 'kernel-masterdata-service'
             BUILD_ARTIFACT: 'admin'
           - SERVICE_LOCATION: 'admin/kernel-syncdata-service'
             SERVICE_NAME: 'kernel-syncdata-service'

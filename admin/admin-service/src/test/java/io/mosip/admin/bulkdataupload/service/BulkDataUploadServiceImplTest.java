@@ -1,7 +1,7 @@
 package io.mosip.admin.bulkdataupload.service;
 
 import io.mosip.admin.bulkdataupload.dto.BulkDataResponseDto;
-import io.mosip.admin.bulkdataupload.entity.BaseEntity;
+import io.mosip.masterdata.entity.BaseEntity;
 import io.mosip.admin.bulkdataupload.entity.BulkUploadTranscation;
 import io.mosip.admin.bulkdataupload.repositories.BulkUploadTranscationRepository;
 import io.mosip.admin.bulkdataupload.service.impl.BulkDataUploadServiceImpl;
@@ -13,10 +13,10 @@ import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.MockitoJUnitRunner;
-import org.springframework.batch.core.Job;
+import org.springframework.batch.core.job.Job;
 import org.springframework.batch.core.launch.JobLauncher;
 import org.springframework.batch.extensions.excel.poi.PoiItemReader;
-import org.springframework.batch.item.ItemProcessor;
+import org.springframework.batch.infrastructure.item.ItemProcessor;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.web.multipart.MultipartFile;

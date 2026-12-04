@@ -28,9 +28,9 @@ import org.junit.runners.MethodSorters;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockMultipartFile;
@@ -58,7 +58,7 @@ public class IntegratedControllerTest {
 	@Autowired
 	public MockMvc mockMvc;
 
-	@MockBean
+	@MockitoBean
 	private PublisherClient<String, EventModel, HttpHeaders> publisher;
 
 	private ObjectMapper mapper;
@@ -69,7 +69,7 @@ public class IntegratedControllerTest {
 	@Autowired
 	private BulkDataService bulkDataService;
 
-	@MockBean
+	@MockitoBean
 	private AuditManagerProxyService proxyService;
 
 	private BulkDataResponseDto bulkDataResponseDto;
@@ -83,7 +83,7 @@ public class IntegratedControllerTest {
 
 	private AuditManagerRequestDto auditManagerRequestDto;
 
-	@MockBean
+	@MockitoBean
 	private BulkUploadTranscationRepository bulkDataOperation;
 
 	@Autowired
@@ -100,9 +100,6 @@ public class IntegratedControllerTest {
 
 	@Value("${LOST_RID_API}")
 	private String lostRIDUrl;
-
-	@Value("${mosip.kernel.zone-validation-url}")
-	private String zoneAuthorizeUrl;
 
 	private MockRestServiceServer mockRestServiceServer;
 
@@ -187,7 +184,7 @@ public class IntegratedControllerTest {
 				"REGISTRATION_CLIENT", "NEW", "APPROVED")).thenReturn(bulkDataResponseDto);
 		*/
 		AdminDataUtil.checkResponse(
-				mockMvc.perform(MockMvcRequestBuilders.get("/bulkupload/transcation/123455")).andReturn(), "ADMN-BLK-TRNSCTNS-001");
+				mockMvc.perform(MockMvcRequestBuilders.get("/v1/admin/bulkupload/transcation/123455")).andReturn(), "ADMN-BLK-TRNSCTNS-001");
 
 	}
 
@@ -201,7 +198,7 @@ public class IntegratedControllerTest {
 				.andRespond(withSuccess().body("{\"id\":null,\"version\":null,\"responsetime\":\"2022-01-04T18:56:45.275Z\",\"metadata\":null,\"response\":[],\"errors\":null}"));
 
 		AdminDataUtil.checkResponse(
-				mockMvc.perform(MockMvcRequestBuilders.get("/packetstatusupdate")
+				mockMvc.perform(MockMvcRequestBuilders.get("/v1/admin/packetstatusupdate")
 						.param("rid", "10002101080001920220117114148")).andReturn(), null);
 
 	}
@@ -221,7 +218,7 @@ public class IntegratedControllerTest {
 		searchInfoReq.getRequest().setSort(new ArrayList<SortInfo>());
 
 		AdminDataUtil.checkResponse(
-				(mockMvc.perform(MockMvcRequestBuilders.post("/lostRid").contentType(MediaType.APPLICATION_JSON)
+				(mockMvc.perform(MockMvcRequestBuilders.post("/v1/admin/lostRid").contentType(MediaType.APPLICATION_JSON)
 						.content(mapper.writeValueAsString(searchInfoReq))).andReturn()),
 				"ADMN-LRID-001");
 
@@ -231,7 +228,7 @@ public class IntegratedControllerTest {
 	public void t004getTranscationDetailTest() throws Exception {
 		Mockito.when(bulkDataOperation.findTransactionById(Mockito.anyString())).thenReturn(bulkUploadTranscation);
 		AdminDataUtil.checkResponse(
-				mockMvc.perform(MockMvcRequestBuilders.get("/bulkupload/transcation/12345678")).andReturn(), null);
+				mockMvc.perform(MockMvcRequestBuilders.get("/v1/admin/bulkupload/transcation/12345678")).andReturn(), null);
 
 	}
 

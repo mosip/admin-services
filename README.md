@@ -22,7 +22,7 @@ For a complete functional overview and capabilities, refer to the **[official do
 The Admin module contains the following services:
 
 1. **[Admin Service](https://github.com/mosip/admin-services/tree/release-1.3.x/admin/admin-service)** - Core administrative functionality
-2. **[Masterdata Service](https://github.com/mosip/admin-services/tree/release-1.3.x/admin/kernel-masterdata-service)** - Master data management
+2. **Masterdata Service** - Master data management, served by Admin Service under `/v1/masterdata` (see [README-masterdata.md](admin/admin-service/README-masterdata.md))
 3. **[Sync Data Service](https://github.com/mosip/admin-services/tree/release-1.3.x/admin/kernel-syncdata-service)** - Data synchronization
 4. **[Hotlist Service](https://github.com/mosip/admin-services/tree/release-1.3.x/admin/hotlist-service)** - Hotlist management
 
@@ -119,6 +119,8 @@ mvn clean install -Dmaven.javadoc.skip=true -Dgpg.skip=true
 4. Start the application:
     - Click the Run button in your IDE, or
     - Run via command: `java -jar target/specific-service:<$version>.jar`
+
+    **Note**: To run admin-service unit tests from the IDE, run `mvn test-compile` in `admin/admin-service` first (and again after an IDE "Rebuild"), or set the IDE to delegate builds to Maven. The Maven build copies classes the tests need from `kernel-auth-adapter` into `target/test-classes`.
 
 5. Verify Swagger is accessible at: `http://localhost:8080/v1/admin/swagger-ui/index.html`
 

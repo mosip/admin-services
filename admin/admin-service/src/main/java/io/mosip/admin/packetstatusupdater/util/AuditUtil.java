@@ -154,14 +154,14 @@ public class AuditUtil {
 	private void handlException(HttpStatusCodeException ex) {
 		List<ServiceError> validationErrorsList = ExceptionUtils.getServiceErrorList(ex.getResponseBodyAsString());
 
-		if (ex.getRawStatusCode() == 401) {
+		if (ex.getStatusCode().value() == 401) {
 			if (!validationErrorsList.isEmpty()) {
 				throw new AuthNException(validationErrorsList);
 			} else {
 				throw new BadCredentialsException("Authentication failed from AuthManager");
 			}
 		}
-		if (ex.getRawStatusCode() == 403) {
+		if (ex.getStatusCode().value() == 403) {
 			if (!validationErrorsList.isEmpty()) {
 				throw new AuthZException(validationErrorsList);
 			} else {
@@ -197,10 +197,10 @@ public class AuditUtil {
 		auditRequestDto.setEventId(eventEnum.getEventId());
 		auditRequestDto.setId(eventEnum.getId());
 		auditRequestDto.setIdType(eventEnum.getIdType());
-		//if current profile is local or dev donot call this method
+		//if current profile is local or test do not call this method
 		if(Arrays.stream(env.getActiveProfiles().length == 0 ?
 				env.getDefaultProfiles() : env.getActiveProfiles()).anyMatch(
-				environment -> (environment.equalsIgnoreCase("local1") ||
+				environment -> (environment.equalsIgnoreCase("local") ||
 						environment.equalsIgnoreCase("test")) )) {
 			LOGGER.info("Recieved Audit : {}",auditRequestDto.toString());
 		} else {

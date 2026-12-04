@@ -5,20 +5,27 @@
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 	<modelVersion>4.0.0</modelVersion>
 	<parent>
-		<groupId>io.mosip.admin</groupId>
-		<artifactId>admin-parent</artifactId>
-		<version>1.4.0-SNAPSHOT</version>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>4.1.1</version>
+		<relativePath />
 	</parent>
+	<groupId>io.mosip.admin</groupId>
 	<artifactId>admin-service</artifactId>
 	<name>admin-service</name>
 	<version>1.4.0-SNAPSHOT</version>
-	<url>http://maven.apache.org</url>
+	<url>https://github.com/mosip/admin-services</url>
 	<packaging>jar</packaging>
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-		<springdoc.version>1.8.0</springdoc.version>
-		<mosip.commons.packetmanager.version>1.3.1-rc.1</mosip.commons.packetmanager.version>
-		<kernel.core.version>1.3.1-rc.1</kernel.core.version>
+		<springdoc.openapi.version>3.0.1</springdoc.openapi.version>
+		<spring-cloud.version>2025.1.3</spring-cloud.version>
+		<mosip.commons.packetmanager.version>1.4.1-SNAPSHOT</mosip.commons.packetmanager.version>
+		<kernel.core.version>1.4.1-SNAPSHOT</kernel.core.version>
+		<commons-io.version>2.22.0</commons-io.version>
+		<jaxb-api.version>2.3.1</jaxb-api.version>
+		<commons-collections4.version>4.5.0</commons-collections4.version>
+		<java.version>21</java.version>
 		<maven.compiler.source>21</maven.compiler.source>
 		<maven.compiler.target>21</maven.compiler.target>
 		<maven.compiler.version>3.8.0</maven.compiler.version>
@@ -26,22 +33,93 @@
 		<maven.jar.plugin.version>3.0.2</maven.jar.plugin.version>
 		<maven.war.plugin.version>3.1.0</maven.war.plugin.version>
 		<maven.jacoco.version>0.8.11</maven.jacoco.version>
-		<maven.sonar.plugin.version>3.7.0.1746</maven.sonar.plugin.version>
+		<maven.javadoc.version>3.2.0</maven.javadoc.version>
+		<maven.sonar.plugin.version>3.11.0.3922</maven.sonar.plugin.version>
 		<maven-shade-plugin.version>2.3</maven-shade-plugin.version>
-		<maven.surefire.plugin.version>2.22.0</maven.surefire.plugin.version>
-		<mosip.biometric.util.version>1.3.1</mosip.biometric.util.version>
-		<mosip.openid.bridge.version>1.3.1</mosip.openid.bridge.version>
+		<mosip.biometric.util.version>1.4.1-SNAPSHOT</mosip.biometric.util.version>
+		<kernel.authcodeflowproxy.version>1.4.1-SNAPSHOT</kernel.authcodeflowproxy.version>
+		<kernel.auth.adapter.version>1.4.1-SNAPSHOT</kernel.auth.adapter.version>
+		<tss.version>0.3.0</tss.version>
 		<maven.deploy.plugin.version>3.1.1</maven.deploy.plugin.version>
 		<central.publishing.maven.plugin.version>0.7.0</central.publishing.maven.plugin.version>
+		<!-- Main class of the merged application. Pinned explicitly so that
+		     spring-boot:repackage stays unambiguous as the other three services'
+		     boot classes are folded in and removed in steps 1-3. -->
+		<start-class>io.mosip.mergedadmin.AdminBootApplication</start-class>
+		<!-- Folded in from admin-parent (was the only place these were defined). -->
+		<sonar.coverage.exclusions>**/repositories/**,**/constant/**,**/config/**,**/httpfilter/**,**/cache/**,**/dto/**,**/entity/**,**/model/**,**/exception/**,**/repository/**,**/security/**,**/*Config.java,**/*BootApplication.java,**/*VertxApplication.java,**/cbeffutil/**,**/*Util.java,**/helper/beans/**,**/OptionalFilter.java,**/*Enum.java,**/validator.registereddevice/**,**/DeviceProvider*.java,**/DeviceRegister*.java,**/FoundationalTrustProvider*.java,**/GenderType*.java,**/IndividualType*.java,**/MOSIPDeviceService*.java,**/RegisteredDevice*.java,**/RegistrationCenterDeviceHistoryServiceImpl.java,**/RegistrationCenterMachineUserServiceHistoryImpl.java</sonar.coverage.exclusions>
+		<sonar.cpd.exclusions>**/dto/**,**/entity/**,**/config/**</sonar.cpd.exclusions>
 	</properties>
+	<licenses>
+		<license>
+			<name>Mozilla Public License Version 2.0</name>
+			<url>https://www.mozilla.org/en-US/MPL/2.0/</url>
+			<distribution>repo</distribution>
+		</license>
+	</licenses>
+	<developers>
+		<developer>
+			<name>Mosip</name>
+			<email>mosip.emailnotifier@gmail.com</email>
+			<organization>io.mosip</organization>
+			<organizationUrl>https://github.com/mosip/admin-services</organizationUrl>
+		</developer>
+	</developers>
+	<scm>
+		<connection>scm:git:git://github.com/mosip/admin-services.git</connection>
+		<developerConnection>scm:git:ssh://github.com:mosip/admin-services.git</developerConnection>
+		<url>https://github.com/mosip/admin-services</url>
+		<tag>HEAD</tag>
+	</scm>
+	<repositories>
+		<repository>
+			<id>ossrh</id>
+			<name>CentralRepository</name>
+			<url>https://central.sonatype.com/repository/maven-snapshots/</url>
+			<snapshots>
+				<enabled>true</enabled>
+			</snapshots>
+		</repository>
+		<repository>
+			<id>central</id>
+			<name>MavenCentral</name>
+			<layout>default</layout>
+			<url>https://repo1.maven.org/maven2</url>
+			<snapshots>
+				<enabled>false</enabled>
+			</snapshots>
+		</repository>
+	</repositories>
 	<dependencyManagement>
 		<dependencies>
 			<dependency>
-				<groupId>io.mosip.kernel</groupId>
-				<artifactId>kernel-bom</artifactId>
-				<version>${kernel.core.version}</version>
+				<groupId>org.springframework.cloud</groupId>
+				<artifactId>spring-cloud-dependencies</artifactId>
+				<version>${spring-cloud.version}</version>
 				<type>pom</type>
 				<scope>import</scope>
+			</dependency>
+			<!-- MOSIP kernel artifacts — version pinned here, not via kernel-bom -->
+			<dependency>
+				<groupId>io.mosip.kernel</groupId>
+				<artifactId>kernel-core</artifactId>
+				<version>${kernel.core.version}</version>
+			</dependency>
+			<!-- Versions kernel-bom used to manage that spring-boot-dependencies does not -->
+			<dependency>
+				<groupId>commons-io</groupId>
+				<artifactId>commons-io</artifactId>
+				<version>${commons-io.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>javax.xml.bind</groupId>
+				<artifactId>jaxb-api</artifactId>
+				<version>${jaxb-api.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.apache.commons</groupId>
+				<artifactId>commons-collections4</artifactId>
+				<version>${commons-collections4.version}</version>
 			</dependency>
 			<!--<dependency>
 				<groupId>org.webjars</groupId>
@@ -53,10 +131,93 @@
 	</dependencyManagement>
 	<dependencies>
 		<dependency>
+			<groupId>org.slf4j</groupId>
+			<artifactId>jul-to-slf4j</artifactId>
+			<version>1.7.5</version>
+		</dependency>
+		<dependency>
+			<groupId>org.slf4j</groupId>
+			<artifactId>jcl-over-slf4j</artifactId>
+			<version>1.7.5</version>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+		<!-- MOSIP/kernel use com.fasterxml.jackson.databind.ObjectMapper (Jackson 2 API) -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-jackson2</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-cache</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-actuator</artifactId>
+		</dependency>
+		<!-- Tracer bean for kernel-core's SleuthLoggingAutoConfiguration/SleuthValve (access-log traceId) -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-micrometer-tracing-brave</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+			<exclusions>
+				<!-- Its org.json.JSONException is checked; org.json:json's (used by the code) is not -->
+				<exclusion>
+					<groupId>com.vaadin.external.google</groupId>
+					<artifactId>android-json</artifactId>
+				</exclusion>
+			</exclusions>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<!-- Applies @WithUserDetails/@WithMockUser to MockMvc requests (Boot 4 moved this out of the test starter) -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security-test</artifactId>
+			<scope>test</scope>
+			<exclusions>
+				<exclusion>
+					<groupId>com.vaadin.external.google</groupId>
+					<artifactId>android-json</artifactId>
+				</exclusion>
+			</exclusions>
+		</dependency>
+		<dependency>
+			<groupId>io.mosip.kernel</groupId>
+			<artifactId>kernel-auth-adapter</artifactId>
+			<version>${kernel.auth.adapter.version}</version>
+			<exclusions>
+				<exclusion>
+					<groupId>org.springframework.boot</groupId>
+					<artifactId>spring-boot-starter</artifactId>
+				</exclusion>
+			</exclusions>
+		</dependency>
+		<dependency>
 			<groupId>io.mosip.kernel</groupId>
 			<artifactId>kernel-core</artifactId>
-			<version>${kernel.core.version}</version>
 			<exclusions>
+				<exclusion>
+					<groupId>org.springframework.boot</groupId>
+					<artifactId>spring-boot-starter</artifactId>
+				</exclusion>
 				<exclusion>
 					<groupId>org.apache.logging.log4j</groupId>
 					<artifactId>log4j-to-slf4j</artifactId>
@@ -86,13 +247,13 @@
 		<dependency>
 		  <groupId>org.springframework.batch.extensions</groupId>
 		  <artifactId>spring-batch-excel</artifactId>
-		  <version>0.1.0</version>
+		  <version>0.3.0</version>
 		</dependency>
 	
 	    <dependency>
 			<groupId>io.mosip.kernel</groupId>
 			<artifactId>kernel-authcodeflowproxy-api</artifactId>
-			<version>${mosip.openid.bridge.version}</version>
+			<version>${kernel.authcodeflowproxy.version}</version>
 			<exclusions>
 				<exclusion>
 					<groupId>io.mosip.kernel</groupId>
@@ -101,13 +262,9 @@
 			</exclusions>
 		</dependency>
 		<dependency>
-			<groupId>io.mosip.kernel</groupId>
-			<artifactId>kernel-dataaccess-hibernate</artifactId>
-			<version>${kernel.core.version}</version>
-		</dependency>
-		<dependency>
 	      <groupId>org.springframework.boot</groupId>
-	      <artifactId>spring-boot-starter-batch</artifactId>
+	      <!-- JDBC job repository: job history is kept in mosip_master.batch_job_* -->
+	      <artifactId>spring-boot-starter-batch-jdbc</artifactId>
 	    </dependency>
 		<dependency>
 			<groupId>org.postgresql</groupId>
@@ -138,20 +295,20 @@
 			<scope>provided</scope>
 		</dependency>
 		<dependency>
-			<groupId>io.mosip.kernel</groupId>
-			<artifactId>kernel-idvalidator-rid</artifactId>
-			<version>${kernel.core.version}</version>
-   		</dependency>
-		<dependency>
 			<groupId>org.springdoc</groupId>
 			<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-			<version>2.5.0</version>
+			<version>${springdoc.openapi.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>io.mosip.commons</groupId>
 			<artifactId>commons-packet-manager</artifactId>
 			<version>${mosip.commons.packetmanager.version}</version>
 			<exclusions>
+				<!-- kernel-keymanager-service (lib) brings it; it would enable the bootstrap context and load keymanager's bootstrap.properties -->
+				<exclusion>
+					<groupId>org.springframework.cloud</groupId>
+					<artifactId>spring-cloud-starter-bootstrap</artifactId>
+				</exclusion>
 				<exclusion>
 					<groupId>org.springframework.cloud</groupId>
 					<artifactId>spring-cloud-starter-config</artifactId>
@@ -179,17 +336,6 @@
 				<exclusion>
 					<groupId>io.mosip.kernel</groupId>
 					<artifactId>kernel-logger-logback</artifactId>
-				</exclusion>
-			</exclusions>
-		</dependency>
-		<dependency>
-			<groupId>org.digibooster.spring.batch</groupId>
-			<artifactId>spring-batch-security</artifactId>
-			<version>1.1.0-RELEASE</version>
-			<exclusions>
-				<exclusion>
-					<groupId>org.slf4j</groupId>
-					<artifactId>slf4j-api</artifactId>
 				</exclusion>
 			</exclusions>
 		</dependency>
@@ -231,6 +377,39 @@
             <artifactId>h2</artifactId>
             <scope>test</scope>
         </dependency>
+		<dependency>
+			<groupId>org.springframework.cloud</groupId>
+			<artifactId>spring-cloud-starter-config</artifactId>
+			<exclusions>
+				<exclusion>
+					<groupId>org.bouncycastle</groupId>
+					<artifactId>bcprov-jdk18on</artifactId>
+				</exclusion>
+			</exclusions>
+		</dependency>
+		<dependency>
+			<groupId>com.github.microsoft</groupId>
+			<artifactId>TSS.Java</artifactId>
+			<version>${tss.version}</version>
+			<exclusions>
+				<!--
+				  TSS.Java drags in jna 4.4.0. Declaring TSS.Java directly here (masterdata
+				  had it as a direct dependency) makes that the nearest jna and silently
+				  downgraded the tree from 5.13.0 to 4.4.0. TSS.Java 0.3.0 was already on
+				  admin-service's classpath transitively and already ran against jna 5.13.0
+				  before this merge, so excluding it keeps the resolved classpath identical
+				  to pre-merge instead of quietly regressing a native library.
+				-->
+				<exclusion>
+					<groupId>net.java.dev.jna</groupId>
+					<artifactId>jna</artifactId>
+				</exclusion>
+			</exclusions>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.commons</groupId>
+			<artifactId>commons-collections4</artifactId>
+		</dependency>
 	</dependencies>
 	<distributionManagement>
 		<snapshotRepository>
@@ -248,9 +427,15 @@
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
+				<!-- Version comes from spring-boot-starter-parent's <pluginManagement>. -->
 				<configuration>
 					<executable>true</executable>
+					<!-- ZIP => PropertiesLauncher. Nothing requires it now that
+					     kernel-auth-adapter is packaged in the jar and the Dockerfile no
+					     longer passes -Dloader.path, but it is kept so an operator can
+					     still inject a jar at runtime without rebuilding the image. -->
 					<layout>ZIP</layout>
+					<mainClass>${start-class}</mainClass>
 				</configuration>
 				<executions>
 					<execution>
@@ -263,6 +448,162 @@
 						</configuration>
 					</execution>
 				</executions>
+			</plugin>
+			<!-- Plugins below were inherited from admin-parent's <build><plugins>. -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>${maven.compiler.version}</version>
+				<configuration>
+					<source>${maven.compiler.source}</source>
+					<target>${maven.compiler.target}</target>
+					<!-- Carried over from kernel-masterdata-service's pom. Spring 6.1+
+					     needs parameter names in the bytecode to bind @RequestParam/@PathVariable
+					     arguments declared without an explicit name, which masterdata's controllers
+					     rely on (54 such parameters across 23 controllers). Without it those
+					     endpoints fail with HTTP 500 at request time. -->
+					<compilerArgs>
+						<arg>-parameters</arg>
+					</compilerArgs>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.jacoco</groupId>
+				<artifactId>jacoco-maven-plugin</artifactId>
+				<version>${maven.jacoco.version}</version>
+				<!-- prepare-agent sets ${argLine}, which maven-surefire-plugin below
+				     interpolates. Removing it breaks the surefire configuration. -->
+				<executions>
+					<execution>
+						<goals>
+							<goal>prepare-agent</goal>
+						</goals>
+					</execution>
+					<execution>
+						<id>report</id>
+						<phase>prepare-package</phase>
+						<goals>
+							<goal>report</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-jar-plugin</artifactId>
+				<version>${maven.jar.plugin.version}</version>
+				<configuration>
+					<archive>
+						<manifest>
+							<addClasspath>true</addClasspath>
+						</manifest>
+						<manifestEntries>
+							<Project-Name>${project.name}</Project-Name>
+							<Project-Version>${project.version}</Project-Version>
+						</manifestEntries>
+					</archive>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-javadoc-plugin</artifactId>
+				<version>${maven.javadoc.version}</version>
+				<executions>
+					<execution>
+						<id>attach-javadocs</id>
+						<goals>
+							<goal>jar</goal>
+						</goals>
+						<configuration>
+							<doclint>none</doclint>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-source-plugin</artifactId>
+				<version>2.2.1</version>
+				<executions>
+					<execution>
+						<id>attach-sources</id>
+						<goals>
+							<goal>jar-no-fork</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-gpg-plugin</artifactId>
+				<version>1.5</version>
+				<executions>
+					<execution>
+						<id>sign-artifacts</id>
+						<phase>verify</phase>
+						<goals>
+							<goal>sign</goal>
+						</goals>
+						<configuration>
+							<gpgArguments>
+								<arg>--pinentry-mode</arg>
+								<arg>loopback</arg>
+							</gpgArguments>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>org.sonatype.central</groupId>
+				<artifactId>central-publishing-maven-plugin</artifactId>
+				<version>${central.publishing.maven.plugin.version}</version>
+				<extensions>true</extensions>
+				<configuration>
+					<publishingServerId>ossrh</publishingServerId>
+					<autoPublish>false</autoPublish>
+				</configuration>
+			</plugin>
+			<plugin>
+				<artifactId>maven-deploy-plugin</artifactId>
+				<version>${maven.deploy.plugin.version}</version>
+				<configuration>
+					<skip>true</skip>
+				</configuration>
+				<executions>
+					<execution>
+						<id>default-deploy</id>
+						<phase>none</phase>
+						<goals>
+							<goal>deploy</goal>
+						</goals>
+						<configuration>
+							<skip>true</skip>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>pl.project13.maven</groupId>
+				<artifactId>git-commit-id-plugin</artifactId>
+				<version>3.0.1</version>
+				<executions>
+					<execution>
+						<id>get-the-git-infos</id>
+						<goals>
+							<goal>revision</goal>
+						</goals>
+					</execution>
+				</executions>
+				<configuration>
+					<generateGitPropertiesFile>true</generateGitPropertiesFile>
+					<generateGitPropertiesFilename>${project.build.outputDirectory}/git.properties</generateGitPropertiesFilename>
+					<includeOnlyProperties>
+						<includeOnlyProperty>^git.build.(time|version)$</includeOnlyProperty>
+						<includeOnlyProperty>^git.commit.id.(abbrev|full)$</includeOnlyProperty>
+					</includeOnlyProperties>
+					<commitIdGenerationMode>full</commitIdGenerationMode>
+					<format>json</format>
+				</configuration>
 			</plugin>
 			<!--<plugin>
 
@@ -287,13 +628,58 @@
 				</configuration>
 
 			</plugin>
--->			<plugin>
+-->			<!-- Unit tests only: kernel-auth-adapter is kept off the test classpath (see surefire below), but
+			     kernel-authcodeflowproxy-api needs the OpenID bridge SPIs it bundles (e.g. LoginService).
+			     Unpack just io/mosip/kernel/openid into test-classes; nothing is added to the application jar. -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-dependency-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>unpack-auth-adapter-openid-for-tests</id>
+						<phase>process-test-classes</phase>
+						<goals>
+							<goal>unpack</goal>
+						</goals>
+						<configuration>
+							<artifactItems>
+								<artifactItem>
+									<groupId>io.mosip.kernel</groupId>
+									<artifactId>kernel-auth-adapter</artifactId>
+									<version>${kernel.auth.adapter.version}</version>
+									<includes>io/mosip/kernel/openid/**</includes>
+									<outputDirectory>${project.build.testOutputDirectory}</outputDirectory>
+								</artifactItem>
+							</artifactItems>
+							<!-- unpack every build: an IDE rebuild can wipe test-classes but leave the plugin's marker file -->
+							<overWriteReleases>true</overWriteReleases>
+							<overWriteSnapshots>true</overWriteSnapshots>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-surefire-plugin</artifactId>
 				<version>${maven.surefire.plugin.version}</version>
 				<configuration>
 					<skipTests>${skipTests}</skipTests>
 					<skip>false</skip>
+					<!-- kernel-auth-adapter ships in the application jar but is kept off the
+					     unit-test classpath, which is the classpath these tests were written
+					     against (the adapter used to be downloaded into the container at
+					     start-up instead of being a build dependency).
+
+					     It matters because io.mosip.commons.packet.config.PacketManagerConfig
+					     declares @ComponentScan("io.mosip.kernel.auth.*"), so merely having the
+					     adapter on the classpath pulls its BeanConfig into any context that
+					     scans io.mosip.commons - and BeanConfig's 'restTemplate'/'selfTokenRestTemplate'
+					     beans collide by name with the trust-all-SSL ones TestConfig defines for
+					     MockRestServiceServer. Production wants the adapter's beans; these tests
+					     deliberately substitute them. -->
+					<classpathDependencyExcludes>
+						<classpathDependencyExclude>io.mosip.kernel:kernel-auth-adapter</classpathDependencyExclude>
+					</classpathDependencyExcludes>
 					<argLine>
 						${argLine} --add-opens java.xml/jdk.xml.internal=ALL-UNNAMED
 						--add-modules=ALL-SYSTEM
@@ -305,14 +691,36 @@
 		</plugins>
 	</build>
 <profiles>
+	<!-- Folded in from admin-parent. CI invokes this via -Psonar. -->
+	<profile>
+		<id>sonar</id>
+		<properties>
+			<sonar.sources>.</sonar.sources>
+			<sonar.inclusions>src/main/java/**,src/main/resources/**</sonar.inclusions>
+			<sonar.exclusions>${sonar.coverage.exclusions}</sonar.exclusions>
+			<sonar.host.url>https://sonarcloud.io</sonar.host.url>
+		</properties>
+		<build>
+			<plugins>
+				<plugin>
+					<groupId>org.sonarsource.scanner.maven</groupId>
+					<artifactId>sonar-maven-plugin</artifactId>
+					<version>${maven.sonar.plugin.version}</version>
+					<executions>
+						<execution>
+							<phase>verify</phase>
+							<goals>
+								<goal>sonar</goal>
+							</goals>
+						</execution>
+					</executions>
+				</plugin>
+			</plugins>
+		</build>
+	</profile>
 <profile>
 <id>openapi-doc-generate-profile</id>
 <dependencies>
-	<dependency>
-		<groupId>io.mosip.kernel</groupId>
-		<artifactId>kernel-auth-adapter</artifactId>
-		<version>${mosip.openid.bridge.version}</version>
-	</dependency>
 	<dependency>
 		<groupId>io.netty</groupId>
 		<artifactId>netty-transport</artifactId>

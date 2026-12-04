@@ -1,6 +1,6 @@
 package io.mosip.admin.bulkdataupload.batch;
 
-import org.springframework.batch.item.file.separator.SimpleRecordSeparatorPolicy;
+import org.springframework.batch.infrastructure.item.file.separator.SimpleRecordSeparatorPolicy;
 
 public class CustomRecordSeparatorPolicy extends SimpleRecordSeparatorPolicy {
     @Override

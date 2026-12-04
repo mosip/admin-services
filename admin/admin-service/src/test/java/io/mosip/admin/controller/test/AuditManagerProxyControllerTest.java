@@ -15,9 +15,9 @@ import org.junit.runner.RunWith;
 import org.junit.runners.MethodSorters;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithUserDetails;
@@ -48,7 +48,7 @@ public class AuditManagerProxyControllerTest {
 	@Autowired
 	public MockMvc mockMvc;
 
-	@MockBean
+	@MockitoBean
 	private PublisherClient<String, EventModel, HttpHeaders> publisher;
 
 	private ObjectMapper mapper;
@@ -88,7 +88,9 @@ public class AuditManagerProxyControllerTest {
 		auditManagerRequestDto.setModuleId("ADM-NAV");
 		auditManagerRequestDto.setModuleName("Navigation");
 		requestDto.setRequest(auditManagerRequestDto);
-		mockRestServiceServer = MockRestServiceServer.bindTo(restTemplate).build();
+		// Unordered: a request only uses up an expectation it matches. Earlier test classes can leave
+		// packet-upload jobs running that call the shared RestTemplate after this server is bound.
+		mockRestServiceServer = MockRestServiceServer.bindTo(restTemplate).ignoreExpectOrder(true).build();
 
 	}
 
@@ -100,7 +102,7 @@ public class AuditManagerProxyControllerTest {
 		mockRestServiceServer.expect(requestTo(auditUrl)).andRespond(withSuccess());
 		AdminDataUtil
 				.checkResponse(mockMvc
-						.perform(MockMvcRequestBuilders.post("/auditmanager/log")
+						.perform(MockMvcRequestBuilders.post("/v1/admin/auditmanager/log")
 								.contentType(MediaType.APPLICATION_JSON)
 								.content(mapper.writeValueAsString(requestDto))
 								.header(HttpHeaders.ORIGIN, "dev.mosip.io")
@@ -117,7 +119,7 @@ public class AuditManagerProxyControllerTest {
 		mockRestServiceServer.expect(requestTo(auditUrl + "s"))
 				.andRespond(withSuccess().body(str).contentType(MediaType.APPLICATION_JSON));
 
-		mockMvc.perform(MockMvcRequestBuilders.post("/auditmanager/log").contentType(MediaType.APPLICATION_JSON)
+		mockMvc.perform(MockMvcRequestBuilders.post("/v1/admin/auditmanager/log").contentType(MediaType.APPLICATION_JSON)
 				.content(mapper.writeValueAsString(requestDto)).header(HttpHeaders.ORIGIN, "dev.mosip.io")
 				.header(HttpHeaders.REFERER, "test")).andExpect(MockMvcResultMatchers.status().is(500));
 
@@ -131,7 +133,7 @@ public class AuditManagerProxyControllerTest {
 		mockRestServiceServer.expect(requestTo(auditUrl))
 				.andRespond(withBadRequest().body(str).contentType(MediaType.APPLICATION_JSON));
 
-	MvcResult m	=mockMvc.perform(MockMvcRequestBuilders.post("/auditmanager/log")
+	MvcResult m	=mockMvc.perform(MockMvcRequestBuilders.post("/v1/admin/auditmanager/log")
 					.header(HttpHeaders.ORIGIN, "dev.mosip.io")
 					.header(HttpHeaders.REFERER, "test").contentType(MediaType.APPLICATION_JSON)
 		.content(mapper.writeValueAsString(requestDto))).andReturn();
