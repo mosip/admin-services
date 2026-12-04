@@ -28,6 +28,7 @@ jobs:
     with:
       SERVICE_LOCATION: ./admin
       BUILD_ARTIFACT: admin
+      MAVEN_NON_EXEC_ARTIFACTS: admin-service.jar
     secrets:
       OSSRH_USER: ${{ secrets.OSSRH_USER }}
       OSSRH_SECRET: ${{ secrets.OSSRH_SECRET }}
