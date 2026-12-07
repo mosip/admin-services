@@ -1,0 +1,523 @@
+{
+  "repo_name": "admin-services",
+  "head": "60c9c46beec013074bdcdfed62f4e7c3e2e5cef3",
+  "branch": "issue-1384-consolidate-admin-services",
+  "remotes": [
+    "https://github.com/mosip/admin-services.git"
+  ],
+  "discovered_at": "2026-12-07T13:48:17Z",
+  "maven": {
+    "poms": [
+      {
+        "path": "admin/pom.xml",
+        "kind": "service",
+        "artifact": "admin-parent",
+        "modules": [
+          "admin-service",
+          "kernel-syncdata-service",
+          "hotlist-service"
+        ],
+        "java_version": "21",
+        "java_version_ref": "admin/pom.xml",
+        "jacoco": true,
+        "jacoco_managed_only": false,
+        "jacoco_ref": "admin/pom.xml:355",
+        "surefire_argline": [
+          "${argLine}"
+        ],
+        "surefire_argline_keeps_agent": true,
+        "test_libs": []
+      },
+      {
+        "path": "admin/admin-service/pom.xml",
+        "kind": "service",
+        "artifact": "admin-service",
+        "modules": [],
+        "java_version": "21",
+        "java_version_ref": "admin/admin-service/pom.xml:28",
+        "jacoco": true,
+        "jacoco_managed_only": false,
+        "jacoco_ref": "admin/admin-service/pom.xml:472",
+        "surefire_argline": [
+          "${argLine}"
+        ],
+        "surefire_argline_keeps_agent": true,
+        "test_libs": [
+          "junit-vintage-engine",
+          "mockito-core",
+          "spring-boot-starter-test"
+        ]
+      },
+      {
+        "path": "admin/hotlist-service/pom.xml",
+        "kind": "service",
+        "artifact": "hotlist-service",
+        "modules": [],
+        "java_version": "21",
+        "java_version_ref": "admin/hotlist-service/pom.xml:14",
+        "jacoco": true,
+        "jacoco_managed_only": false,
+        "jacoco_ref": "admin/hotlist-service/pom.xml:228",
+        "surefire_argline": [
+          "${argLine}"
+        ],
+        "surefire_argline_keeps_agent": true,
+        "test_libs": [
+          "junit",
+          "junit-vintage-engine",
+          "mockito-core",
+          "mockito-inline",
+          "powermock-module-junit4",
+          "spring-boot-starter-test"
+        ]
+      },
+      {
+        "path": "admin/kernel-syncdata-service/pom.xml",
+        "kind": "service",
+        "artifact": "kernel-syncdata-service",
+        "modules": [],
+        "java_version": "21",
+        "java_version_ref": "admin/kernel-syncdata-service/pom.xml",
+        "jacoco": true,
+        "jacoco_managed_only": false,
+        "jacoco_ref": "admin/kernel-syncdata-service/pom.xml:321",
+        "surefire_argline": [
+          "${argLine}"
+        ],
+        "surefire_argline_keeps_agent": true,
+        "test_libs": [
+          "junit",
+          "junit-vintage-engine",
+          "mockito-core"
+        ]
+      },
+      {
+        "path": "pms/partner/pom.xml",
+        "kind": "service",
+        "artifact": "pms-parent",
+        "modules": [
+          "policy-validator",
+          "pms-common",
+          "partner-management-service"
+        ],
+        "java_version": "21",
+        "java_version_ref": "pms/partner/pom.xml:83",
+        "jacoco": true,
+        "jacoco_managed_only": false,
+        "jacoco_ref": "pms/partner/pom.xml:321",
+        "surefire_argline": [
+          "${argLine}"
+        ],
+        "surefire_argline_keeps_agent": true,
+        "test_libs": [
+          "junit",
+          "junit-vintage-engine",
+          "mockito-core"
+        ]
+      },
+      {
+        "path": "pms/partner/partner-management-service/pom.xml",
+        "kind": "service",
+        "artifact": "partner-management-service",
+        "modules": [],
+        "java_version": null,
+        "java_version_ref": "pms/partner/partner-management-service/pom.xml",
+        "jacoco": true,
+        "jacoco_managed_only": false,
+        "jacoco_ref": "pms/partner/partner-management-service/pom.xml:244",
+        "surefire_argline": [
+          "${argLine}"
+        ],
+        "surefire_argline_keeps_agent": true,
+        "test_libs": [
+          "spring-boot-starter-test"
+        ]
+      },
+      {
+        "path": "pms/partner/pms-common/pom.xml",
+        "kind": "service",
+        "artifact": "pms-common",
+        "modules": [],
+        "java_version": null,
+        "java_version_ref": "pms/partner/pms-common/pom.xml",
+        "jacoco": true,
+        "jacoco_managed_only": false,
+        "jacoco_ref": "pms/partner/pms-common/pom.xml:51",
+        "surefire_argline": [
+          "${argLine}"
+        ],
+        "surefire_argline_keeps_agent": true,
+        "test_libs": [
+          "spring-boot-starter-test"
+        ]
+      },
+      {
+        "path": "pms/partner/policy-validator/pom.xml",
+        "kind": "service",
+        "artifact": "policy-validator",
+        "modules": [],
+        "java_version": null,
+        "java_version_ref": "pms/partner/policy-validator/pom.xml",
+        "jacoco": true,
+        "jacoco_managed_only": false,
+        "jacoco_ref": "pms/partner/policy-validator/pom.xml:56",
+        "surefire_argline": [
+          "${argLine}"
+        ],
+        "surefire_argline_keeps_agent": true,
+        "test_libs": []
+      }
+    ],
+    "parent": "admin/pom.xml"
+  },
+  "services": {
+    "admin/admin-service": {
+      "test_files": 120,
+      "main_files": 877,
+      "mockmvc": 80,
+      "springboottest": 97,
+      "component_test_example": "admin/admin-service/src/test/java/io/mosip/masterdata/controller/ApplicantTypeControllerTest.java"
+    },
+    "admin/hotlist-service": {
+      "test_files": 12,
+      "main_files": 40,
+      "webmvctest": 9,
+      "mockmvc": 2,
+      "component_test_example": ""
+    },
+    "admin/kernel-syncdata-service": {
+      "test_files": 29,
+      "main_files": 293,
+      "springboottest": 16,
+      "mockmvc": 9,
+      "component_test_example": "admin/kernel-syncdata-service/src/test/java/io/mosip/kernel/syncdata/test/controller/IntegratedControllerTest.java"
+    },
+    "pms/partner/partner-management-service": {
+      "test_files": 39,
+      "main_files": 362,
+      "springboottest": 27,
+      "mockmvc": 16,
+      "component_test_example": "pms/partner/partner-management-service/src/test/java/io/mosip/pms/test/partner/controller/NotificationsControllerTest.java"
+    },
+    "pms/partner/pms-common": {
+      "test_files": 3,
+      "main_files": 167,
+      "component_test_example": ""
+    },
+    "pms/partner/policy-validator": {
+      "test_files": 1,
+      "main_files": 7,
+      "component_test_example": ""
+    }
+  },
+  "ui_test_projects": [],
+  "system_test_projects": [],
+  "node": [],
+  "ci": {
+    "workflows": [
+      "chart-lint-publish.yml",
+      "db-test.yml",
+      "push-trigger.yml",
+      "use-pr-linker.yml"
+    ],
+    "uses": [
+      "8398a7/action-slack",
+      "actions/checkout",
+      "actions/setup-java",
+      "actions/upload-artifact",
+      "mosip/kattu/.github/workflows/chart-lint-publish.yml",
+      "mosip/kattu/.github/workflows/db-test.yml",
+      "mosip/kattu/.github/workflows/docker-build.yml",
+      "mosip/kattu/.github/workflows/link-pr-to-issue.yml",
+      "mosip/kattu/.github/workflows/maven-build.yml",
+      "mosip/kattu/.github/workflows/maven-publish-to-nexus.yml",
+      "mosip/kattu/.github/workflows/maven-sonar-analysis.yml"
+    ]
+  },
+  "db": {
+    "dirs": [
+      "db_upgrade_scripts",
+      "db_release_scripts",
+      "db_scripts"
+    ],
+    "forward": 39,
+    "unpaired": []
+  },
+  "deploy": {
+    "helm": [
+      "helm/admin-hotlist",
+      "helm/admin-service",
+      "helm/masterdata",
+      "helm/syncdata"
+    ],
+    "dockerfiles": [
+      "admin/admin-service/Dockerfile",
+      "admin/hotlist-service/Dockerfile",
+      "admin/kernel-syncdata-service/Dockerfile",
+      "api-test/Dockerfile",
+      "pms/api-test/Dockerfile",
+      "pms/partner/partner-management-service/Dockerfile"
+    ]
+  },
+  "guidance": [
+    "AGENTS.md"
+  ],
+  "api_test": {
+    "root": "api-test",
+    "suite_files": [
+      "testNgXmlFiles/masterdataSuite.xml"
+    ],
+    "yaml_files": 250,
+    "cases": 1127,
+    "with_unique_identifier": 1096,
+    "parse_errors": {
+      "masterdata/TitleSearch/TitleSearch.yml": "while parsing a block mapping"
+    },
+    "unwired_yaml": [
+      "masterdata/CreateApplicationType/CreateApplicationType.yml",
+      "masterdata/CreateIdType/CreateIdType.yml",
+      "masterdata/DeleteGenderType/DeleteGenderType.yml",
+      "masterdata/DeleteLanguage/DeleteLanguage.yml",
+      "masterdata/DeleteLocation/DeleteLocation.yml",
+      "masterdata/DeleteUserDetails/DeleteUserDetails.yml",
+      "masterdata/FetchAllHolidays/FetchAllHoliday.yml",
+      "masterdata/FetchGenderType/FetchGenderType.yml",
+      "masterdata/FetchLocationHierarchy/FetchLocationHierarchy.yml",
+      "masterdata/FetchRegCentDeviceHistory/FetchRegCentDeviceHistory.yml",
+      "masterdata/FetchTitle/FetchTitle.yml",
+      "masterdata/FilterZoneDetails/FilterZoneDetails.yml",
+      "masterdata/Gender/CreateGender.yml",
+      "masterdata/Gender/UpdateGender.yml",
+      "masterdata/GenderFilter/GenderFilter.yml",
+      "masterdata/GenderSearch/GenderSearch.yml",
+      "masterdata/GetApplicationTypeByCodeAndLangcode/GetApplicationTypeByCodeAndLangcode.yml",
+      "masterdata/GetApplicationTypes/GetApplicationTypes.yml",
+      "masterdata/GetApplicationTypesByLangcode/GetApplicationTypesByLangcode.yml",
+      "masterdata/GetIdTypeByLangCode/GetIdTypeByLangCode.yml",
+      "masterdata/GetIndividualType/GetIndividualType.yml",
+      "masterdata/GetLeafZonesByLangCode/GetLeafZonesByLangCode.yml",
+      "masterdata/GetLeafsByLangCode/GetLeafsByLangCode.yml",
+      "masterdata/GetSubZoneByLangCode/GetSubZoneByLangCode.yml",
+      "masterdata/GetTemplateType/GetTemplateType/TemplateType.yml",
+      "masterdata/GetTemplateType/TemplateType.yml",
+      "masterdata/GetTemplates/GetTemplates.yml",
+      "masterdata/GetTemplatesByCode/GetTemplatesByCode.yml",
+      "masterdata/GetTxnDetailBulkUpload/TxnDetailByTxnId.yml",
+      "masterdata/GetValidDocument/GetValidDocument.yml",
+      "masterdata/GetWeekDay/GetWeekDay.yml",
+      "masterdata/GetZoneHierarchyByLangCode/GetZoneHierarchyByLangCode.yml",
+      "masterdata/GetZoneUserWithEffDate/GetZoneUserWithEffDate.yml",
+      "masterdata/IdSchema/CreateIdSchema.yml",
+      "masterdata/Language/CreateLanguage.yml",
+      "masterdata/Language/UpdateLanguage.yml",
+      "masterdata/LocationData/CreateLocationData.yml",
+      "masterdata/LocationData/UpdateLocationData.yml",
+      "masterdata/RegistrationCenterr/RegistrationCenter.yml",
+      "masterdata/RejectionList/RejectionList.yml",
+      "masterdata/RejectionReason/RejectionReason.yml",
+      "masterdata/SearchHoliday/SearchDocumentType.yml",
+      "masterdata/SearchLocationData/SearchLocationData.yml",
+      "masterdata/SearchZoneUser/SearchZoneUser.yml",
+      "masterdata/Title/CreateTitle.yml",
+      "masterdata/Title/UpdateTitle.yml",
+      "masterdata/TitleFilter/TitleFilter.yml",
+      "masterdata/UpdateDeviceType/UpdateDeviceType.yml",
+      "masterdata/UpdateIdSchema/UpdateIdSchema.yml",
+      "masterdata/UpdateLanguage/UpdateLanguageStatus.yml",
+      "masterdata/UpdateUISpec/UpdateUISpec.yml",
+      "masterdata/ValidDocumentMap/ValidDocumentMap.yml",
+      "masterdata/ValidDocumentUnMap/ValidDocumentUnMap.yml"
+    ],
+    "script_classes": {
+      "GetWithParam": 72,
+      "SimplePost": 39,
+      "SimplePostForAutoGenId": 21,
+      "SimplePut": 20,
+      "DeleteWithParam": 16,
+      "PatchWithPathParam": 12,
+      "PatchWithQueryParam": 7,
+      "PutWithPathParam": 3,
+      "GetWithQueryParam": 2,
+      "PostWithFormDataAndFile": 1,
+      "SimplePutForAutoGenId": 1,
+      "SimpleDelete": 1,
+      "PutWithPathParamsAndBody": 1
+    },
+    "id_key_names": [
+      "brand",
+      "code",
+      "hierarchyLevel",
+      "holidayDate",
+      "holidayId",
+      "holidayName",
+      "id",
+      "model",
+      "name",
+      "responsetime",
+      "userId",
+      "value",
+      "word",
+      "zoneCode"
+    ],
+    "case_name_prefix": [
+      "MasterData_",
+      747
+    ],
+    "case_name_families": {
+      "MasterData_": 747,
+      "Masterdata_": 320
+    },
+    "case_name_deviations": {
+      "Master_": 3,
+      "Admin_": 44,
+      "Kernel_": 10,
+      "master_": 1,
+      "admin_": 1,
+      "AMasterdata_": 1
+    },
+    "uid_module_token": [
+      [
+        "Masterdata",
+        1095
+      ],
+      [
+        "MasterData",
+        1
+      ]
+    ],
+    "uid_pattern": "^TC_(?i:Masterdata)_[A-Za-z0-9]+_\\d+$",
+    "uid_pattern_matches": 1094,
+    "duplicate_uids": [
+      "tc_masterdata_updatedevicetype_01",
+      "tc_masterdata_updatedevicetype_02",
+      "tc_masterdata_updatedevicetype_03",
+      "tc_masterdata_fetchalldevicetypes_01",
+      "tc_masterdata_getdocumenttypebylangcode_01",
+      "tc_masterdata_getdocumenttypebylangcode_02",
+      "tc_masterdata_gettemplatefileformat_02",
+      "tc_masterdata_updatemachinespecification_01",
+      "tc_masterdata_resumepacketworkflow_01",
+      "tc_masterdata_searchdocumnettype_01",
+      "tc_masterdata_searchdocumnettype_02",
+      "tc_masterdata_searchdocumnettype_03",
+      "tc_masterdata_searchdocumnettype_04",
+      "tc_masterdata_searchdocumnettype_05",
+      "tc_masterdata_searchdocumnettype_06",
+      "tc_masterdata_searchdocumnettype_07",
+      "tc_masterdata_searchdocumnettype_08",
+      "tc_masterdata_searchdocumnettype_09",
+      "tc_masterdata_searchdocumnettype_10",
+      "tc_masterdata_searchdocumnettype_11",
+      "tc_masterdata_searchdocumnettype_12",
+      "tc_masterdata_searchdocumnettype_13",
+      "tc_masterdata_searchdocumnettype_14",
+      "tc_masterdata_searchdocumnettype_15",
+      "tc_masterdata_searchdocumnettype_16",
+      "tc_masterdata_searchdocumnettype_17",
+      "tc_masterdata_titlefilter_05"
+    ],
+    "coverage_matrix": false,
+    "profile": {
+      "module_code": "MASTERDATA",
+      "resources_root": "src/main/resources",
+      "suite_files": [
+        "testNgXmlFiles/masterdataSuite.xml"
+      ],
+      "exclude_dirs": [
+        "config",
+        "dbFiles"
+      ],
+      "ignore_yaml": [
+        "masterdata/CreateApplicationType/CreateApplicationType.yml",
+        "masterdata/CreateIdType/CreateIdType.yml",
+        "masterdata/DeleteGenderType/DeleteGenderType.yml",
+        "masterdata/DeleteLanguage/DeleteLanguage.yml",
+        "masterdata/DeleteLocation/DeleteLocation.yml",
+        "masterdata/DeleteUserDetails/DeleteUserDetails.yml",
+        "masterdata/FetchAllHolidays/FetchAllHoliday.yml",
+        "masterdata/FetchGenderType/FetchGenderType.yml",
+        "masterdata/FetchLocationHierarchy/FetchLocationHierarchy.yml",
+        "masterdata/FetchRegCentDeviceHistory/FetchRegCentDeviceHistory.yml",
+        "masterdata/FetchTitle/FetchTitle.yml",
+        "masterdata/FilterZoneDetails/FilterZoneDetails.yml",
+        "masterdata/Gender/CreateGender.yml",
+        "masterdata/Gender/UpdateGender.yml",
+        "masterdata/GenderFilter/GenderFilter.yml",
+        "masterdata/GenderSearch/GenderSearch.yml",
+        "masterdata/GetApplicationTypeByCodeAndLangcode/GetApplicationTypeByCodeAndLangcode.yml",
+        "masterdata/GetApplicationTypes/GetApplicationTypes.yml",
+        "masterdata/GetApplicationTypesByLangcode/GetApplicationTypesByLangcode.yml",
+        "masterdata/GetIdTypeByLangCode/GetIdTypeByLangCode.yml",
+        "masterdata/GetIndividualType/GetIndividualType.yml",
+        "masterdata/GetLeafZonesByLangCode/GetLeafZonesByLangCode.yml",
+        "masterdata/GetLeafsByLangCode/GetLeafsByLangCode.yml",
+        "masterdata/GetSubZoneByLangCode/GetSubZoneByLangCode.yml",
+        "masterdata/GetTemplateType/GetTemplateType/TemplateType.yml",
+        "masterdata/GetTemplateType/TemplateType.yml",
+        "masterdata/GetTemplates/GetTemplates.yml",
+        "masterdata/GetTemplatesByCode/GetTemplatesByCode.yml",
+        "masterdata/GetTxnDetailBulkUpload/TxnDetailByTxnId.yml",
+        "masterdata/GetValidDocument/GetValidDocument.yml",
+        "masterdata/GetWeekDay/GetWeekDay.yml",
+        "masterdata/GetZoneHierarchyByLangCode/GetZoneHierarchyByLangCode.yml",
+        "masterdata/GetZoneUserWithEffDate/GetZoneUserWithEffDate.yml",
+        "masterdata/IdSchema/CreateIdSchema.yml",
+        "masterdata/Language/CreateLanguage.yml",
+        "masterdata/Language/UpdateLanguage.yml",
+        "masterdata/LocationData/CreateLocationData.yml",
+        "masterdata/LocationData/UpdateLocationData.yml",
+        "masterdata/RegistrationCenterr/RegistrationCenter.yml",
+        "masterdata/RejectionList/RejectionList.yml",
+        "masterdata/RejectionReason/RejectionReason.yml",
+        "masterdata/SearchHoliday/SearchDocumentType.yml",
+        "masterdata/SearchLocationData/SearchLocationData.yml",
+        "masterdata/SearchZoneUser/SearchZoneUser.yml",
+        "masterdata/Title/CreateTitle.yml",
+        "masterdata/Title/UpdateTitle.yml",
+        "masterdata/TitleFilter/TitleFilter.yml",
+        "masterdata/UpdateDeviceType/UpdateDeviceType.yml",
+        "masterdata/UpdateIdSchema/UpdateIdSchema.yml",
+        "masterdata/UpdateLanguage/UpdateLanguageStatus.yml",
+        "masterdata/UpdateUISpec/UpdateUISpec.yml",
+        "masterdata/ValidDocumentMap/ValidDocumentMap.yml",
+        "masterdata/ValidDocumentUnMap/ValidDocumentUnMap.yml"
+      ],
+      "testcase_rules": {
+        "case_name_prefix": [
+          "MasterData_",
+          "Masterdata_"
+        ],
+        "unique_identifier_pattern": "^TC_(?i:Masterdata)_[A-Za-z0-9]+_\\d+$",
+        "extra_id_fields_by_class": {},
+        "extra_id_fields_gate": {},
+        "capture_without_sid": [],
+        "id_key_from_input": {},
+        "severity": {
+          "NAME-003": "WARN"
+        }
+      }
+    },
+    "id_capture": {
+      "extra_id_fields_by_class": {},
+      "extra_id_fields_gate": {},
+      "capture_without_sid": [],
+      "id_key_from_input": {}
+    }
+  },
+  "standards": {
+    "tools": [],
+    "config_files": []
+  },
+  "base_diff": null,
+  "baseline": {
+    "status": "FAIL",
+    "summary": "55 blocking, 29 warning(s), 0 info, 0 approved",
+    "by_rule": {
+      "YAML-PARSE": 1,
+      "NAME-001": 40,
+      "NAME-004": 12,
+      "NAME-003": 29,
+      "NAME-002": 2
+    }
+  }
+}
