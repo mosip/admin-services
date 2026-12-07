@@ -1,0 +1,14 @@
+GetAllApprovedFtmProvider:
+   Pms_All_Approved_Ftm_Provider_AllValid_Smoke:
+      endPoint: /v1/partnermanager/partners/v3?status=approved&partnerType=FTM_Provider
+      description: Validate that all approved FTM providers are successfully retrieved with valid inputs
+      uniqueIdentifier: TC_PMS_GetAllApprovedFtmProvider_01
+      role: partnerftm
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetAllApprovedFtmProvider/GetAllApprovedFtmProvider
+      outputTemplate: pms/GetAllApprovedFtmProvider/GetAllApprovedFtmProviderResult
+      input: '{
+}'
+      output: ' {
+}'

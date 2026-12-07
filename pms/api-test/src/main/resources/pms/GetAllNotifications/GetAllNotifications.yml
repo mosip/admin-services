@@ -1,0 +1,1287 @@
+GetAllNotifications:
+   Pms_GetAllNotifications_All_Valid_Smoke:
+      endPoint: /v1/partnermanager/notifications
+      role: partneradmin
+      description: Validate that all notifications are successfully retrieved with valid inputs
+      uniqueIdentifier: TC_PMS_GetAllNotifications_01
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/GetAllNotifications/GetAllNotificationsResult
+      input: '{
+}'
+      output: ' {
+}'
+   Pms_GetAllNotifications_Filter_Page_Size4_Neg:
+      endPoint: /v1/partnermanager/notifications?pageNo=0&pageSize=4
+      role: partneradmin
+      description: Validate that retrieving notifications fails when an invalid page size 4 is provided in the filter
+      uniqueIdentifier: TC_PMS_GetAllNotifications_02
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/GetAllNotifications/GetAllNotificationsResult
+      input: '{
+}'
+      output: ' {
+}'
+   Pms_GetAllNotifications_Filter_Page_Size8_Neg:
+      endPoint: /v1/partnermanager/notifications?pageNo=0&pageSize=8
+      role: partneradmin
+      description: Validate that retrieving notifications fails when an invalid page size 8 is provided in the filter
+      uniqueIdentifier: TC_PMS_GetAllNotifications_03
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/GetAllNotifications/GetAllNotificationsResult
+      input: '{
+}'
+      output: ' {
+}'
+
+   Pms_GetAllNotifications_Invalid_Certificate_ID_Without_NotificationType_Neg:
+      endPoint: /v1/partnermanager/notifications?pageNo=0&pageSize=8&certificateId=777apple123
+      role: partneradmin
+      description: Validate that retrieving notifications fails when an invalid certificate ID is provided without specifying the notification type
+      uniqueIdentifier: TC_PMS_GetAllNotifications_04
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_NOTIFICATION_ERROR_015"
+       }
+       ]
+}'
+   Pms_GetAllNotifications_Invalid_Created_From_Date:
+      endPoint: /v1/partnermanager/notifications?pageNo=0&pageSize=4&createdFromDate=123456
+      role: partneradmin
+      description: Validate that retrieving notifications fails when an invalid created-from date is provided
+      uniqueIdentifier: TC_PMS_GetAllNotifications_05
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_NOTIFICATION_ERROR_025"
+       }
+       ]
+}'
+   Pms_GetAllNotifications_Different_Time_Format_Created_From_Date:
+      endPoint: /v1/partnermanager/notifications?pageNo=0&pageSize=4&createdFromDate=07-04-2025
+      role: partneradmin
+      description: Validate that retrieving notifications fails when the createdFromDate is provided in an unsupported or incorrect date/time format
+      uniqueIdentifier: TC_PMS_GetAllNotifications_06
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_NOTIFICATION_ERROR_025"
+       }
+       ]
+}'
+   Pms_GetAllNotifications_Invalid_Created_To_Date:
+      endPoint: /v1/partnermanager/notifications?pageNo=0&pageSize=4&createdToDate=928382
+      role: partneradmin
+      description: Validate that retrieving notifications fails when an invalid createdToDate value is provided in the request
+      uniqueIdentifier: TC_PMS_GetAllNotifications_07
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_NOTIFICATION_ERROR_026"
+       }
+       ]
+}'
+   Pms_GetAllNotifications_Different_Time_Format_Created_To_Date:
+      endPoint: /v1/partnermanager/notifications?pageNo=0&pageSize=4&createdToDate=07-04-2025
+      role: partneradmin
+      description: Validate that retrieving notifications fails when the createdToDate is provided in an unsupported or incorrect date/time format
+      uniqueIdentifier: TC_PMS_GetAllNotifications_08
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_NOTIFICATION_ERROR_026"
+       }
+       ]
+}'
+   Pms_GetAllNotifications_Invalid_Expiry_Date:
+      endPoint: /v1/partnermanager/notifications?pageSize=16&expiryDate=881718821
+      role: partneradmin
+      description: Validate that retrieving notifications fails when an invalid expiryDate value is provided in the request
+      uniqueIdentifier: TC_PMS_GetAllNotifications_09
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_NOTIFICATION_ERROR_016"
+       }
+       ]
+}'
+   Pms_GetAllNotifications_Different_Time_Format_Expiry_Date:
+      endPoint: /v1/partnermanager/notifications?pageSize=16&expiryDate=07-04-2025
+      role: partneradmin
+      description: Validate that retrieving notifications fails when the expiryDate is provided in an unsupported or incorrect date/time format
+      uniqueIdentifier: TC_PMS_GetAllNotifications_10
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_NOTIFICATION_ERROR_016"
+       }
+       ]
+}'
+   Pms_GetAllNotifications_by_filtering_IssuedBy_without_selecting_NotificatioType_Neg:
+      endPoint: /v1/partnermanager/notifications?pageSize=16&issuedBy=mosip
+      role: partneradmin
+      description: Validate that retrieving notifications fails when filtering by issuedBy is attempted without selecting a notificationType
+      uniqueIdentifier: TC_PMS_GetAllNotifications_11
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_NOTIFICATION_ERROR_015"
+       }
+       ]
+}'
+   Pms_GetAllNotifications_by_filtering_IssuedTo_without_selecting_NotificatioType_Neg:
+      endPoint: /v1/partnermanager/notifications?pageSize=4&issuedTo=mosip
+      role: partneradmin
+      description: Validate that retrieving notifications fails when filtering by issuedTo is attempted without selecting a notificationType
+      uniqueIdentifier: TC_PMS_GetAllNotifications_12
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_NOTIFICATION_ERROR_015"
+       }
+       ]
+}'
+   PMS_GetAllNotifications_UsingPartnerToken_FilteredByNotificationTypeRoot_Neg:
+      endPoint: /v1/partnermanager/notifications?notificationType=ROOT_CERT_EXPIRY&pageNo=0&pageSize=4
+      role: partnerftm
+      description: Validate that retrieving notifications using a partner token fails when filtered by a notificationTypeRoot that the partner is not authorized to access
+      uniqueIdentifier: TC_PMS_GetAllNotifications_13
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_NOTIFICATION_ERROR_006"
+       }
+       ]
+}'
+   PMS_GetAllNotifications_by_filtering_CertificateID_without_selecting_NotificatioType_Neg:
+      endPoint: /v1/partnermanager/notifications?pageNo=0&certificateId=fd0e8be0-9499-448e-9b85-06d5649c3f0e
+      role: partneradmin
+      description: Validate that retrieving notifications fails when filtering by certificateID is attempted without selecting a notificationType
+      uniqueIdentifier: TC_PMS_GetAllNotifications_14
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_NOTIFICATION_ERROR_015"
+       }
+       ]
+}'
+   Pms_GetAllNotifications_without_Authorization_Token_Neg:
+      endPoint: /v1/partnermanager/notifications
+      role: invalidtoken
+      description: Validate that retrieving notifications fails when the request is made without providing a valid authorization token
+      uniqueIdentifier: TC_PMS_GetAllNotifications_15
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "KER-ATH-401"
+       }
+       ]
+}'
+   Pms_GetAllNotifications_without_Partner_Admin_Role_Neg:
+      endPoint: /v1/partnermanager/notifications
+      role: auth
+      description: Validate that retrieving notifications fails when the request is made by a user who does not have the Partner Admin role
+      uniqueIdentifier: TC_PMS_GetAllNotifications_16
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "KER-ATH-403"
+       }
+       ]
+}'
+   Pms_GetAllNotifications_Filter_Weekly_Notifications:
+      endPoint: /v1/partnermanager/notifications?notificationType=WEEKLY_SUMMARY&pageNo=0&pageSize=4
+      role: partneradmin
+      description: Validate that the Get All Notifications API correctly retrieves notifications filtered for the current week, returning only notifications issued within the last 7 days
+      uniqueIdentifier: TC_PMS_GetAllNotifications_17
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/GetAllNotifications/GetAllNotificationsResult
+      input: '{
+}'
+      output: ' {
+}'
+   Pms_GetAllNotifications_Filter_Root_Certificates_Notifications:
+      endPoint: /v1/partnermanager/notifications?notificationType=ROOT_CERT_EXPIRY&pageNo=0&pageSize=4
+      role: partneradmin
+      description: Validate that the Get All Notifications API correctly retrieves notifications related to root certificates when filtered by the appropriate notificationType
+      uniqueIdentifier: TC_PMS_GetAllNotifications_18
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/GetAllNotifications/GetAllNotificationsResult
+      input: '{
+}'
+      output: ' {
+}'
+   Pms_GetAllNotifications_Filter_Status_Active_Notifications:
+      endPoint: /v1/partnermanager/notifications?notificationStatus=active&pageNo=0&pageSize=4
+      role: partneradmin
+      description: Validate that the Get All Notifications API correctly retrieves notifications that are currently active when filtered by status active
+      uniqueIdentifier: TC_PMS_GetAllNotifications_19
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/GetAllNotifications/GetAllNotificationsResult
+      input: '{
+}'
+      output: ' {
+}'
+   Pms_GetAllNotifications_Filter_Status_Dismissed_Notifications:
+      endPoint: /v1/partnermanager/notifications?notificationStatus=dismissed&pageNo=0&pageSize=4
+      role: partneradmin
+      description: Validate that the Get All Notifications API correctly retrieves notifications that are dismissed when filtered by status dismissed
+      uniqueIdentifier: TC_PMS_GetAllNotifications_20
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/GetAllNotifications/GetAllNotificationsResult
+      input: '{
+}'
+      output: ' {
+}'
+   Pms_GetAllNotifications_For_RootType_Notifications:
+      endPoint: /v1/partnermanager/notifications?notificationType=ROOT_CERT_EXPIRY&pageNo=0&pageSize=4
+      role: partneradmin
+      description: Validate that retrieving notifications fails when requesting notifications for RootType without proper filters
+      uniqueIdentifier: TC_PMS_GetAllNotifications_21
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/GetAllNotifications/GetAllNotificationsResult
+      input: '{
+}'
+      output: ' {
+}'
+   Pms_GetAllNotifications_For_IntermediateType_Notifications:
+      endPoint: /v1/partnermanager/notifications?notificationType=INTERMEDIATE_CERT_EXPIRY&pageNo=0&pageSize=4
+      role: partneradmin
+      description: Validate that retrieving notifications fails when requesting notifications for IntermediateType without proper filters or permissions
+      uniqueIdentifier: TC_PMS_GetAllNotifications_22
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/GetAllNotifications/GetAllNotificationsResult
+      input: '{
+}'
+      output: ' {
+}'
+   Pms_GetAllNotifications_For_WeeklyType_Notifications:
+      endPoint: /v1/partnermanager/notifications?notificationType=WEEKLY_SUMMARY&pageNo=0&pageSize=4
+      role: partneradmin
+      description: Validate that retrieving notifications fails when requesting notifications for WeeklyType without proper filters
+      uniqueIdentifier: TC_PMS_GetAllNotifications_23
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/GetAllNotifications/GetAllNotificationsResult
+      input: '{
+}'
+      output: ' {
+}'
+   Pms_GetAllNotifications_invalid_apiKeyName_Neg:
+      endPoint: /v1/partnermanager/notifications?notificationType=API_KEY_EXPIRY&apiKeyName=%2APMS121
+      role: partneradmin
+      description: Validate that retrieving notifications fails when an invalid apiKeyName is provided in the request
+      uniqueIdentifier: TC_PMS_GetAllNotifications_24
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_REQUEST_ERROR_007"
+       }
+       ]
+}'
+   Pms_GetAllNotifications_Filter_policyName_without_notificationType_Neg:
+      endPoint: /v1/partnermanager/notifications?policyName=PMS-test
+      role: partneradmin
+      description: Validate that notifications retrieval fails when policyName is filtered without notificationType
+      uniqueIdentifier: TC_PMS_GetAllNotifications_25
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_NOTIFICATION_ERROR_015"
+       }
+       ]
+}'
+   Pms_GetAllNotifications_Filter_policyName_invalid_notificationType_Neg:
+      endPoint: /v1/partnermanager/notifications?notificationType=FTM_CHIP_CERT_EXPIRY&policyName=PMS-test
+      role: partneradmin
+      description: Validate that notifications retrieval fails when policyName is filtered with an invalid notificationType
+      uniqueIdentifier: TC_PMS_GetAllNotifications_26
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_NOTIFICATION_ERROR_028"
+       }
+       ]
+}'
+   Pms_GetAllNotifications_Filter_invalid_policyName_Neg:
+      endPoint: /v1/partnermanager/notifications?policyName=PMS-test
+      role: partneradmin
+      description: Validate that notifications retrieval fails when an invalid policyName is provided
+      uniqueIdentifier: TC_PMS_GetAllNotifications_27
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_NOTIFICATION_ERROR_015"
+       }
+       ]
+}'
+   Pms_GetAllNotifications_Filter_invalid_ftmId_Neg:
+      endPoint: /v1/partnermanager/notifications?notificationType=FTM_CHIP_CERT_EXPIRY&ftmId=342342
+      role: partneradmin
+      description: Validate that notifications retrieval fails when an invalid ftmId is provided
+      uniqueIdentifier: TC_PMS_GetAllNotifications_28
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/GetAllNotifications/GetAllNotificationsTotalResultResult
+      input: '{
+}'
+      output: '{
+      "totalResults": "0"
+}'
+   Pms_GetAllNotifications_Filter_invalid_make_model_Neg:
+      endPoint: /v1/partnermanager/notifications?notificationType=FTM_CHIP_CERT_EXPIRY&pageNo=0&pageSize=4&ftmId=ftm-1212&make=ftm-1212&model=ftm-1212
+      role: partneradmin
+      description: Validate that notifications retrieval fails when an invalid make or model is provided
+      uniqueIdentifier: TC_PMS_GetAllNotifications_29
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/GetAllNotifications/GetAllNotificationsTotalResultResult
+      input: '{
+}'
+      output: '{
+      "totalResults": "0"
+}'
+   Pms_GetAllNotifications_Filter_ftmChip_without_notificationType_Neg:
+      endPoint: /v1/partnermanager/notifications?pageNo=0&pageSize=4&ftmId=ftm-1212&make=ftm-1212&model=ftm-1212
+      role: partneradmin
+      description: Validate that notifications retrieval fails when filtering by ftmChip without selecting a notificationType
+      uniqueIdentifier: TC_PMS_GetAllNotifications_30
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_NOTIFICATION_ERROR_015"
+       }
+       ]
+}'
+   Pms_GetAllNotifications_Filter_invalid_SbiID_Neg:
+      endPoint: /v1/partnermanager/notifications?notificationType=SBI_EXPIRY&sbiId=PMS-SBI
+      role: partneradmin
+      description: Validate that notifications retrieval fails when an invalid sbiId is provided
+      uniqueIdentifier: TC_PMS_GetAllNotifications_31
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/GetAllNotifications/GetAllNotificationsTotalResultResult
+      input: '{
+}'
+      output: '{
+      "totalResults": "0"
+}'
+   Pms_GetAllNotifications_Filter_SbiID_without_notificationType_Neg:
+      endPoint: /v1/partnermanager/notifications?sbiId=PMS-SBI
+      role: partneradmin
+      description: Validate that notifications retrieval fails when filtering by sbiId without selecting a notificationType
+      uniqueIdentifier: TC_PMS_GetAllNotifications_32
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_NOTIFICATION_ERROR_015"
+       }
+       ]
+}'
+   Pms_GetAllNotifications_Filter_invalid_SbiVersion_Neg:
+      endPoint: /v1/partnermanager/notifications?notificationType=SBI_EXPIRY&sbiId=PMS-SBI&sbiVersion=ab-102-13881
+      role: partneradmin
+      description: Validate that notifications retrieval fails when an invalid sbiVersion is provided
+      uniqueIdentifier: TC_PMS_GetAllNotifications_33
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/GetAllNotifications/GetAllNotificationsTotalResultResult
+      input: '{
+}'
+      output: '{
+      "totalResults": "0"
+}'
+   Pms_GetAllNotifications_Filter_invalid_SbiVersionValues_Neg:
+      endPoint: /v1/partnermanager/notifications?notificationType=SBI_EXPIRY&sbiId=PMS-SBI&sbiVersion=_%2ASBI
+      role: partneradmin
+      description: Validate that notifications retrieval fails when invalid sbiVersion values are provided
+      uniqueIdentifier: TC_PMS_GetAllNotifications_34
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_REQUEST_ERROR_007"
+       }
+       ]
+}'
+   Pms_GetAllNotifications_Filter_PageNo_2_Neg:
+      endPoint: /v1/partnermanager/notifications?pageSize=2
+      role: partneradmin
+      description: Validate that notifications retrieval fails when an invalid page number is provided
+      uniqueIdentifier: TC_PMS_GetAllNotifications_35
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/GetAllNotifications/GetAllNotificationsPageNoResult
+      input: '{
+}'
+      output: '{
+      "pageNo": "0"
+}'
+   Pms_GetAllNotifications_Filter_invalid_PageNo_Neg:
+      endPoint: /v1/partnermanager/notifications?pageNo=-4
+      role: partneradmin
+      description: Validate that notifications retrieval fails when an invalid or non-numeric page number is provided
+      uniqueIdentifier: TC_PMS_GetAllNotifications_36
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_PRT_360"
+       }
+       ]
+}'
+   Pms_GetAllNotifications_Filter_invalid_PageSize_Neg:
+      endPoint: /v1/partnermanager/notifications?pageSize=-22
+      role: partneradmin
+      description: Validate that notifications retrieval fails when an invalid or non-numeric page size is provided
+      uniqueIdentifier: TC_PMS_GetAllNotifications_37
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_PRT_361"
+       }
+       ]
+}'
+   Pms_GetAllNotifications_Filter_ApiKey_Invalid_ftmChipType_Neg:
+      endPoint: /v1/partnermanager/notifications?notificationType=SBI_EXPIRY&apiKeyName=12
+      role: partneradmin
+      description: Validate that notifications retrieval fails when an invalid ftmChipType is provided while filtering by apiKey
+      uniqueIdentifier: TC_PMS_GetAllNotifications_38
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_NOTIFICATION_ERROR_020"
+       }
+       ]
+}'
+   Pms_GetAllNotifications_Filter_ftmChip_Invalid_apikeyType_Neg:
+      endPoint: /v1/partnermanager/notifications?notificationType=SBI_EXPIRY&ftmId=12
+      role: partneradmin
+      description: Validate that notifications retrieval fails when an invalid apiKeyType is provided while filtering by ftmChip
+      uniqueIdentifier: TC_PMS_GetAllNotifications_39
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_NOTIFICATION_ERROR_022"
+       }
+       ]
+}'
+   Pms_GetAllNotifications_Filter_sbiId_Invalid_ftmChip_Neg:
+      endPoint: /v1/partnermanager/notifications?notificationType=FTM_CHIP_CERT_EXPIRY&sbiId=12
+      role: partneradmin
+      description: Validate that notifications retrieval fails when an invalid ftmChip is provided while filtering by sbiId
+      uniqueIdentifier: TC_PMS_GetAllNotifications_40
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_NOTIFICATION_ERROR_023"
+       }
+       ]
+}'
+   Pms_GetAllNotifications_Filter_Invalid_NotificationType_invalid_partnerDomain_Neg:
+      endPoint: /v1/partnermanager/notifications?notificationType=FTM_CHIP_CERT_EXPIRY&partnerDomain=AUTH
+      role: partneradmin
+      description: Validate that notifications retrieval fails when an invalid notificationType or partnerDomain is provided
+      uniqueIdentifier: TC_PMS_GetAllNotifications_41
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_NOTIFICATION_ERROR_021"
+       }
+       ]
+}'
+   Pms_GetAllNotifications_with_Invalid_Access_Token_Neg:
+      endPoint: /v1/partnermanager/notifications
+      role: invalidtoken
+      description: Validate that notifications retrieval fails when an invalid access token is provided
+      uniqueIdentifier: TC_PMS_GetAllNotifications_42
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "KER-ATH-401"
+       }
+       ]
+}'
+   Pms_GetAllNotifications_with_Invalid_QueryParams_Neg:
+      endPoint: /v1/partnermanager/notifications?mispPartnerId=pms@%111555
+      role: partneradmin
+      description: Validate that notifications retrieval fails when invalid query parameters are provided
+      uniqueIdentifier: TC_PMS_GetAllNotifications_43
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_REQUEST_ERROR_007"
+       }
+       ]
+}'
+   Pms_GetAllNotifications_with_MISP_NotificationType:
+      endPoint: /v1/partnermanager/notifications?notificationType=MISP_LICENSE_KEY_EXPIRY
+      role: partneradmin
+      description: Validate that notifications retrieval fails when an unsupported MISP notification type is provided
+      uniqueIdentifier: TC_PMS_GetAllNotifications_44
+      restMethod: get
+      checkErrorsOnlyInResponse: true
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/GetAllNotifications/GetAllNotificationsResult
+      input: '{
+}'
+      output: '{
+}'
+   Pms_GetAllNotifications_with_Partner_NotificationType:
+      endPoint: /v1/partnermanager/notifications?notificationType=PARTNER_CERT_EXPIRY
+      role: partneradmin
+      description: Validate that notifications retrieval fails when an unsupported Partner notification type is provided
+      uniqueIdentifier: TC_PMS_GetAllNotifications_45
+      restMethod: get
+      checkErrorsOnlyInResponse: true
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/GetAllNotifications/GetAllNotificationsResult
+      input: '{
+}'
+      output: '{
+}'
+   Pms_GetAllNotifications_with_Sbi_NotificationType:
+      endPoint: /v1/partnermanager/notifications?notificationType=SBI_EXPIRY
+      role: partneradmin
+      description: Validate that notifications retrieval fails when an unsupported SBI notification type is provided
+      uniqueIdentifier: TC_PMS_GetAllNotifications_46
+      restMethod: get
+      checkErrorsOnlyInResponse: true
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/GetAllNotifications/GetAllNotificationsResult
+      input: '{
+}'
+      output: '{
+}'
+   Pms_GetAllNotifications_with_Ftm-chip_NotificationType:
+      endPoint: /v1/partnermanager/notifications?notificationType=FTM_CHIP_CERT_EXPIRY
+      role: partneradmin
+      description: Validate that notifications retrieval fails when an unsupported FTM-Chip notification type is provided
+      uniqueIdentifier: TC_PMS_GetAllNotifications_47
+      restMethod: get
+      checkErrorsOnlyInResponse: true
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/GetAllNotifications/GetAllNotificationsResult
+      input: '{
+}'
+      output: '{
+}'
+   Pms_GetAllNotifications_with_Apikey_NotificationType:
+      endPoint: /v1/partnermanager/notifications?notificationType=API_KEY_EXPIRY
+      role: partneradmin
+      description: Validate that notifications retrieval fails when an unsupported API Key notification type is provided
+      uniqueIdentifier: TC_PMS_GetAllNotifications_48
+      restMethod: get
+      checkErrorsOnlyInResponse: true
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/GetAllNotifications/GetAllNotificationsResult
+      input: '{
+}'
+      output: '{
+}'
+   Pms_GetAllNotifications_Invalid_Certificate_ID_Neg:
+      endPoint: /v1/partnermanager/notifications?notificationType=SBI_EXPIRY&certificateId=777apple@%123
+      role: partneradmin
+      description: Validate that notifications retrieval fails when an invalid certificateID is provided
+      uniqueIdentifier: TC_PMS_GetAllNotifications_49
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_REQUEST_ERROR_007"
+       }
+       ]
+}'
+   Pms_GetAllNotifications_with_Apikey_NotificationType_And_CertificateId_Neg:
+      endPoint: /v1/partnermanager/notifications
+      role: partneradmin
+      description: Validate that notifications retrieval fails when filtering by API Key notification type along with an invalid certificateID
+      uniqueIdentifier: TC_PMS_GetAllNotifications_50
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotificationsInput
+      outputTemplate: pms/error
+      input: '{
+      "apiKeyName": "$REMOVE$",
+      "certificateId": "$ID:UploadPartnerCert_All_Valid_Smoke_Sid_certificateId$",
+      "createdFromDate": "$REMOVE$",
+      "createdToDate": "$REMOVE$",
+      "expiryDate": "$REMOVE$",
+      "mispPartnerId": "$REMOVE$",
+      "mispLicenseKeyName": "$REMOVE$",
+      "notificationType": "API_KEY_EXPIRY"
+}'
+      output: '{
+      "errors": [
+      {
+        "errorCode": "PMS_NOTIFICATION_ERROR_021"
+      }
+     ]
+}'
+   Pms_GetAllNotifications_with_None_NotificationType_And_CertificateId_Neg:
+      endPoint: /v1/partnermanager/notifications
+      role: partneradmin
+      description: Validate that notifications retrieval fails when filtering with no notificationType and an invalid certificateID
+      uniqueIdentifier: TC_PMS_GetAllNotifications_51
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotificationsInput
+      outputTemplate: pms/error
+      input: '{
+      "apiKeyName": "$REMOVE$",
+      "certificateId": "$ID:UploadPartnerCert_All_Valid_Smoke_Sid_certificateId$",
+      "createdFromDate": "$REMOVE$",
+      "createdToDate": "$REMOVE$",
+      "expiryDate": "$REMOVE$",
+      "mispPartnerId": "$REMOVE$",
+      "mispLicenseKeyName": "$REMOVE$",
+      "notificationType": "none"
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_NOTIFICATION_ERROR_021"
+       }
+       ]
+}'
+   Pms_GetAllNotifications_with_Partner_NotificationType_And_MispPartnerId_Neg:
+      endPoint: /v1/partnermanager/notifications
+      role: partneradmin
+      description: Validate that notifications retrieval fails when filtering by Partner notification type with an invalid MISP Partner ID
+      uniqueIdentifier: TC_PMS_GetAllNotifications_52
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotificationsInput
+      outputTemplate: pms/error
+      input: '{
+      "apiKeyName": "$REMOVE$",
+      "certificateId": "$REMOVE$",
+      "createdFromDate": "$REMOVE$",
+      "createdToDate": "$REMOVE$",
+      "expiryDate": "$REMOVE$",
+      "mispPartnerId": "$ID:MISPPartnerRegistration_All_Valid_Smoke_reqsid_Sid_partnerId$",
+      "mispLicenseKeyName": "$REMOVE$",
+      "notificationType": "PARTNER_CERT_EXPIRY"
+}'
+      output: '{
+      "errors": [
+       {
+         "errorCode": "PMS_NOTIFICATION_ERROR_027"
+       }
+      ]
+}'
+   Pms_GetAllNotifications_with_Apikey_NotificationType_And_LicenseKeyName_Neg:
+      endPoint: /v1/partnermanager/notifications
+      role: partneradmin
+      description: Validate that notifications retrieval fails when filtering by API Key notification type with an invalid licenseKeyName
+      uniqueIdentifier: TC_PMS_GetAllNotifications_53
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotificationsInput
+      outputTemplate: pms/error
+      input: '{
+      "apiKeyName": "$REMOVE$",
+      "certificateId": "$REMOVE$",
+      "createdFromDate": "$REMOVE$",
+      "createdToDate": "$REMOVE$",
+      "expiryDate": "$REMOVE$",
+      "mispPartnerId": "$REMOVE$",
+      "mispLicenseKeyName": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_licenseKeyName$",
+      "notificationType": "API_KEY_EXPIRY"
+}'
+      output: '{
+      "errors": [
+       {
+          "errorCode": "PMS_NOTIFICATION_ERROR_027"
+       }
+      ]
+}'
+   Pms_GetAllNotifications_with_Apikey_NotificationType_And_apiKeyName:
+      endPoint: /v1/partnermanager/notifications
+      role: partneradmin
+      description: Validate that notifications retrieval fails when filtering by API Key notification type with an invalid apiKeyName
+      uniqueIdentifier: TC_PMS_GetAllNotifications_54
+      restMethod: get
+      checkErrorsOnlyInResponse: true
+      inputTemplate: pms/GetAllNotifications/GetAllNotificationsInput
+      outputTemplate: pms/GetAllNotifications/GetAllNotificationsResult
+      input: '{
+      "apiKeyName": "$ID:GenerateApiKey_AllValid_smoke_sid_label$",
+      "certificateId": "$REMOVE$",
+      "createdFromDate": "$REMOVE$",
+      "createdToDate": "$REMOVE$",
+      "expiryDate": "$REMOVE$",
+      "mispPartnerId": "$REMOVE$",
+      "mispLicenseKeyName": "$REMOVE$",
+      "notificationType": "API_KEY_EXPIRY"
+}'
+      output: '{
+}'
+   Pms_GetAllNotifications_with_Root_NotificationType_And_apiKeyName_Neg:
+      endPoint: /v1/partnermanager/notifications
+      role: partneradmin
+      description: Validate that notifications retrieval fails when filtering by Root notification type with an invalid apiKeyName
+      uniqueIdentifier: TC_PMS_GetAllNotifications_55
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotificationsInput
+      outputTemplate: pms/error
+      input: '{
+      "apiKeyName": "$ID:GenerateApiKey_AllValid_smoke_sid_label$",
+      "certificateId": "$REMOVE$",
+      "createdFromDate": "$REMOVE$",
+      "createdToDate": "$REMOVE$",
+      "expiryDate": "$REMOVE$",
+      "mispPartnerId": "$REMOVE$",
+      "mispLicenseKeyName": "$REMOVE$",
+      "notificationType": "ROOT_CERT_EXPIRY"
+}'
+      output: '{
+      "errors": [
+      {
+        "errorCode": "PMS_NOTIFICATION_ERROR_020"
+      }
+      ]
+}'
+   Pms_GetAllNotifications_with_Partner_NotificationType_And_apiKeyName_Neg:
+      endPoint: /v1/partnermanager/notifications
+      role: partneradmin
+      description: Validate that notifications retrieval fails when filtering by Partner notification type with an invalid apiKeyName
+      uniqueIdentifier: TC_PMS_GetAllNotifications_56
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotificationsInput
+      outputTemplate: pms/error
+      input: '{
+      "apiKeyName": "$ID:GenerateApiKey_AllValid_smoke_sid_label$",
+      "certificateId": "$REMOVE$",
+      "createdFromDate": "$REMOVE$",
+      "createdToDate": "$REMOVE$",
+      "expiryDate": "$REMOVE$",
+      "mispPartnerId": "$REMOVE$",
+      "mispLicenseKeyName": "$REMOVE$",
+      "notificationType": "PARTNER_CERT_EXPIRY"
+}'
+      output: '{
+      "errors": [
+      {
+        "errorCode": "PMS_NOTIFICATION_ERROR_020"
+      }
+     ]
+}'
+   Pms_GetAllNotifications_with_Sbi_NotificationType_And_ExpiryDate:
+      endPoint: /v1/partnermanager/notifications
+      role: partneradmin
+      description: Validate that notifications retrieval fails when filtering by SBI notification type with an invalid expiryDate
+      uniqueIdentifier: TC_PMS_GetAllNotifications_57
+      restMethod: get
+      checkErrorsOnlyInResponse: true
+      inputTemplate: pms/GetAllNotifications/GetAllNotificationsInput
+      outputTemplate: pms/GetAllNotifications/GetAllNotificationsResult
+      input: '{
+      "apiKeyName": "$REMOVE$",
+      "certificateId": "$REMOVE$",
+      "createdFromDate": "$REMOVE$",
+      "createdToDate": "$REMOVE$",
+      "expiryDate": "$ID:GetListOfAllSBI_Filter_Expiry_Period_30_days_Sid_sbiExpiryDateTime$",
+      "mispPartnerId": "$REMOVE$",
+      "mispLicenseKeyName": "$REMOVE$",
+      "notificationType": "SBI_EXPIRY"
+}'
+      output: '{
+}'
+   Pms_GetAllNotifications_with_Weekly_NotificationType_And_createdFromDate_And_createdToDate:
+      endPoint: /v1/partnermanager/notifications
+      role: partneradmin
+      description: Validate that notifications retrieval fails when filtering by Weekly notification type with invalid createdFromDate or createdToDate
+      uniqueIdentifier: TC_PMS_GetAllNotifications_58
+      restMethod: get
+      checkErrorsOnlyInResponse: true
+      inputTemplate: pms/GetAllNotifications/GetAllNotificationsInput
+      outputTemplate: pms/GetAllNotifications/GetAllNotificationsResult
+      input: '{
+      "apiKeyName": "$REMOVE$",
+      "certificateId": "$REMOVE$",
+      "createdFromDate": "$ID:GetListOfAllSBI_Filter_Expiry_Period_30_days_Sid_sbiCreatedDateTime$",
+      "createdToDate": "$ID:GetListOfAllSBI_Filter_Expiry_Period_30_days_Sid_sbiExpiryDateTime$",
+      "expiryDate": "$REMOVE$",
+      "mispPartnerId": "$REMOVE$",
+      "mispLicenseKeyName": "$REMOVE$",
+      "notificationType": "WEEKLY_SUMMARY"
+}'
+      output: '{
+}'
+   Pms_GetAllNotifications_with_Partner_NotificationType_And_createdToDate_Neg:
+      endPoint: /v1/partnermanager/notifications
+      role: partneradmin
+      description: Validate that notifications retrieval fails when filtering by Partner notification type with an invalid createdToDate
+      uniqueIdentifier: TC_PMS_GetAllNotifications_59
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotificationsInput
+      outputTemplate: pms/error
+      input: '{
+      "apiKeyName": "$REMOVE$",
+      "certificateId": "$REMOVE$",
+      "createdFromDate": "$REMOVE$",
+      "createdToDate": "$ID:GetListOfAllSBI_Filter_Expiry_Period_30_days_Sid_sbiExpiryDateTime$",
+      "expiryDate": "$REMOVE$",
+      "mispPartnerId": "$REMOVE$",
+      "mispLicenseKeyName": "$REMOVE$",
+      "notificationType": "PARTNER_CERT_EXPIRY"
+}'
+      output: '{
+      "errors": [
+      {
+         "errorCode": "PMS_NOTIFICATION_ERROR_017"
+      }
+     ]
+}'
+   Pms_GetAllNotifications_NotificationType_As_validapikey_And_Valid_ApiKeyName_Neg:
+      endPoint: /v1/partnermanager/notifications
+      role: partneradmin
+      description: Validate that notifications retrieval fails when filtering by invalid notification type with valid apiKeyName
+      uniqueIdentifier: TC_PMS_GetAllNotifications_60
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotificationsInput
+      outputTemplate: pms/error
+      input: '{
+      "apiKeyName": "$ID:GenerateApiKey_AllValid_smoke_sid_label$",
+      "certificateId": "$REMOVE$",
+      "createdFromDate": "$REMOVE$",
+      "createdToDate": "$REMOVE$",
+      "expiryDate": "$REMOVE$",
+      "mispPartnerId": "$REMOVE$",
+      "mispLicenseKeyName": "$REMOVE$",
+      "notificationType": "valid apikey"
+}'
+      output: '{
+      "errors": [
+      {
+         "errorCode": "PMS_NOTIFICATION_ERROR_020"
+      }
+     ]
+}'
+   Pms_GetAllNotifications_With_Invalid_ExpiryDate_Neg:
+      endPoint: /v1/partnermanager/notifications
+      role: partneradmin
+      description: Validate that notifications retrieval fails when filtering by root notification type with an invalid expiryDate
+      uniqueIdentifier: TC_PMS_GetAllNotifications_61
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotificationsInput
+      outputTemplate: pms/error
+      input: '{
+      "apiKeyName": "$REMOVE$",
+      "certificateId": "$ID:UploadPartnerCert_All_Valid_Smoke_Sid_certificateId$",
+      "createdFromDate": "$REMOVE$",
+      "createdToDate": "$REMOVE$",
+      "expiryDate": "45/5/8990",
+      "mispPartnerId": "$REMOVE$",
+      "mispLicenseKeyName": "$REMOVE$",
+      "notificationType": "ROOT_CERT_EXPIRY"
+}'
+      output: '{
+      "errors": [
+      {
+         "errorCode": "PMS_NOTIFICATION_ERROR_016"
+      }
+     ]
+}'
+   Pms_GetAllNotifications_With_NotificationType_As_Sbi_And_SbiVersion:
+      endPoint: /v1/partnermanager/notifications
+      role: partneradmin
+      description: Validate that all notifications are successfully retrieved when filtering by Sbi notification type with SbiVersion
+      uniqueIdentifier: TC_PMS_GetAllNotifications_62
+      restMethod: get
+      checkErrorsOnlyInResponse: true
+      inputTemplate: pms/GetAllNotifications/GetAllNotificationsInput2
+      outputTemplate: pms/GetAllNotifications/GetAllNotificationsResult
+      input: '{
+      "ftmId": "$REMOVE$",
+      "make": "$REMOVE$",
+      "model": "$REMOVE$",
+      "sbiId": "$REMOVE$",
+      "sbiVersion": "MO.TD.01",
+      "notificationType": "SBI_EXPIRY"
+}'
+      output: '{
+}'
+   Pms_GetAllNotifications_With_NotificationType_As_Sbi_And_SbiId:
+      endPoint: /v1/partnermanager/notifications
+      role: partneradmin
+      description: Validate that all notifications are successfully retrieved when filtering by Sbi notification type with SbiId
+      uniqueIdentifier: TC_PMS_GetAllNotifications_63
+      restMethod: get
+      checkErrorsOnlyInResponse: true
+      inputTemplate: pms/GetAllNotifications/GetAllNotificationsInput2
+      outputTemplate: pms/GetAllNotifications/GetAllNotificationsResult
+      input: '{
+      "ftmId": "$REMOVE$",
+      "make": "$REMOVE$",
+      "model": "$REMOVE$",
+      "sbiId": "$ID:SaveSecureBiometricInterfaceCreateDto_DeviceProvider_AllValid_Smoke_sid_id$",
+      "sbiVersion": "$REMOVE$",
+      "notificationType": "SBI_EXPIRY"
+}'
+      output: '{
+}'
+   Pms_GetAllNotifications_With_NotificationType_As_Ftm-Chip_And_Model:
+      endPoint: /v1/partnermanager/notifications
+      role: partneradmin
+      description: Validate that all notifications are successfully retrieved when filtering by Ftm-Chip notification type with Model
+      uniqueIdentifier: TC_PMS_GetAllNotifications_64
+      restMethod: get
+      checkErrorsOnlyInResponse: true
+      inputTemplate: pms/GetAllNotifications/GetAllNotificationsInput2
+      outputTemplate: pms/GetAllNotifications/GetAllNotificationsResult
+      input: '{
+      "ftmId": "$REMOVE$",
+      "make": "$REMOVE$",
+      "model": "FACE01",
+      "sbiId": "$REMOVE$",
+      "sbiVersion": "$REMOVE$",
+      "notificationType": "FTM_CHIP_CERT_EXPIRY"
+}'
+      output: '{
+}'
+   Pms_GetAllNotifications_With_NotificationType_As_Ftm-Chip_And_Make:
+      endPoint: /v1/partnermanager/notifications
+      role: partneradmin
+      description: Validate that all notifications are successfully retrieved when filtering by Ftm-Chip notification type with Make
+      uniqueIdentifier: TC_PMS_GetAllNotifications_65
+      restMethod: get
+      checkErrorsOnlyInResponse: true
+      inputTemplate: pms/GetAllNotifications/GetAllNotificationsInput2
+      outputTemplate: pms/GetAllNotifications/GetAllNotificationsResult
+      input: '{
+      "ftmId": "$REMOVE$",
+      "make": "MOSIP",
+      "model": "$REMOVE$",
+      "sbiId": "$REMOVE$",
+      "sbiVersion": "$REMOVE$",
+      "notificationType": "FTM_CHIP_CERT_EXPIRY"
+}'
+      output: '{
+}'
+   Pms_GetAllNotifications_With_NotificationType_As_Ftm-Chip_And_FtmId:
+      endPoint: /v1/partnermanager/notifications
+      role: partneradmin
+      description: Validate that all notifications are successfully retrieved when filtering by Ftm-Chip notification type with FtmId
+      uniqueIdentifier: TC_PMS_GetAllNotifications_66
+      restMethod: get
+      checkErrorsOnlyInResponse: true
+      inputTemplate: pms/GetAllNotifications/GetAllNotificationsInput2
+      outputTemplate: pms/GetAllNotifications/GetAllNotificationsResult
+      input: '{
+      "ftmId": "$ID:CreateFtmChipDetails_FtmProvider_AllValid_Smoke_sid_id$",
+      "make": "$REMOVE$",
+      "model": "$REMOVE$",
+      "sbiId": "$REMOVE$",
+      "sbiVersion": "$REMOVE$",
+      "notificationType": "FTM_CHIP_CERT_EXPIRY"
+}'
+      output: '{
+}'
+   Pms_GetAllNotifications_with_Weekly_NotificationType_With_CertificateId:
+      endPoint: /v1/partnermanager/notifications
+      role: partneradmin
+      description: Validate that notifications retrieval when filtering by Weekly notification type with CertificateId
+      uniqueIdentifier: TC_PMS_GetAllNotifications_67
+      restMethod: get
+      checkErrorsOnlyInResponse: true
+      inputTemplate: pms/GetAllNotifications/GetAllNotificationsInput
+      outputTemplate: pms/error
+      input: '{
+      "apiKeyName": "$REMOVE$",
+      "certificateId": "$ID:UploadPartnerCert_All_Valid_Smoke_Sid_certificateId$",
+      "createdFromDate": "$REMOVE$",
+      "createdToDate": "$REMOVE$",
+      "expiryDate": "$REMOVE$",
+      "mispPartnerId": "$REMOVE$",
+      "mispLicenseKeyName": "$REMOVE$",
+      "notificationType": "WEEKLY_SUMMARY"
+}'
+      output: '{
+      "errors": [
+       {
+          "errorCode": "PMS_NOTIFICATION_ERROR_021"
+       }
+     ]
+}'
+   Pms_GetAllNotifications_with_Partner_NotificationType_And_certificateId:
+      endPoint: /v1/partnermanager/notifications
+      role: partneradmin
+      description: Validate that notifications retrieval fails when filtering by Partner notification type with certificateId
+      uniqueIdentifier: TC_PMS_GetAllNotifications_68
+      restMethod: get
+      checkErrorsOnlyInResponse: true
+      inputTemplate: pms/GetAllNotifications/GetAllNotificationsInput
+      outputTemplate: pms/GetAllNotifications/GetAllNotificationsResult
+      input: '{
+      "apiKeyName": "$REMOVE$",
+      "certificateId": "$ID:UploadPartnerCert_All_Valid_Smoke_Sid_certificateId$",
+      "createdFromDate": "$REMOVE$",
+      "createdToDate": "$REMOVE$",
+      "expiryDate": "$REMOVE$",
+      "mispPartnerId": "$REMOVE$",
+      "mispLicenseKeyName": "$REMOVE$",
+      "notificationType": "PARTNER_CERT_EXPIRY"
+}'
+      output: '{
+}'
+   Pms_GetAllNotifications_Filter_invalid_ftmId_Format_Neg:
+      endPoint: /v1/partnermanager/notifications?notificationType=FTM_CHIP_CERT_EXPIRY&ftmId=%2Aftm123
+      role: partneradmin
+      description: Validate that retrieving notifications fails when ftmId contains characters outside the allowed format
+      uniqueIdentifier: TC_PMS_GetAllNotifications_69
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_REQUEST_ERROR_007"
+       }
+       ]
+}'
+   Pms_GetAllNotifications_Filter_invalid_make_Format_Neg:
+      endPoint: /v1/partnermanager/notifications?notificationType=FTM_CHIP_CERT_EXPIRY&make=%2Amake123
+      role: partneradmin
+      description: Validate that retrieving notifications fails when make contains characters outside the allowed format
+      uniqueIdentifier: TC_PMS_GetAllNotifications_70
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_REQUEST_ERROR_007"
+       }
+       ]
+}'
+   Pms_GetAllNotifications_Filter_invalid_model_Format_Neg:
+      endPoint: /v1/partnermanager/notifications?notificationType=FTM_CHIP_CERT_EXPIRY&model=%2Amodel123
+      role: partneradmin
+      description: Validate that retrieving notifications fails when model contains characters outside the allowed format
+      uniqueIdentifier: TC_PMS_GetAllNotifications_71
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_REQUEST_ERROR_007"
+       }
+       ]
+}'
+   Pms_GetAllNotifications_Filter_invalid_policyName_Format_Neg:
+      endPoint: /v1/partnermanager/notifications?policyName=%2Apolicy123
+      role: partneradmin
+      description: Validate that retrieving notifications fails when policyName contains characters outside the allowed format
+      uniqueIdentifier: TC_PMS_GetAllNotifications_72
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_REQUEST_ERROR_007"
+       }
+       ]
+}'
+   Pms_GetAllNotifications_Filter_invalid_sbiId_Format_Neg:
+      endPoint: /v1/partnermanager/notifications?notificationType=SBI_EXPIRY&sbiId=%2Asbi123
+      role: partneradmin
+      description: Validate that retrieving notifications fails when sbiId contains characters outside the allowed format
+      uniqueIdentifier: TC_PMS_GetAllNotifications_73
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_REQUEST_ERROR_007"
+       }
+       ]
+}'
+   Pms_GetAllNotifications_Filter_invalid_mispLicenseKeyName_Format_Neg:
+      endPoint: /v1/partnermanager/notifications?notificationType=API_KEY_EXPIRY&mispLicenseKeyName=%2Amisp123
+      role: partneradmin
+      description: Validate that retrieving notifications fails when mispLicenseKeyName contains characters outside the allowed format
+      uniqueIdentifier: TC_PMS_GetAllNotifications_74
+      restMethod: get
+      inputTemplate: pms/GetAllNotifications/GetAllNotifications
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_REQUEST_ERROR_007"
+       }
+       ]
+}'

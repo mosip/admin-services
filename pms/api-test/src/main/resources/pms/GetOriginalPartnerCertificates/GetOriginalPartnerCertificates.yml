@@ -1,0 +1,124 @@
+GetOriginalPartnerCertificates:
+   Pms_GetOriginalPartnerCertificates_allValid_smoke:
+      endPoint: /v1/partnermanager/partners/{partnerId}/certificate-data
+      uniqueIdentifier: TC_PMS_getPartner_certificate_01      
+      description: Verify that all original partner certificates are successfully retrieved with valid inputs      
+      role: partnerauth
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetOriginalPartnerCertificates/GetOriginalPartnerCertificates
+      outputTemplate: pms/GetOriginalPartnerCertificates/GetOriginalPartnerCertificatesResult
+      input: '{
+      "partnerId": "$ID:PartnerSelfRegistration_All_Valid_Smoke_sid_partnerId$"
+}'
+      output: '{
+     
+}'
+
+   Pms_GetOriginalPartnerCertificates_DeviceProvider_allValid_smoke:
+      endPoint: /v1/partnermanager/partners/{partnerId}/certificate-data
+      uniqueIdentifier: TC_PMS_getPartner_certificate_02      
+      description: Validate that all original partner certificates for device providers are successfully retrieved with valid inputs  
+      role: partnerdevice
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetOriginalPartnerCertificates/GetOriginalPartnerCertificates
+      outputTemplate: pms/GetOriginalPartnerCertificates/GetOriginalPartnerCertificatesResult
+      input: '{
+      "partnerId": "$ID:PartnerSelfRegistration_Device_provider_All_Valid_Smoke_sid_partnerId$"
+}'
+      output: '{
+     
+}'
+
+   Pms_GetOriginalPartnerCertificates_FTMProvider_allValid_smoke:
+      endPoint: /v1/partnermanager/partners/{partnerId}/certificate-data
+      uniqueIdentifier: TC_PMS_getPartner_certificate_03      
+      description: Validate that all original partner certificates are retrieved successfully for a valid FTM Provider request     
+      role: partnerftm
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetOriginalPartnerCertificates/GetOriginalPartnerCertificates
+      outputTemplate: pms/GetOriginalPartnerCertificates/GetOriginalPartnerCertificatesResult
+      input: '{
+      "partnerId": "$ID:PartnerSelfRegistration_Ftm_provider_All_Valid_Smoke_sid_partnerId$"
+}'
+      output: '{
+     
+}'
+   Pms_GetOriginalPartnerCertificates_invalid_roles_Neg:
+      endPoint: /v1/partnermanager/partners/{partnerId}/certificate-data
+      uniqueIdentifier: TC_PMS_getPartner_certificate_04      
+      description: Validate that retrieving partner certificates fails when the user has invalid     
+      role: partnerdevice
+      restMethod: get
+      inputTemplate: pms/GetOriginalPartnerCertificates/GetOriginalPartnerCertificates
+      outputTemplate: pms/error
+      input: '{
+      "partnerId": "$ID:PartnerSelfRegistration_All_Valid_Smoke_sid_partnerId$"
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_CERTIFICATE_ERROR_007"
+       }
+       ]
+     
+}'
+   Pms_GetOriginalPartnerCertificates_without_partnerid_Neg:
+      endPoint: /v1/partnermanager/partners/{partnerId}/certificate-data
+      uniqueIdentifier: TC_PMS_getPartner_certificate_05      
+      description: Validate that retrieving partner certificates fails when the partner ID is not provided    
+      role: partneradmin
+      restMethod: get
+      inputTemplate: pms/GetOriginalPartnerCertificates/GetOriginalPartnerCertificates
+      outputTemplate: pms/error
+      input: '{
+      "partnerId": ""
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_PRT_005"
+       }
+       ]
+     
+}'
+   Pms_GetOriginalPartnerCertificates_random_partnerid_Neg:
+      endPoint: /v1/partnermanager/partners/{partnerId}/certificate-data
+      uniqueIdentifier: TC_PMS_getPartner_certificate_06      
+      description: Validate that retrieving partner certificates fails when a random partner ID is provided  
+      role: partneradmin
+      restMethod: get
+      inputTemplate: pms/GetOriginalPartnerCertificates/GetOriginalPartnerCertificates
+      outputTemplate: pms/error
+      input: '{
+      "partnerId": "xyz12345abcdef"
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_PRT_005"
+       }
+       ]
+     
+}'
+   Pms_GetOriginalPartnerCertificates_without_authentication_Neg:
+      endPoint: /v1/partnermanager/partners/{partnerId}/certificate-data
+      uniqueIdentifier: TC_PMS_getPartner_certificate_07      
+      description: Validate that retrieving partner certificates fails when no authentication is provided  
+      role: invalidtoken
+      restMethod: get
+      inputTemplate: pms/GetOriginalPartnerCertificates/GetOriginalPartnerCertificates
+      outputTemplate: pms/error
+      input: '{
+      "partnerId": "$ID:PartnerSelfRegistration_All_Valid_Smoke_sid_partnerId$"
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "KER-ATH-401"
+       }
+       ]
+     
+}'

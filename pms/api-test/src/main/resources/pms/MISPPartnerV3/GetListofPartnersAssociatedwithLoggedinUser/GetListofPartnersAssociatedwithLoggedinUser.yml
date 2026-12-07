@@ -1,0 +1,168 @@
+GetListofPartnersAssociatedwithLoggedinUser:
+   Pms_GetListofPartnersAssociatedwithLoggedinUser_All_Valid_Smoke:
+      endPoint: /v1/partnermanager/partners/v3
+      uniqueIdentifier: TC_GetListofPartnersAssociatedwithLoggedinUser_01
+      description: Validate that the API successfully retrieves the list of partners associated with the logged in user
+      role: partneradmin
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/MISPPartnerV3/GetListofPartnersAssociatedwithLoggedinUser/GetListofPartnersAssociatedwithLoggedinUser
+      outputTemplate: pms/MISPPartnerV3/GetListofPartnersAssociatedwithLoggedinUser/GetListofPartnersAssociatedwithLoggedinUserResult
+      input: '{
+      "status": "approved",
+      "policyGroupAvailable": "true",
+      "partnerType": "MISP_Partner"
+}'
+      output: '{
+}'
+   Pms_GetListofPartnersAssociatedwithLoggedinUser_status_InProgress:
+      endPoint: /v1/partnermanager/partners/v3
+      uniqueIdentifier: TC_GetListofPartnersAssociatedwithLoggedinUser_02
+      description: Validate that the API retrieves the list of partners associated with the logged in user when the status filter is set to InProgress
+      role: partneradmin
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/MISPPartnerV3/GetListofPartnersAssociatedwithLoggedinUser/GetListofPartnersAssociatedwithLoggedinUser
+      outputTemplate: pms/MISPPartnerV3/GetListofPartnersAssociatedwithLoggedinUser/GetListofPartnersAssociatedwithLoggedinUserResult
+      input: '{
+      "status": "InProgress",
+      "policyGroupAvailable": "true",
+      "partnerType": "MISP_Partner"
+}'
+      output: '{
+}'
+   Pms_GetListofPartnersAssociatedwithLoggedinUser_policyGroupAvailable_false:
+      endPoint: /v1/partnermanager/partners/v3
+      uniqueIdentifier: TC_GetListofPartnersAssociatedwithLoggedinUser_03
+      description: Validate that the API retrieves the list of partners associated with the logged in user when no policy group is available
+      role: partneradmin
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/MISPPartnerV3/GetListofPartnersAssociatedwithLoggedinUser/GetListofPartnersAssociatedwithLoggedinUser
+      outputTemplate: pms/MISPPartnerV3/GetListofPartnersAssociatedwithLoggedinUser/GetListofPartnersAssociatedwithLoggedinUserResult
+      input: '{
+      "status": "approved",
+      "policyGroupAvailable": "false",
+      "partnerType": "MISP_Partner"
+}'
+      output: '{
+}'
+   Pms_GetListofPartnersAssociatedwithLoggedinUser_policyGroupAvailable_true:
+      endPoint: /v1/partnermanager/partners/v3
+      uniqueIdentifier: TC_GetListofPartnersAssociatedwithLoggedinUser_04
+      description: Validate that the API retrieves the list of partners associated with the logged in user when a policy group is available
+      role: partneradmin
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/MISPPartnerV3/GetListofPartnersAssociatedwithLoggedinUser/GetListofPartnersAssociatedwithLoggedinUser
+      outputTemplate: pms/MISPPartnerV3/GetListofPartnersAssociatedwithLoggedinUser/GetListofPartnersAssociatedwithLoggedinUserResult
+      input: '{
+      "status": "approved",
+      "policyGroupAvailable": "true",
+      "partnerType": "MISP_Partner"
+}'
+      output: '{
+}'
+   Pms_GetListofPartnersAssociatedwithLoggedinUser_policyGroupAvailable_Empty:
+      endPoint: /v1/partnermanager/partners/v3
+      uniqueIdentifier: TC_GetListofPartnersAssociatedwithLoggedinUser_05
+      description: Validate that the API retrieves the list of partners associated with the logged in user when the policy group field is empty
+      role: partneradmin
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/MISPPartnerV3/GetListofPartnersAssociatedwithLoggedinUser/GetListofPartnersAssociatedwithLoggedinUser
+      outputTemplate: pms/MISPPartnerV3/GetListofPartnersAssociatedwithLoggedinUser/GetListofPartnersAssociatedwithLoggedinUserResult
+      input: '{
+      "status": "approved",
+      "partnerType": "MISP_Partner"
+}'
+      output: '{
+}'
+   Pms_GetListofPartnersAssociatedwithLoggedinUser_partnerType_Empty_Neg:
+      endPoint: /v1/partnermanager/partners/v3
+      uniqueIdentifier: TC_GetListofPartnersAssociatedwithLoggedinUser_06
+      description: Validate that the request to retrieve partners fails with an error when partnerType is provided as an empty value for the logged-in user.
+      role: partneradmin
+      restMethod: get
+      inputTemplate: pms/MISPPartnerV3/GetListofPartnersAssociatedwithLoggedinUser/GetListofPartnersAssociatedwithLoggedinUser
+      outputTemplate: pms/error
+      input: '{
+      "status": "approved",
+      "policyGroupAvailable": "true",
+      "partnerType": ""
+}'
+      output: '{
+        "errors": [
+          {
+             "errorCode": "PMS_POLICY_ERROR_030"
+           }
+     ]
+}'
+   Pms_GetListofPartnersAssociatedwithLoggedinUser_only_Status_Neg:
+      endPoint: /v1/partnermanager/partners/v3
+      uniqueIdentifier: TC_GetListofPartnersAssociatedwithLoggedinUser_07
+      description: Validate that the request to retrieve partners fails with an error when only the status filter is provided without required parameters partnerType.
+      role: partneradmin
+      restMethod: get
+      inputTemplate: pms/MISPPartnerV3/GetListofPartnersAssociatedwithLoggedinUser/GetListofPartnersAssociatedwithLoggedinUser
+      outputTemplate: pms/error
+      input: '{
+      "status": "approved",
+      "policyGroupAvailable": "$REMOVE$",
+      "partnerType": "$REMOVE$"
+}'
+      output: '{
+        "errors": [
+          {
+             "errorCode": "PMS_POLICY_ERROR_030"
+          }
+     ]
+}'
+   Pms_GetListofPartnersAssociatedwithLoggedinUser_Filter_with_AuthToken:
+      endPoint: /v1/partnermanager/partners/v3
+      uniqueIdentifier: TC_GetListofPartnersAssociatedwithLoggedinUser_08
+      description: Validate that the API retrieves the list of partners associated with the loggedin user when a valid auth token is provided
+      role: partnerauth
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/MISPPartnerV3/GetListofPartnersAssociatedwithLoggedinUser/GetListofPartnersAssociatedwithLoggedinUser
+      outputTemplate: pms/MISPPartnerV3/GetListofPartnersAssociatedwithLoggedinUser/GetListofPartnersAssociatedwithLoggedinUserResult
+      input: '{
+      "status": "approved",
+      "policyGroupAvailable": "true",
+      "partnerType": "Auth_Partner"
+}'
+      output: '{
+}'
+   Pms_GetListofPartnersAssociatedwithLoggedinUser_Filter_with_DeviceToken:
+      endPoint: /v1/partnermanager/partners/v3
+      uniqueIdentifier: TC_GetListofPartnersAssociatedwithLoggedinUser_09
+      description: Validate that the API retrieves the list of partners associated with the logged in user when a valid device token is provided
+      role: partnerdevice
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/MISPPartnerV3/GetListofPartnersAssociatedwithLoggedinUser/GetListofPartnersAssociatedwithLoggedinUser
+      outputTemplate: pms/MISPPartnerV3/GetListofPartnersAssociatedwithLoggedinUser/GetListofPartnersAssociatedwithLoggedinUserResult
+      input: '{
+      "status": "approved",
+      "policyGroupAvailable": "false",
+      "partnerType": "Device_Provider"
+}'
+      output: '{
+}'
+   Pms_GetListofPartnersAssociatedwithLoggedinUser_Filter_with_FTMToken:
+      endPoint: /v1/partnermanager/partners/v3
+      uniqueIdentifier: TC_GetListofPartnersAssociatedwithLoggedinUser_10
+      description: Validate that the API retrieves the list of partners associated with the logged in user when a valid FTM token is provided
+      role: partnerftm
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/MISPPartnerV3/GetListofPartnersAssociatedwithLoggedinUser/GetListofPartnersAssociatedwithLoggedinUser
+      outputTemplate: pms/MISPPartnerV3/GetListofPartnersAssociatedwithLoggedinUser/GetListofPartnersAssociatedwithLoggedinUserResult
+      input: '{
+      "status": "approved",
+      "policyGroupAvailable": "false",
+      "partnerType": "FTM_Provider"
+}'
+      output: '{
+}'

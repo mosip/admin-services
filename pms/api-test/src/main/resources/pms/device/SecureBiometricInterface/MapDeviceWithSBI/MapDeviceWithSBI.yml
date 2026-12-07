@@ -1,0 +1,71 @@
+MapDeviceWithSBI:
+   Pms_MapDeviceWithSBI_All_Valid_Smoke_sid:
+      endPoint: /v1/partnermanager/securebiometricinterface/devicedetails/map
+      uniqueIdentifier: TC_PMS_MapDeviceWithSBI_01
+      description: Validate that a device is successfully mapped with a Secure Biometric Interface with all valid inputs
+      role: partner
+      restMethod: put
+      checkErrorsOnlyInResponse: true
+      additionalDependencies: TC_PMS_createServiceToSaveDeviceDetail_01
+      inputTemplate: pms/device/SecureBiometricInterface/MapDeviceWithSBI/mapDeviceWithSBI
+      outputTemplate: pms/device/SecureBiometricInterface/MapDeviceWithSBI/mapDeviceWithSBIResult
+      input: '{
+    "deviceDetailId": "$ID:ServiceToSaveDeviceDetail_All_Valid_Smoke_sid_id$",
+    "sbiId": "$ID:SaveSecureBiometricInterface_All_Valid_Smoke_sid_id$"
+  }'
+      output: '{
+    }'
+   Pms_MapDeviceWithSBI_Multiple_All_Valid_Smoke_sid:
+      endPoint: /v1/partnermanager/securebiometricinterface/devicedetails/map
+      uniqueIdentifier: TC_PMS_MapDeviceWithSBI_02
+      description: Validate that multiple devices are successfully mapped with a Secure Biometric Interface with all valid inputs
+      role: partner
+      restMethod: put
+      checkErrorsOnlyInResponse: true
+      additionalDependencies: TC_PMS_createServiceToSaveDeviceDetail_01
+      inputTemplate: pms/device/SecureBiometricInterface/MapDeviceWithSBI/mapDeviceWithSBI
+      outputTemplate: pms/device/SecureBiometricInterface/MapDeviceWithSBI/mapDeviceWithSBIResult
+      input: '{
+    "deviceDetailId": "$ID:ServiceToSaveDeviceDetail_All_Valid_Smoke_sid_id$",
+    "sbiId": "$ID:SaveSecureBiometricInterface_Valid_Smoke_sid_id$"
+  }'
+      output: '{
+    }'
+    
+   Pms_MapDeviceWithSBI_Multiple_map:
+      endPoint: /v1/partnermanager/securebiometricinterface/devicedetails/map
+      uniqueIdentifier: TC_PMS_MapDeviceWithSBI_03
+      description: Validate that multiple devices can be mapped to a Secure Biometric Interface
+      role: partner
+      restMethod: put
+      checkErrorsOnlyInResponse: true
+      additionalDependencies: TC_PMS_createServiceToSaveDeviceDetail_01
+      inputTemplate: pms/device/SecureBiometricInterface/MapDeviceWithSBI/mapDeviceWithSBI
+      outputTemplate: pms/device/SecureBiometricInterface/MapDeviceWithSBI/mapDeviceWithSBIResult
+      input: '{
+    "deviceDetailId": "$ID:ServiceToSaveDeviceDetail_All_Valid_Smoke_sid_id$",
+    "sbiId": "$ID:SaveSecureBiometricInterface_TO_Map_Smoke_sid_id$"
+  }'
+      output: '{
+    }'
+    
+   Pms_MapDeviceWithSBI_Multiple_MapDeviceWith_Diff_Provider:
+      endPoint: /v1/partnermanager/securebiometricinterface/devicedetails/map
+      uniqueIdentifier: TC_PMS_MapDeviceWithSBI_04
+      description: Validate that multiple devices from different providers can be mapped to a Secure Biometric Interface
+      role: partner
+      restMethod: put
+      additionalDependencies: TC_PMS_createSaveSecureBiometricInterface_02
+      inputTemplate: pms/device/SecureBiometricInterface/MapDeviceWithSBI/mapDeviceWithSBI
+      outputTemplate: pms/error
+      input: '{
+    "deviceDetailId": "MOSIP.PROXY.SBI",
+    "sbiId": "$ID:SaveSecureBiometricInterface_Valid_Smoke_sid_id$"
+  }'
+      output: '{
+      "errors": [
+    {
+      "errorCode": "PMS_AUT_005"
+    }
+  ]
+    }'

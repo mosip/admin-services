@@ -1,0 +1,15 @@
+GetUserConsent:
+   Pms_GetUserConsent_before_consent_given:
+      endPoint: /v1/partnermanager/users/user-consent
+      uniqueIdentifier: TC_pms_GetUserConsent_05
+      description: Validate that no consent status is returned for a user who has not yet given consent
+      role: partnerauth
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetUserConsent/GetUserConsent
+      outputTemplate: pms/GetUserConsent/GetUserConsentResultBeforeConsent
+      input: '{
+}'
+      output: '{
+       "userId": "$ID:PartnerSelfRegistration_All_Valid_Smoke_sid_partnerId$"
+}'

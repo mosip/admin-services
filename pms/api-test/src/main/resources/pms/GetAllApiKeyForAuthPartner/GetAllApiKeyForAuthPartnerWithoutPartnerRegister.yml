@@ -1,0 +1,20 @@
+GetAllApiKeyForAuthPartnerWithoutPartnerRegister:
+   Pms_GetAllApiKeyForAuthPartner_withoutPartnerRegister_Neg:
+      endPoint: /v1/partnermanager/partner-api-keys/v2
+      description: Validate that retrieving API keys fails when the partner is not registered
+      uniqueIdentifier: TC_PMS_GetAllApiKeyForAuthPartnerWithoutPartnerRegister_01
+      role: partnerauth
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetAllApiKeyForAuthPartner/getAllApiKeyForAuthPartner
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+    {
+      "errorCode": "PMS_CERTIFICATE_ERROR_002"
+    }
+  ]    
+}'
+

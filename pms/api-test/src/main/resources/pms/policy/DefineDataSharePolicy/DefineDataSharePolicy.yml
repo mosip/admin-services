@@ -1,0 +1,805 @@
+defineDataSharePolicy:
+   Pms_DefineDataSharePolicy_All_Valid_Smoke_sid:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_defineDataSharePolicy_01
+      description: Validate that defining a data share policy succeeds for all valid inputs
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicy
+      outputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicyResult
+      input: '{
+		"desc": "$RUNCONTEXT$mosip data share policy",
+		"name": "$RUNCONTEXT$mosip data share policy",
+		"policyId": "$RUNCONTEXT$MDSP",
+		"policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+		"policyType": "DataShare",
+		"format":"extraction",
+		"typeOfShare": "Data Share",
+		"validForInMinutes": "30",
+		"transactionsAllowed": "2",
+		"encryptionType": "Partner Based",
+		"shareDomain": "datashare-service",
+		"source": "Packet Manager",
+		"attributeName":"biometrics",
+		"version": "1.0",
+		"requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+    "name": "$RUNCONTEXT$mosip data share policy",
+    "desc": "$RUNCONTEXT$mosip data share policy",
+    "is_Active": false      
+    }'
+    
+   Pms_DefineDataSharePolicy_All_for_req_ApiKey_sid:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_defineDataSharePolicy_02
+      description: Validate that defining a data share policy succeeds for all valid API key request 
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicy
+      outputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicyResult
+      input: '{
+		"desc": "$RUNCONTEXT$mosip data share policy ApiKey",
+		"name": "$RUNCONTEXT$mosip data share policy ApiKey",
+		"policyId": "$RUNCONTEXT$MDSPFA",
+		"policyGroupName": "$ID:DefinePolicyGroup_for_Get_ApiKey_With_Deactive_Partner_All_Valid_Smoke_pms_sid_name$",
+		"policyType": "DataShare",
+		"format":"extraction",
+		"attributeName":"biometrics",
+		"version": "1.0",
+		"typeOfShare": "Data Share",
+		"validForInMinutes": "30",
+		"transactionsAllowed": "2",
+		"encryptionType": "Partner Based",
+		"shareDomain": "datashare-service",
+		"source": "Packet Manager",
+		"requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "policyGroupName": "$ID:DefinePolicyGroup_for_Get_ApiKey_With_Deactive_Partner_All_Valid_Smoke_pms_sid_name$",
+    "name": "$RUNCONTEXT$mosip data share policy",
+    "desc": "$RUNCONTEXT$mosip data share policy",
+    "is_Active": false      
+    }'
+    
+   Pms_DefineDataSharePolicy_All_for_Update_smoke_sid:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_defineDataSharePolicy_03
+      description: Validate that updating a data share policy succeeds for all valid inputs 
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicy
+      outputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicyResult
+      input: '{
+		"desc": "$RUNCONTEXT$desc mosip policy group for req key For Update",
+		"name": "$RUNCONTEXT$mosip policy group for req key For Update",
+		"policyId": "$RUNCONTEXT$MDSPFU",
+		"policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+		"policyType": "DataShare",
+		"format":"extraction",
+		"attributeName":"biometrics",
+		"version": "1.0",
+		"typeOfShare": "Data Share",
+		"validForInMinutes": "30",
+		"transactionsAllowed": "2",
+		"encryptionType": "Partner Based",
+		"shareDomain": "datashare-service",
+		"source": "Packet Manager",
+		"requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+    "name": "$RUNCONTEXT$mosip data share policy",
+    "desc": "$RUNCONTEXT$mosip data share policy",
+    "is_Active": false      
+    }'
+    
+   Pms_DefineDataSharePolicy_ToCheckStatus_Smoke_sid:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_defineDataSharePolicy_04
+      description: Validate that the status of a data share policy can be checked successfully for valid inputs
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicy
+      outputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicyResult
+      input: '{
+		"desc": "$RUNCONTEXT$mosip data share policy check status",
+		"name": "$RUNCONTEXT$mosip data share policy to check status22",
+		"policyId": "$RUNCONTEXT$MDSP8",
+		"policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+		"policyType": "DataShare",
+		"format":"extraction",
+		"attributeName":"biometrics",
+		"version": "1.0",
+		"typeOfShare": "Data Share",
+		"validForInMinutes": "30",
+		"transactionsAllowed": "2",
+		"encryptionType": "Partner Based",
+		"shareDomain": "datashare-service",
+		"source": "Packet Manager",
+		"requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+    "name": "$RUNCONTEXT$mosip data share policy to check status22",
+    "desc": "$RUNCONTEXT$mosip data share policy check status",
+    "is_Active": false      
+    }'
+   Pms_DefineDataSharePolicy_WithoutMandatoryFields_All_Valid_Smoke_sid:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_defineDataSharePolicy_05
+      description: Validate that defining a data share policy fails when mandatory fields are not provided
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicy
+      outputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicyResult
+      input: '{
+		"desc": "$RUNCONTEXT$mosip data share policy2",
+		"name": "$RUNCONTEXT$mosip data share policy2",
+		"policyId": "$RUNCONTEXT$MDSP2",
+		"policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+		"policyType": "DataShare",
+		"format":"$REMOVE$",
+		"attributeName":"biometrics",
+		"version": "1.0",
+		"typeOfShare": "Data Share",
+		"validForInMinutes": "30",
+		"transactionsAllowed": "2",
+		"encryptionType": "Partner Based",
+		"shareDomain": "datashare-service",
+		"source": "Packet Manager",
+		"requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+    "name": "$RUNCONTEXT$mosip data share policy2",
+    "desc": "$RUNCONTEXT$mosip data share policy2",
+    "is_Active": false      
+    }'
+    
+   Pms_DefineDataSharePolicy_duplicate_policy_name:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_defineDataSharePolicy_06
+      description: Validate that defining a data share policy fails when a duplicate policy name is provided
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicy
+      outputTemplate: pms/error
+      input: '{
+    "desc": "$RUNCONTEXT$mosip data share policy",
+    "name": "$RUNCONTEXT$mosip data share policy",
+    "policyId": "$RUNCONTEXT$MDSP",
+    "policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+    "policyType": "DataShare",
+    "format":"extraction",
+    "attributeName":"biometrics",
+    "version": "1.0",
+    "typeOfShare": "Data Share",
+	"validForInMinutes": "30",
+	"transactionsAllowed": "2",
+	"encryptionType": "Partner Based",
+	"shareDomain": "datashare-service",
+	"source": "Packet Manager",
+    "requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS_POL_009"
+    }
+  ]
+}'
+   Pms_DefineDataSharePolicy_InActive_policyGroup:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_defineDataSharePolicy_07
+      description: Validate that defining a data share policy fails when the associated policy group is inactive
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicy
+      outputTemplate: pms/error
+      input: '{
+    "desc": "mosip data share policy",
+    "name": "mosip data share policy",
+    "policyId": "MDSP",
+    "policyGroupName": "$ID:DefinePolicyGroup_All_Valid_Smoke_DeleteBeforePolicyCreation_pms_sid_name$",
+    "policyType": "DataShare",
+    "format":"extraction",
+    "attributeName":"biometrics",
+    "version": "1.0",
+    "typeOfShare": "Data Share",
+	"validForInMinutes": "30",
+	"transactionsAllowed": "2",
+	"encryptionType": "Partner Based",
+	"shareDomain": "datashare-service",
+	"source": "Packet Manager",
+    "requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+   "errors": [
+    {
+            "errorCode": "PMS_POL_053"
+        }
+  ]
+}'
+   Pms_DefineDataSharePolicy_invalid_policy_grp_name:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_defineDataSharePolicy_08
+      description: Validate that defining a data share policy fails when an invalid policy group name is provided
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicy
+      outputTemplate: pms/error
+      input: '{
+    "desc": "mosip data share policy",
+    "name": "mosip data share policy",
+    "policyId": "MDSP",
+    "policyGroupName": "abcd",
+    "policyType": "DataShare",
+    "format":"extraction",
+    "attributeName":"biometrics",
+    "version": "1.0",
+    "typeOfShare": "Data Share",
+	"validForInMinutes": "30",
+	"transactionsAllowed": "2",
+	"encryptionType": "Partner Based",
+	"shareDomain": "datashare-service",
+	"source": "Packet Manager",
+    "requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS_POL_019"
+    }
+  ]
+}'
+   Pms_DefineDataSharePolicy_invalid_policy_type:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_defineDataSharePolicy_09
+      description: Validate that defining a data share policy fails when an invalid policy type is provided
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicy
+      outputTemplate: pms/error
+      input: '{
+    "desc": "mosip data share policy",
+    "name": "mosip data share policy",
+    "policyId": "MDSP",
+    "policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+    "policyType": "abcd",
+    "format":"extraction",
+    "attributeName":"biometrics",
+    "version": "1.0",
+    "typeOfShare": "Data Share",
+	"validForInMinutes": "30",
+	"transactionsAllowed": "2",
+	"encryptionType": "Partner Based",
+	"shareDomain": "datashare-service",
+	"source": "Packet Manager",
+    "requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS_POL_023"
+    }
+  ]
+}'
+   Pms_DefineDataSharePolicy_missing_name:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_defineDataSharePolicy_10
+      description: Validate that defining a data share policy fails when the policy name is missing
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicy
+      outputTemplate: pms/error
+      input: '{
+    "desc": "mosip data share policy",
+    "name": "$REMOVE$",
+    "policyId": "MDSP",
+    "policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+    "policyType": "DataShare",
+    "format":"extraction",
+    "attributeName":"biometrics",
+    "version": "1.0",
+    "typeOfShare": "Data Share",
+	"validForInMinutes": "30",
+	"transactionsAllowed": "2",
+	"encryptionType": "Partner Based",
+	"shareDomain": "datashare-service",
+	"source": "Packet Manager",
+    "requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS_COR_001"
+    }
+  ]
+}'
+   Pms_DefineDataSharePolicy_missing_descr:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_defineDataSharePolicy_11
+      description: Validate that defining a data share policy fails when the policy description is missing
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicy
+      outputTemplate: pms/error
+      input: '{
+    "desc": "$REMOVE$",
+    "name": "mosip data share policy",
+    "policyId": "MDSP",
+    "policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+    "policyType": "DataShare",
+    "format":"extraction",
+    "attributeName":"biometrics",
+    "version": "1.0",
+    "typeOfShare": "Data Share",
+	"validForInMinutes": "30",
+	"transactionsAllowed": "2",
+	"encryptionType": "Partner Based",
+	"shareDomain": "datashare-service",
+	"source": "Packet Manager",
+    "requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS_COR_001"
+    }
+  ]
+}'
+   Pms_DefineDataSharePolicy_missing_PolicyGrpName:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_defineDataSharePolicy_12
+      description: Validate that defining a data share policy fails when the policy group name is missing
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicy
+      outputTemplate: pms/error
+      input: '{
+    "desc": "mosip data share policy",
+    "name": "mosip data share policy",
+    "policyId": "MDSP",
+    "policyGroupName": "$REMOVE$",
+    "policyType": "DataShare",
+    "format":"extraction",
+    "attributeName":"biometrics",
+    "version": "1.0",
+    "typeOfShare": "Data Share",
+	"validForInMinutes": "30",
+	"transactionsAllowed": "2",
+	"encryptionType": "Partner Based",
+	"shareDomain": "datashare-service",
+	"source": "Packet Manager",
+    "requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS_COR_001"
+    }
+  ]
+}'
+   Pms_DefineDataSharePolicy_missing_PolicyType:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_defineDataSharePolicy_13
+      description: Validate that defining a data share policy fails when the policy type is missing
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicy
+      outputTemplate: pms/error
+      input: '{
+    "desc": "mosip data share policy",
+    "name": "mosip data share policy",
+    "policyId": "MDSP",
+    "policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+    "policyType": "$REMOVE$",
+    "format":"extraction",
+    "attributeName":"biometrics",
+    "version": "1.0",
+    "typeOfShare": "Data Share",
+	"validForInMinutes": "30",
+	"transactionsAllowed": "2",
+	"encryptionType": "Partner Based",
+	"shareDomain": "datashare-service",
+	"source": "Packet Manager",
+    "requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS_COR_001"
+    }
+  ]
+}'
+
+   Pms_DefineDataSharePolicy_RemovedAttribute_Neg:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_defineDataSharePolicy_14
+      description: Validate that defining a data share policy fails when a removed attribute is included in the request
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicy
+      outputTemplate: pms/error
+      input: '{
+		"desc": "mosip data share policy7",
+		"name": "mosip data share policy7",
+		"policyId": "MDSP",
+		"policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+		"policyType": "DataShare",
+		"format":"extraction",
+		"attributeName":"$REMOVE$",
+		"version": "1.0",
+        "typeOfShare": "Data Share",
+	    "validForInMinutes": "30",
+	    "transactionsAllowed": "2",
+	    "encryptionType": "Partner Based",
+	    "shareDomain": "datashare-service",
+	    "source": "Packet Manager",
+		"requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+      "errors": [
+    {
+      "errorCode": "PMS_PV_006"
+    }
+  ]
+
+    }'
+
+   Pms_DefineDataSharePolicy_format_SpaceVal:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_defineDataSharePolicy_15
+      description: Validate that defining a data share policy fails when fields contain only space values formatting
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicy
+      outputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicyResult
+      input: '{
+		"desc": "$RUNCONTEXT$mosip data share policy",
+		"name": "$RUNCONTEXT$mosip data share policya",
+		"policyId": "$RUNCONTEXT$MDSPA",
+		"policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+		"policyType": "DataShare",
+		"format":" ",
+		"typeOfShare": "Data Share",
+		"validForInMinutes": "30",
+		"transactionsAllowed": "2",
+		"encryptionType": "Partner Based",
+		"shareDomain": "datashare-service",
+		"source": "Packet Manager",
+		"attributeName":"biometrics",
+		"version": "1.0",
+		"requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+    "name": "$RUNCONTEXT$mosip data share policya",
+    "desc": "$RUNCONTEXT$mosip data share policy",
+    "is_Active": false      
+    }'
+    
+   Pms_DefineDataSharePolicy_IndividualBiometrics_Attribute:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_defineDataSharePolicy_16
+      description: Validate that defining a data share policy succeeds when individual biometrics attributes are included
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicy
+      outputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicyResult
+      input: '{
+		"desc": "$RUNCONTEXT$mosip data share policy",
+		"name": "$RUNCONTEXT$mosip data share policyb",
+		"policyId": "$RUNCONTEXT$MDSPB",
+		"policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+		"policyType": "DataShare",
+		"format":"extraction",
+		"typeOfShare": "Data Share",
+		"validForInMinutes": "30",
+		"transactionsAllowed": "2",
+		"encryptionType": "Partner Based",
+		"shareDomain": "datashare-service",
+		"source": "Packet Manager",
+		"attributeName":"individualBiometrics",
+		"version": "1.0",
+		"requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+    "name": "$RUNCONTEXT$mosip data share policyb",
+    "desc": "$RUNCONTEXT$mosip data share policy",
+    "is_Active": false      
+    }'
+    
+   Pms_DefineDataSharePolicy_Zipcode_Attribute:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_defineDataSharePolicy_17
+      description: Validate that defining a data share policy succeeds when the zipcode attribute is included
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicy
+      outputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicyResult
+      input: '{
+		"desc": "$RUNCONTEXT$mosip data share policy",
+		"name": "$RUNCONTEXT$mosip data share policyd",
+		"policyId": "$RUNCONTEXT$MDSPC",
+		"policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+		"policyType": "DataShare",
+		"format":"extraction",
+		"typeOfShare": "Data Share",
+		"validForInMinutes": "30",
+		"transactionsAllowed": "2",
+		"encryptionType": "Partner Based",
+		"shareDomain": "datashare-service",
+		"source": "Packet Manager",
+		"attributeName":"Zipcode",
+		"version": "1.0",
+		"requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+    "name": "$RUNCONTEXT$mosip data share policyd",
+    "desc": "$RUNCONTEXT$mosip data share policy",
+    "is_Active": false      
+    }'
+    
+   Pms_DefineDataSharePolicy_typeOfShare_SpaceVal_Neg:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_defineDataSharePolicy_18
+      description: Validate that defining a data share policy fails when the typeOfShare field contains only space values
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicy
+      outputTemplate: pms/error
+      input: '{
+		"desc": "mosip data share policy",
+		"name": "mosip data share policye",
+		"policyId": "MDSPDD",
+		"policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+		"policyType": "DataShare",
+		"format":"extraction",
+		"typeOfShare": " ",
+		"validForInMinutes": "30",
+		"transactionsAllowed": "2",
+		"encryptionType": "Partner Based",
+		"shareDomain": "datashare-service",
+		"source": "Packet Manager",
+		"attributeName":"biometrics",
+		"version": "1.0",
+		"requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+            "errors": [
+    {
+      "errorCode": "PMS_PV_005"
+    }
+  ]
+    }'
+    
+   Pms_DefineDataSharePolicy_typeOfShare_Direct_Neg:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_defineDataSharePolicy_19
+      description: Validate that defining a data share policy fails when typeOfShare is set to an invalid value Direct
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicy
+      outputTemplate: pms/error
+      input: '{
+		"desc": "mosip data share policy",
+		"name": "mosip data share policyf",
+		"policyId": "MDSPEE",
+		"policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+		"policyType": "DataShare",
+		"format":"extraction",
+		"typeOfShare": "Direct",
+		"validForInMinutes": "30",
+		"transactionsAllowed": "2",
+		"encryptionType": "Partner Based",
+		"shareDomain": "datashare-service",
+		"source": "Packet Manager",
+		"attributeName":"biometrics",
+		"version": "1.0",
+		"requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "errors": [
+    {
+      "errorCode": "PMS_PV_005"
+    }
+  ]     
+    }'
+    
+   Pms_DefineDataSharePolicy_typeOfShare_Remove_Neg:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_defineDataSharePolicy_20
+      description: Validate that defining a data share policy fails when the typeOfShare attribute is removed from the request
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicy
+      outputTemplate: pms/error
+      input: '{
+		"desc": "mosip data share policy",
+		"name": "mosip data share policyi",
+		"policyId": "MDSPEE",
+		"policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+		"policyType": "DataShare",
+		"format":"extraction",
+		"typeOfShare": "$REMOVE$",
+		"validForInMinutes": "30",
+		"transactionsAllowed": "2",
+		"encryptionType": "Partner Based",
+		"shareDomain": "datashare-service",
+		"source": "Packet Manager",
+		"attributeName":"biometrics",
+		"version": "1.0",
+		"requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "errors": [
+    {
+      "errorCode": "PMS_PV_006"
+    }
+  ]     
+    }'
+    
+   Pms_DefineDataSharePolicy_shareDomain_https_Smoke:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_defineDataSharePolicy_21
+      description: Validate that defining a data share policy succeeds when the shareDomain is provided with a valid HTTPS URL
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicy
+      outputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicyResult
+      input: '{
+		"desc": "$RUNCONTEXT$mosip data share policy",
+		"name": "$RUNCONTEXT$mosip data share policyg",
+		"policyId": "$RUNCONTEXT$MDSPGG",
+		"policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+		"policyType": "DataShare",
+		"format":"extraction",
+		"typeOfShare": "Data Share",
+		"validForInMinutes": "30",
+		"transactionsAllowed": "2",
+		"encryptionType": "Partner Based",
+		"shareDomain": "https",
+		"source": "Packet Manager",
+		"attributeName":"biometrics",
+		"version": "1.0",
+		"requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+    "name": "$RUNCONTEXT$mosip data share policyg",
+    "desc": "$RUNCONTEXT$mosip data share policy",
+    "is_Active": false      
+    }'
+    
+   Pms_DefineDataSharePolicy_EncryptionType_Neg:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_defineDataSharePolicy_22
+      description: Validate that defining a data share policy fails when an invalid encryptionType is provided
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicy
+      outputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicyResult
+      input: '{
+		"desc": "$RUNCONTEXT$mosip data share policy",
+		"name": "$RUNCONTEXT$mosip data share policyh",
+		"policyId": "$RUNCONTEXT$MDSPHH",
+		"policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+		"policyType": "DataShare",
+		"format":"extraction",
+		"typeOfShare": "Data Share",
+		"validForInMinutes": "30",
+		"transactionsAllowed": "2",
+		"encryptionType": "none",
+		"shareDomain": "datashare-service",
+		"source": "Packet Manager",
+		"attributeName":"biometrics",
+		"version": "1.0",
+		"requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+    "name": "$RUNCONTEXT$mosip data share policyh",
+    "desc": "$RUNCONTEXT$mosip data share policy",
+    "is_Active": false      
+    }'
+    
+   Pms_DefineDataSharePolicy_AttributeName_Custom_Name_Neg:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_defineDataSharePolicy_23
+      description: Validate that defining a data share policy fails when an custom attribute name is provided
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicy
+      outputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicyResult
+      input: '{
+		"desc": "$RUNCONTEXT$mosip data share policy",
+		"name": "$RUNCONTEXT$mosip data share policyk",
+		"policyId": "$RUNCONTEXT$MDSPm",
+		"policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+		"policyType": "DataShare",
+		"format":"extraction",
+		"typeOfShare": "Data Share",
+		"validForInMinutes": "30",
+		"transactionsAllowed": "2",
+		"encryptionType": "Partner Based",
+		"shareDomain": "datashare-service",
+		"source": "Packet Manager",
+		"attributeName":"custom name",
+		"version": "1.0",
+		"requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+    "name": "$RUNCONTEXT$mosip data share policyk",
+    "desc": "$RUNCONTEXT$mosip data share policy",
+    "is_Active": false      
+    }'
+   Pms_DefineDataSharePolicy_Cancelling_the_create_dataSharePolicy:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_defineDataSharePolicy_24
+      description: Validate that the creation of a data share policy is cancelled successfully when the operation is aborted before submission
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicy
+      outputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicyResult
+      input: '{
+		"desc": "$RUNCONTEXT$mosip data share policy",
+		"name": "$RUNCONTEXT$mosip data share policy name",
+		"policyId": "$RUNCONTEXT$MDSP239fhfdndn",
+		"policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+		"policyType": "DataShare",
+		"format":"extraction",
+		"typeOfShare": "Data Share",
+		"validForInMinutes": "30",
+		"transactionsAllowed": "2",
+		"encryptionType": "Partner Based",
+		"shareDomain": "datashare-service",
+		"source": "Packet Manager",
+		"attributeName":"biometrics",
+		"version": "1.0",
+		"requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+    "name": "$RUNCONTEXT$mosip data share policy name",
+    "desc": "$RUNCONTEXT$mosip data share policy",
+    "is_Active": false
+    }'
+   Pms_DefineDataSharePolicy_without_policyId_Smoke:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_defineDataSharePolicy_25
+      description: Validate that defining a data share policy fails when the policyId is missing
+      role: partneradmin
+      checkErrorsOnlyInResponse: true
+      restMethod: post
+      inputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicy
+      outputTemplate: pms/policy/DefineDataSharePolicy/defineDataSharePolicyResult
+      input: '{
+		"desc": "mosip data share policy",
+		"name": "mosip data share policy without policy id",
+		"policyId": "$REMOVE$",
+		"policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+		"policyType": "DataShare",
+		"format":"extraction",
+		"typeOfShare": "Data Share",
+		"validForInMinutes": "30",
+		"transactionsAllowed": "2",
+		"encryptionType": "Partner Based",
+		"shareDomain": "datashare-service",
+		"source": "Packet Manager",
+		"attributeName":"biometrics",
+		"version": "1.0",
+		"requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "errors": [
+    {
+      "errorCode": "PMS_PV_005"
+    }
+  ]     
+    }'

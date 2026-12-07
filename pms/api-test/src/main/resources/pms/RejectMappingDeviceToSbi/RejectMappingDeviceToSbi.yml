@@ -1,0 +1,19 @@
+RejectMappingDeviceToSbi:
+   Pms_RejectMappingDeviceToSbi_All_Valid_Smoke:
+      endPoint: /v1/partnermanager/devicedetail/{deviceDetailId}/approval
+      role: partneradmin
+      uniqueIdentifier: TC_PMS_RejectMappingDeviceToSbi_01
+      description: Validate that mapping of a device to SBI can be rejected successfully with all valid inputs
+      restMethod: post
+      checkErrorsOnlyInResponse: true
+      inputTemplate: pms/RejectMappingDeviceToSbi/RejectMappingDeviceToSbi
+      outputTemplate: pms/RejectMappingDeviceToSbi/RejectMappingDeviceToSbiResult
+      input: '{
+       "requestTime": "$TIMESTAMP$",
+       "partnerId": "$ID:PartnerSelfRegistration_Device_provider_All_Valid_Smoke_sid_partnerId$",
+       "sbiId": "$ID:SaveSecureBiometricInterfaceCreateDto_DeviceProvider_AllValid_Smoke_sid_id$",
+       "deviceDetailId": "$ID:SaveDeviceDetails_DeviceProviderForReject_AllValid_Smoke_sid_id$"
+  }'
+      output: ' {
+        
+    }'

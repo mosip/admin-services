@@ -1,0 +1,337 @@
+GetListOfFtmChip:
+   Pms_GetListOfFtmChip_All_Valid_Smoke:
+      endPoint: /v1/partnermanager/ftpchipdetail/v2
+      uniqueIdentifier: TC_PMS_FTM_chip_03      
+      description: Validate that all FTM chips are successfully retrieved with valid inputs
+      role: partneradmin
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetListOfFtmChip/getListOfFtmChip
+      outputTemplate: pms/GetListOfFtmChip/getListOfFtmChipResult
+      input: '{
+}'
+      output: ' {
+}'
+   Pms_GetListOfFtmChip_with_sortType_ASC:
+      endPoint: /v1/partnermanager/ftpchipdetail/v2?sortType={sortType}
+      uniqueIdentifier: TC_PMS_FTM_chip_06     
+      description: Validate that FTM chips are successfully retrieved in ascending order when sorted by a valid sortType
+      role: partneradmin
+      restMethod: get
+      inputTemplate: pms/GetListOfFtmChip/getListOfFtmChip
+      outputTemplate: pms/error
+      input: '{
+      "sortType": "ASC",
+      "partnerId": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "pageSize": "$REMOVE$",
+      "make": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "status": "$REMOVE$",
+      "model": "$REMOVE$"            
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_PS_ERROR_007"
+       }
+       ]
+}'
+   Pms_GetListOfFtmChip_with_sortType_DESC:
+      endPoint: /v1/partnermanager/ftpchipdetail/v2?sortType={sortType}
+      uniqueIdentifier: TC_PMS_FTM_chip_07    
+      description: Validate that FTM chips are successfully retrieved in descending order when sorted by a valid sortType
+      role: partneradmin
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetListOfFtmChip/getListOfFtmChip
+      outputTemplate: pms/error
+      input: '{
+      "sortType": "DESC",
+      "partnerId": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "pageSize": "$REMOVE$",
+      "make": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "status": "$REMOVE$",
+      "model": "$REMOVE$"           
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_PS_ERROR_007"
+       }
+       ]
+}'
+   Pms_GetListOfFtmChip_with_orgName_given:
+      endPoint: /v1/partnermanager/ftpchipdetail/v2?orgName={orgName}
+      uniqueIdentifier: TC_PMS_FTM_chip_08    
+      description: Validate that FTM chips are successfully retrieved when filtered by a valid orgName
+      role: partneradmin
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetListOfFtmChip/getListOfFtmChip
+      outputTemplate: pms/GetListOfFtmChip/getListOfFtmChipResult
+      input: '{
+      "orgName": "1",
+      "sortType": "$REMOVE$",
+      "partnerId": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "pageSize": "$REMOVE$",
+      "make": "$REMOVE$",
+      "status": "$REMOVE$",
+      "model": "$REMOVE$"            
+}'
+      output: ' {
+}'
+   Pms_GetListOfFtmChip_with_partnerId_given:
+      endPoint: /v1/partnermanager/ftpchipdetail/v2?partnerId={partnerId}
+      uniqueIdentifier: TC_PMS_FTM_chip_09   
+      description: Validate that FTM chips are successfully retrieved when filtered by a valid partnerId
+      role: partneradmin
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetListOfFtmChip/getListOfFtmChip
+      outputTemplate: pms/GetListOfFtmChip/getListOfFtmChipResult
+      input: '{
+      "partnerId": "a",
+      "orgName": "$REMOVE$",
+      "sortType": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "pageSize": "$REMOVE$",
+      "make": "$REMOVE$",
+      "status": "$REMOVE$",
+      "model": "$REMOVE$"            
+}'
+      output: ' {
+}'
+   Pms_GetListOfFtmChip_with_status_given_rejected:
+      endPoint: /v1/partnermanager/ftpchipdetail/v2?status={status}
+      uniqueIdentifier: TC_PMS_FTM_chip_10   
+      description: Validate that FTM chips with status Rejected are successfully retrieved
+      role: partneradmin
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetListOfFtmChip/getListOfFtmChip
+      outputTemplate: pms/GetListOfFtmChip/getListOfFtmChipResult
+      input: '{
+      "status": "rejected",
+      "partnerId": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "sortType": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "pageSize": "$REMOVE$",
+      "make": "$REMOVE$",
+      "model": "$REMOVE$"            
+}'
+      output: ' {
+}'
+   Pms_GetListOfFtmChip_with_status_given_approved:
+      endPoint: /v1/partnermanager/ftpchipdetail/v2?status={status}
+      uniqueIdentifier: TC_PMS_FTM_chip_11   
+      description: Validate that FTM chips with status Approved are successfully retrieved
+      role: partneradmin
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetListOfFtmChip/getListOfFtmChip
+      outputTemplate: pms/GetListOfFtmChip/getListOfFtmChipResult
+      input: '{
+      "status": "approved",
+      "partnerId": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "sortType": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "pageSize": "$REMOVE$",
+      "make": "$REMOVE$",
+      "model": "$REMOVE$"            
+}'
+      output: ' {
+}'
+   Pms_GetListOfFtmChip_with_status_given_deactivated:
+      endPoint: /v1/partnermanager/ftpchipdetail/v2?status={status}
+      uniqueIdentifier: TC_PMS_FTM_chip_12   
+      description: Validate that FTM chips with status Deactivated are successfully retrieved
+      role: partneradmin
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetListOfFtmChip/getListOfFtmChip
+      outputTemplate: pms/GetListOfFtmChip/getListOfFtmChipResult
+      input: '{
+      "status": "deactivated",
+      "partnerId": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "sortType": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "pageSize": "$REMOVE$",
+      "make": "$REMOVE$",
+      "model": "$REMOVE$"            
+}'
+      output: ' {
+}'
+   Pms_GetListOfFtmChip_with_status_given_pending_cert_upload:
+      endPoint: /v1/partnermanager/ftpchipdetail/v2?status={status}
+      uniqueIdentifier: TC_PMS_FTM_chip_13  
+      description: Validate that FTM chips with status Pending Certificate Upload are successfully retrieved
+      role: partneradmin
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetListOfFtmChip/getListOfFtmChip
+      outputTemplate: pms/GetListOfFtmChip/getListOfFtmChipResult
+      input: '{
+      "status": "pending_cert_upload",
+      "partnerId": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "sortType": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "pageSize": "$REMOVE$",
+      "make": "$REMOVE$",
+      "model": "$REMOVE$"            
+}'
+      output: ' {
+}'
+   Pms_GetListOfFtmChip_with_status_given_pending_approval:
+      endPoint: /v1/partnermanager/ftpchipdetail/v2?status={status}
+      uniqueIdentifier: TC_PMS_FTM_chip_14  
+      description: Validate that FTM chips with status Pending Approval are successfully retrieved
+      role: partneradmin
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetListOfFtmChip/getListOfFtmChip
+      outputTemplate: pms/GetListOfFtmChip/getListOfFtmChipResult
+      input: '{
+      "status": "pending_approval",
+      "partnerId": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "sortType": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "pageSize": "$REMOVE$",
+      "make": "$REMOVE$",
+      "model": "$REMOVE$"            
+}'
+      output: ' {
+}'
+   Pms_GetListOfFtmChip_with_pagesize_given:
+      endPoint: /v1/partnermanager/ftpchipdetail/v2?pageSize={pageSize}
+      uniqueIdentifier: TC_PMS_FTM_chip_17  
+      description: Validate that FTM chips are successfully retrieved when a valid page size is specified
+      role: partneradmin
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetListOfFtmChip/getListOfFtmChip
+      outputTemplate: pms/GetListOfFtmChip/getListOfFtmChipResult
+      input: '{
+      "pageSize": "5",
+      "status": "$REMOVE$",
+      "partnerId": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "sortType": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "make": "$REMOVE$",
+      "model": "$REMOVE$"            
+}'
+      output: ' {
+}'
+   Pms_GetListOfFtmChip_with_make_given:
+      endPoint: /v1/partnermanager/ftpchipdetail/v2?make={make}
+      uniqueIdentifier: TC_PMS_FTM_chip_18  
+      description: Validate that FTM chips are successfully retrieved when filtered by a valid make
+      role: partneradmin
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetListOfFtmChip/getListOfFtmChip
+      outputTemplate: pms/GetListOfFtmChip/getListOfFtmChipResult
+      input: '{
+      "make": "abcd",
+      "pageSize": "$REMOVE$",
+      "status": "$REMOVE$",
+      "partnerId": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "sortType": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "model": "$REMOVE$"            
+}'
+      output: ' {
+}'
+   Pms_GetListOfFtmChip_with_model_given:
+      endPoint: /v1/partnermanager/ftpchipdetail/v2?model={model}
+      uniqueIdentifier: TC_PMS_FTM_chip_19  
+      description: Validate that FTM chips are successfully retrieved when filtered by a valid model
+      role: partneradmin
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetListOfFtmChip/getListOfFtmChip
+      outputTemplate: pms/GetListOfFtmChip/getListOfFtmChipResult
+      input: '{
+      "model": "xyz",
+      "make": "$REMOVE$",
+      "pageSize": "$REMOVE$",
+      "status": "$REMOVE$",
+      "partnerId": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "sortType": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "pageNo": "$REMOVE$"
+}'
+      output: ' {
+}'
+   Pms_GetListOfFtmChip_with_random_value_given:
+      endPoint: /v1/partnermanager/ftpchipdetail/v2?partnerId={partnerId}
+      uniqueIdentifier: TC_PMS_FTM_chip_20  
+      description: Validate that FTM chip retrieval fails when filtered with random values
+      role: partneradmin
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetListOfFtmChip/getListOfFtmChip
+      outputTemplate: pms/GetListOfFtmChip/getAllPartnerPolicyRequestResultWithArray
+      input: '{
+      "partnerId": "16263gdvddgdv",
+      "model": "$REMOVE$",
+      "make": "$REMOVE$",
+      "pageSize": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "sortType": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "status": "$REMOVE$",
+      "pageNo": "$REMOVE$"           
+}'
+      output: '{
+      "pageNo": "0"
+}'
+   Pms_GetListOfFtmChip_with_with_combination_search_twofields:
+      endPoint: /v1/partnermanager/ftpchipdetail/v2?make={make}&model={model}
+      uniqueIdentifier: TC_PMS_FTM_chip_21  
+      description: Validate that FTM chips are successfully retrieved when filtered using a combination of two fields
+      role: partneradmin
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetListOfFtmChip/getListOfFtmChip
+      outputTemplate: pms/GetListOfFtmChip/getAllPartnerPolicyRequestResultWithArray
+      input: '{
+      "make": "1",
+      "model": "2",
+      "partnerId": "$REMOVE$",
+      "pageSize": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "sortType": "$REMOVE$",
+      "status": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "pageNo": "$REMOVE$"                 
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "KER-ATH-401"
+       }
+       ]
+}'

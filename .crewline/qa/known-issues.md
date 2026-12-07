@@ -1,0 +1,17 @@
+# admin-services: known issues (baseline debt)
+
+Recorded at onboarding, 2026-12-07, `issue-1384-consolidate-admin-services` @ 60c9c46bee. Existing debt is recorded, not fixed:
+later tasks validate only what they change (`crewline testcase --scope changed`). PMS debt from its own onboarding stays in
+`pms/.crewline/qa/known-issues.md` (KI-PMS-001..008).
+
+| ID | Finding | Evidence |
+|---|---|---|
+| KI-ADM-001 | masterdata/admin API-test baseline with the reviewed profile: `crewline testcase --module-root api-test --scope all` = 55 blocking, 29 warnings (NAME-001 40, NAME-004 12, NAME-002 2, YAML-PARSE 1; NAME-003 29 WARN). NAME-001 includes the `Admin_` (44 cases) and `Kernel_` (10) families, left out of `case_name_prefix` until the owner decides | command run 2026-12-07 with `.crewline/qa/profile.yaml` (task ADMIN-ONBOARD evidence/testcase-admin.txt) |
+| KI-ADM-002 | `api-test/src/main/resources/masterdata/TitleSearch/TitleSearch.yml` does not parse (DSC-004); 27 duplicate `uniqueIdentifier` values; 53 YAML files not wired into `testNgXmlFiles/masterdataSuite.xml` (listed under `ignore_yaml`) | `crewline discover` (development/discovery.json), qa/module-context.md |
+| KI-ADM-003 | In a git worktree, `git-commit-id-plugin` (admin 3.0.1, PMS 4.9.10) fails the build at its first goal with `Missing unknown <sha>`; pass `-Dmaven.gitcommitid.skip=true` | task ADMIN-ONBOARD evidence/admin-build.json, evidence/pms-build.json (exit 1); evidence/admin-unit.json, evidence/pms-unit.json (exit 0 with the flag) |
+| KI-ADM-004 | `-DskipTests=true` does not skip tests where surefire hard-codes `<skipTests>false</skipTests>` | admin/pom.xml:342, admin/hotlist-service/pom.xml:214, admin/kernel-syncdata-service/pom.xml:296, pms/partner/partner-management-service/pom.xml:265, pms/partner/pms-common/pom.xml:72, pms/partner/policy-validator/pom.xml:77 |
+| KI-ADM-005 | PMS API-test baseline re-run at a028f29e with the unchanged PMS profile = 168 blocking, 441 warnings (NAME-002 88, NAME-004 54, NAME-001 26; NAME-003 441 WARN), not the 829 / 362 in pms KI-PMS-001: the PMS api-test changed after the PMS onboarding | `crewline testcase --module-root pms/api-test --profile pms/.crewline/qa/profile.yaml --scope all` (task ADMIN-ONBOARD evidence/testcase-pms.txt) |
+| KI-ADM-006 | Root AGENTS.md still describes `admin/kernel-masterdata-service` (build, run and test commands, port 8086). That module was merged into `admin/admin-service` (#1397); `ApplicantTypeControllerTest` is in `admin/admin-service/src/test/java/io/mosip/masterdata/controller/`. Follow `admin/admin-service/AGENTS.md` | AGENTS.md:11, 32, 36, 50; `admin/pom.xml:185-187`; `ls admin/` |
+| KI-ADM-007 | `pms/` is imported but not wired: not in the admin reactor, its CI workflows under `pms/.github/` do not run, and its Helm charts and Dockerfiles are separate. A PR that changes `pms/` gets no CI build | `admin/pom.xml:185-187`, `.github/workflows/` |
+| KI-ADM-008 | No coding-standard checker configured (DSC-010); proposal in development/standards-proposal.md, not adopted | `crewline discover` |
+| KI-ADM-009 | Unit-test coverage below 80% in kernel-syncdata-service (50.9% line / 4.3% branch), hotlist-service (68.9 / 15.2), partner-management-service (66.2 / 58.1), pms-common (2.4 / 3.4), policy-validator (39.8 / 16.7) | development/local-context.md (Baseline), JaCoCo reports of evidence/admin-unit.json, evidence/pms-unit.json |

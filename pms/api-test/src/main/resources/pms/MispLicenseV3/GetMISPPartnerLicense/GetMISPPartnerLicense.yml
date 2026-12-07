@@ -1,0 +1,820 @@
+GetMISPPartnerLicense:
+    Pms_GetMISPPartnerLicense_All_Valid_Smoke:
+        endPoint: /v1/partnermanager/misp-licenses
+        uniqueIdentifier: TC_PMS_GetMISPPartnerLicense_01
+        description: Validate that all MISP partner licenses are retrieved successfully for a valid request
+        role: partneradmin
+        restMethod: get
+        checkErrorsOnlyInResponse: true
+        inputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicense
+        outputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseResult
+        input: '{
+        "pageNo": "0",
+        "pageSize": "8",
+        "partnerId": "$REMOVE$",
+        "orgName": "$REMOVE$",
+        "policyGroupName": "$REMOVE$",
+        "policyName": "$REMOVE$",
+        "mispLicenseKeyName": "$REMOVE$",
+        "sortFieldName": "$REMOVE$",
+        "sortType": "$REMOVE$",
+        "status": "$REMOVE$",
+        "expiryPeriod": "$REMOVE$"
+}'
+        output: '{
+}'
+    Pms_GetMISPPartnerLicense_with_Nofilter_Valid_Smoke:
+        endPoint: /v1/partnermanager/misp-licenses
+        uniqueIdentifier: TC_PMS_GetMISPPartnerLicense_02
+        description: Validate that all MISP partner licenses are retrieved successfully when no filter criteria are applied
+        role: partneradmin
+        restMethod: get
+        checkErrorsOnlyInResponse: true
+        inputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseInput
+        outputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseResult
+        input: '{
+}'
+        output: '{
+}'
+    Pms_GetMISPPartnerLicense_ByValidPartnerId:
+        endPoint: /v1/partnermanager/misp-licenses
+        uniqueIdentifier: TC_PMS_GetMISPPartnerLicense_03
+        description: Validate that the MISP partner license is retrieved successfully for a valid Partner ID
+        role: partneradmin
+        restMethod: get
+        checkErrorsOnlyInResponse: true
+        inputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicense
+        outputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseResult
+        input: '{
+        "pageNo": "$REMOVE$",
+        "pageSize": "$REMOVE$",
+        "partnerId": "$ID:MISPPartnerRegistration_All_Valid_Smoke_reqsid_Sid_partnerId$",
+        "orgName": "$REMOVE$",
+        "policyGroupName": "$REMOVE$",
+        "policyName": "$REMOVE$",
+        "mispLicenseKeyName": "$REMOVE$",
+        "sortFieldName": "$REMOVE$",
+        "sortType": "$REMOVE$",
+        "status": "$REMOVE$",
+        "expiryPeriod": "$REMOVE$"
+}'
+        output: '{
+}'
+    Pms_GetMISPPartnerLicense_with_Status_Activated:
+        endPoint: /v1/partnermanager/misp-licenses
+        uniqueIdentifier: TC_PMS_GetMISPPartnerLicense_04
+        description: Validate that the MISP partner licenses are retrieved successfully when the status filter is set to Activated
+        role: partneradmin
+        restMethod: get
+        checkErrorsOnlyInResponse: true
+        inputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicense
+        outputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseResult
+        input: '{
+        "pageNo": "$REMOVE$",
+        "pageSize": "$REMOVE$",
+        "partnerId": "$REMOVE$",
+        "orgName": "$REMOVE$",
+        "policyGroupName": "$REMOVE$",
+        "policyName": "$REMOVE$",
+        "mispLicenseKeyName": "$REMOVE$",
+        "sortFieldName": "$REMOVE$",
+        "sortType": "$REMOVE$",
+        "status": "activated",
+        "expiryPeriod": "$REMOVE$"
+}'
+        output: '{
+}'
+    Pms_GetMISPPartnerLicense_with_Status_Deactived:
+        endPoint: /v1/partnermanager/misp-licenses
+        uniqueIdentifier: TC_PMS_GetMISPPartnerLicense_05
+        description: Validate that the MISP partner licenses are retrieved successfully when the status filter is set to Deactivate
+        role: partneradmin
+        restMethod: get
+        checkErrorsOnlyInResponse: true
+        inputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicense
+        outputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseResult
+        input: '{
+        "pageNo": "$REMOVE$",
+        "pageSize": "$REMOVE$",
+        "partnerId": "$REMOVE$",
+        "orgName": "$REMOVE$",
+        "policyGroupName": "$REMOVE$",
+        "policyName": "$REMOVE$",
+        "mispLicenseKeyName": "$REMOVE$",
+        "sortFieldName": "$REMOVE$",
+        "sortType": "$REMOVE$",
+        "status": "deactivated",
+        "expiryPeriod": "$REMOVE$"
+}'
+        output: '{
+}'
+    Pms_GetMISPPartnerLicense_with_ORGName:
+        endPoint: /v1/partnermanager/misp-licenses
+        uniqueIdentifier: TC_PMS_GetMISPPartnerLicense_06
+        description: Validate that the MISP partner licenses are retrieved successfully when filtering by organization name
+        role: partneradmin
+        restMethod: get
+        checkErrorsOnlyInResponse: true
+        inputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicense
+        outputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseResult
+        input: '{
+        "pageNo": "$REMOVE$",
+        "pageSize": "$REMOVE$",
+        "partnerId": "$REMOVE$",
+        "orgName": "$ID:MISPPartnerRegistration_All_Valid_Smoke_reqsid_Sid_organizationName$",
+        "policyGroupName": "$REMOVE$",
+        "policyName": "$REMOVE$",
+        "mispLicenseKeyName": "$REMOVE$",
+        "sortFieldName": "$REMOVE$",
+        "sortType": "$REMOVE$",
+        "status": "$REMOVE$",
+        "expiryPeriod": "$REMOVE$"
+}'
+        output: '{
+}'
+    Pms_GetMISPPartnerLicense_with_PolicyGroupName:
+        endPoint: /v1/partnermanager/misp-licenses
+        uniqueIdentifier: TC_PMS_GetMISPPartnerLicense_07
+        description: Validate that the MISP partner licenses are retrieved successfully when filtering by policy group name
+        role: partneradmin
+        restMethod: get
+        checkErrorsOnlyInResponse: true
+        inputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicense
+        outputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseResult
+        input: '{
+        "pageNo": "$REMOVE$",
+        "pageSize": "$REMOVE$",
+        "partnerId": "$REMOVE$",
+        "orgName": "$REMOVE$",
+        "policyGroupName": "$ID:DefineMISPPolicy_All_Valid_Smoke_pms_sid_policyGroupName$",
+        "policyName": "$REMOVE$",
+        "mispLicenseKeyName": "$REMOVE$",
+        "sortFieldName": "$REMOVE$",
+        "sortType": "$REMOVE$",
+        "status": "$REMOVE$",
+        "expiryPeriod": "$REMOVE$"
+}'
+        output: '{
+}'
+    Pms_GetMISPPartnerLicense_with_PolicyName:
+        endPoint: /v1/partnermanager/misp-licenses
+        uniqueIdentifier: TC_PMS_GetMISPPartnerLicense_08
+        description: Validate that the MISP partner licenses are retrieved successfully when filtering by policy name
+        role: partneradmin
+        restMethod: get
+        checkErrorsOnlyInResponse: true
+        inputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicense
+        outputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseResult
+        input: '{
+        "pageNo": "$REMOVE$",
+        "pageSize": "$REMOVE$",
+        "partnerId": "$REMOVE$",
+        "orgName": "$REMOVE$",
+        "policyGroupName": "$REMOVE$",
+        "policyName": "$ID:DefineMISPPolicy_All_Valid_Smoke_pms_sid_name$",
+        "mispLicenseKeyName": "$REMOVE$",
+        "sortFieldName": "$REMOVE$",
+        "sortType": "$REMOVE$",
+        "status": "$REMOVE$",
+        "expiryPeriod": "$REMOVE$"
+}'
+        output: '{
+}'
+    Pms_GetMISPPartnerLicense_with_MispLicenseKeyName:
+        endPoint: /v1/partnermanager/misp-licenses
+        uniqueIdentifier: TC_PMS_GetMISPPartnerLicense_09
+        description: Validate that the MISP partner licenses are retrieved successfully when filtering by MISP license key name
+        role: partneradmin
+        restMethod: get
+        checkErrorsOnlyInResponse: true
+        inputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicense
+        outputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseResult
+        input: '{
+        "pageNo": "$REMOVE$",
+        "pageSize": "$REMOVE$",
+        "partnerId": "$REMOVE$",
+        "orgName": "$REMOVE$",
+        "policyGroupName": "$REMOVE$",
+        "policyName": "$REMOVE$",
+        "mispLicenseKeyName": "$ID:GenerateMISPPartnerLicense_with_Numeric_MisplicenseKeyName_sid_licenseKeyName$",
+        "sortFieldName": "$REMOVE$",
+        "sortType": "$REMOVE$",
+        "status": "$REMOVE$",
+        "expiryPeriod": "$REMOVE$"
+}'
+        output: '{
+}'
+    Pms_GetMISPPartnerLicense_with_Pagination:
+        endPoint: /v1/partnermanager/misp-licenses
+        uniqueIdentifier: TC_PMS_GetMISPPartnerLicense_10
+        description: Validate that the MISP partner licenses are retrieved successfully using pagination parameters
+        role: partneradmin
+        restMethod: get
+        checkErrorsOnlyInResponse: true
+        inputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicense
+        outputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseResult
+        input: '{
+        "pageNo": "0",
+        "pageSize": "2",
+        "partnerId": "$REMOVE$",
+        "orgName": "$REMOVE$",
+        "policyGroupName": "$REMOVE$",
+        "policyName": "$REMOVE$",
+        "mispLicenseKeyName": "$REMOVE$",
+        "sortFieldName": "$REMOVE$",
+        "sortType": "$REMOVE$",
+        "status": "$REMOVE$",
+        "expiryPeriod": "$REMOVE$"
+}'
+        output: '{
+}'
+    Pms_GetMISPPartnerLicense_with_Default_Pagination:
+        endPoint: /v1/partnermanager/misp-licenses
+        uniqueIdentifier: TC_PMS_GetMISPPartnerLicense_11
+        description: Validate that the MISP partner licenses are retrieved successfully using default pagination settings when no pagination parameters are provided
+        role: partneradmin
+        restMethod: get
+        checkErrorsOnlyInResponse: true
+        inputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseInput
+        outputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseResult
+        input: '{
+}'
+        output: '{
+}'
+    Pms_GetMISPPartnerLicense_with_SortField_And_Ascending_Order:
+        endPoint: /v1/partnermanager/misp-licenses
+        uniqueIdentifier: TC_PMS_GetMISPPartnerLicense_12
+        description: Validate that the MISP partner licenses are retrieved successfully when sorted by the specified sort field in ascending order
+        role: partneradmin
+        restMethod: get
+        checkErrorsOnlyInResponse: true
+        inputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicense
+        outputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseResult
+        input: '{
+        "pageNo": "$REMOVE$",
+        "pageSize": "$REMOVE$",
+        "partnerId": "$REMOVE$",
+        "orgName": "$REMOVE$",
+        "policyGroupName": "$REMOVE$",
+        "policyName": "$REMOVE$",
+        "mispLicenseKeyName": "$REMOVE$",
+        "sortFieldName": "licenseKeyName",
+        "sortType": "asc",
+        "status": "$REMOVE$",
+        "expiryPeriod": "$REMOVE$"
+}'
+        output: '{
+}'
+    Pms_GetMISPPartnerLicense_with_SortField_And_Descending_Order:
+        endPoint: /v1/partnermanager/misp-licenses
+        uniqueIdentifier: TC_PMS_GetMISPPartnerLicense_13
+        description: Validate that the MISP partner licenses are retrieved successfully when sorted by the specified sort field in descending order
+        role: partneradmin
+        restMethod: get
+        checkErrorsOnlyInResponse: true
+        inputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicense
+        outputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseResult
+        input: '{
+        "pageNo": "$REMOVE$",
+        "pageSize": "$REMOVE$",
+        "partnerId": "$REMOVE$",
+        "orgName": "$REMOVE$",
+        "policyGroupName": "$REMOVE$",
+        "policyName": "$REMOVE$",
+        "mispLicenseKeyName": "$REMOVE$",
+        "sortFieldName": "licenseKeyName",
+        "sortType": "desc",
+        "status": "$REMOVE$",
+        "expiryPeriod": "$REMOVE$"
+}'
+        output: '{
+}'
+    Pms_GetMISPPartnerLicense_with_ExpiryPeriod_NotPassing_Any_Value:
+        endPoint: /v1/partnermanager/misp-licenses
+        uniqueIdentifier: TC_PMS_GetMISPPartnerLicense_14
+        description: Validate that the MISP partner licenses are retrieved successfully when the expiryPeriod parameter is not provided
+        role: partneradmin
+        restMethod: get
+        checkErrorsOnlyInResponse: true
+        inputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicense
+        outputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseResult
+        input: '{
+        "pageNo": "$REMOVE$",
+        "pageSize": "$REMOVE$",
+        "partnerId": "$REMOVE$",
+        "orgName": "$REMOVE$",
+        "policyGroupName": "$REMOVE$",
+        "policyName": "$REMOVE$",
+        "mispLicenseKeyName": "$REMOVE$",
+        "sortFieldName": "$REMOVE$",
+        "sortType": "$REMOVE$",
+        "status": "$REMOVE$",
+        "expiryPeriod": ""
+}'
+        output: '{
+}'
+    Pms_GetMISPPartnerLicense_with_ExpiryPeriod_Passing_Valid_Value:
+        endPoint: /v1/partnermanager/misp-licenses
+        uniqueIdentifier: TC_PMS_GetMISPPartnerLicense_15
+        description: Validate that the MISP partner licenses are retrieved successfully when a valid expiryPeriod value is provided
+        role: partneradmin
+        restMethod: get
+        checkErrorsOnlyInResponse: true
+        inputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicense
+        outputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseResult
+        input: '{
+        "pageNo": "$REMOVE$",
+        "pageSize": "$REMOVE$",
+        "partnerId": "$REMOVE$",
+        "orgName": "$REMOVE$",
+        "policyGroupName": "$REMOVE$",
+        "policyName": "$REMOVE$",
+        "mispLicenseKeyName": "$REMOVE$",
+        "sortFieldName": "$REMOVE$",
+        "sortType": "$REMOVE$",
+        "status": "$REMOVE$",
+        "expiryPeriod": "15"
+}'
+        output: '{
+}'
+    Pms_GetMISPPartnerLicense_with_Minimum_ExpiryPeriod:
+        endPoint: /v1/partnermanager/misp-licenses
+        uniqueIdentifier: TC_PMS_GetMISPPartnerLicense_16
+        description: Validate that the MISP partner licenses are retrieved successfully when the minimum allowed expiryPeriod value is provided
+        role: partneradmin
+        restMethod: get
+        checkErrorsOnlyInResponse: true
+        inputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicense
+        outputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseResult
+        input: '{
+        "pageNo": "$REMOVE$",
+        "pageSize": "$REMOVE$",
+        "partnerId": "$REMOVE$",
+        "orgName": "$REMOVE$",
+        "policyGroupName": "$REMOVE$",
+        "policyName": "$REMOVE$",
+        "mispLicenseKeyName": "$REMOVE$",
+        "sortFieldName": "$REMOVE$",
+        "sortType": "$REMOVE$",
+        "status": "$REMOVE$",
+        "expiryPeriod": "1"
+}'
+        output: '{
+}'
+    Pms_GetMISPPartnerLicense_with_Maximum_ExpiryPeriod:
+        endPoint: /v1/partnermanager/misp-licenses
+        uniqueIdentifier: TC_PMS_GetMISPPartnerLicense_17
+        description: Validate that the MISP partner licenses are retrieved successfully when the maximum allowed expiryPeriod value is provided
+        role: partneradmin
+        restMethod: get
+        checkErrorsOnlyInResponse: true
+        inputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicense
+        outputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseResult
+        input: '{
+        "pageNo": "$REMOVE$",
+        "pageSize": "$REMOVE$",
+        "partnerId": "$REMOVE$",
+        "orgName": "$REMOVE$",
+        "policyGroupName": "$REMOVE$",
+        "policyName": "$REMOVE$",
+        "mispLicenseKeyName": "$REMOVE$",
+        "sortFieldName": "$REMOVE$",
+        "sortType": "$REMOVE$",
+        "status": "$REMOVE$",
+        "expiryPeriod": "30"
+}'
+        output: '{
+}'
+    Pms_GetMISPPartnerLicense_ByValidPartnerId_And_Status_Activated:
+        endPoint: /v1/partnermanager/misp-licenses
+        uniqueIdentifier: TC_PMS_GetMISPPartnerLicense_18
+        description: Validate that the MISP partner license is retrieved successfully for a valid partner ID with status set to Activated
+        role: partneradmin
+        restMethod: get
+        checkErrorsOnlyInResponse: true
+        inputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicense
+        outputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseResult
+        input: '{
+        "pageNo": "$REMOVE$",
+        "pageSize": "$REMOVE$",
+        "partnerId": "$ID:MISPPartnerRegistration_All_Valid_Smoke_reqsid_Sid_partnerId$",
+        "orgName": "$REMOVE$",
+        "policyGroupName": "$REMOVE$",
+        "policyName": "$REMOVE$",
+        "mispLicenseKeyName": "$REMOVE$",
+        "sortFieldName": "$REMOVE$",
+        "sortType": "$REMOVE$",
+        "status": "activated",
+        "expiryPeriod": "$REMOVE$"
+}'
+        output: '{
+}'
+    Pms_GetMISPPartnerLicense_ByValidPartnerId_And_Status_Deactivated:
+        endPoint: /v1/partnermanager/misp-licenses
+        uniqueIdentifier: TC_PMS_GetMISPPartnerLicense_19
+        description: Validate that the MISP partner license is retrieved successfully for a valid partner ID with status set to Deactivated
+        role: partneradmin
+        restMethod: get
+        checkErrorsOnlyInResponse: true
+        inputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicense
+        outputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseResult
+        input: '{
+        "pageNo": "$REMOVE$",
+        "pageSize": "$REMOVE$",
+        "partnerId": "$ID:MISPPartnerRegistration_All_Valid_Smoke_reqsid_Sid_partnerId$",
+        "orgName": "$REMOVE$",
+        "policyGroupName": "$REMOVE$",
+        "policyName": "$REMOVE$",
+        "mispLicenseKeyName": "$REMOVE$",
+        "sortFieldName": "$REMOVE$",
+        "sortType": "$REMOVE$",
+        "status": "deactivated",
+        "expiryPeriod": "$REMOVE$"
+}'
+        output: '{
+}'
+    Pms_GetMISPPartnerLicense_With_Pagination_And_Valid_PartnerId:
+        endPoint: /v1/partnermanager/misp-licenses
+        uniqueIdentifier: TC_PMS_GetMISPPartnerLicense_20
+        description: Validate that the MISP partner licenses are retrieved successfully for a valid partner ID using pagination parameters
+        role: partneradmin
+        restMethod: get
+        checkErrorsOnlyInResponse: true
+        inputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicense
+        outputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseResult
+        input: '{
+        "pageNo": "0",
+        "pageSize": "2",
+        "partnerId": "$ID:MISPPartnerRegistration_All_Valid_Smoke_reqsid_Sid_partnerId$",
+        "orgName": "$REMOVE$",
+        "policyGroupName": "$REMOVE$",
+        "policyName": "$REMOVE$",
+        "mispLicenseKeyName": "$REMOVE$",
+        "sortFieldName": "$REMOVE$",
+        "sortType": "$REMOVE$",
+        "status": "$REMOVE$",
+        "expiryPeriod": "$REMOVE$"
+}'
+        output: '{
+}'
+    Pms_GetMISPPartnerLicense_With_PartnerId_And_PolicyName:
+        endPoint: /v1/partnermanager/misp-licenses
+        uniqueIdentifier: TC_PMS_GetMISPPartnerLicense_21
+        description: Validate that the MISP partner licenses are retrieved successfully when filtering by both a valid partner ID and policy name
+        role: partneradmin
+        restMethod: get
+        checkErrorsOnlyInResponse: true
+        inputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicense
+        outputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseResult
+        input: '{
+        "pageNo": "$REMOVE$",
+        "pageSize": "$REMOVE$",
+        "partnerId": "$ID:MISPPartnerRegistration_All_Valid_Smoke_reqsid_Sid_partnerId$",
+        "orgName": "$REMOVE$",
+        "policyGroupName": "$REMOVE$",
+        "policyName": "$ID:DefineMISPPolicy_All_Valid_Smoke_pms_sid_name$",
+        "mispLicenseKeyName": "$REMOVE$",
+        "sortFieldName": "$REMOVE$",
+        "sortType": "$REMOVE$",
+        "status": "$REMOVE$",
+        "expiryPeriod": "$REMOVE$"
+}'
+        output: '{
+}'
+    Pms_GetMISPPartnerLicense_with_SortField_As_ExpiryDateTime_And_Ascending_Order:
+        endPoint: /v1/partnermanager/misp-licenses
+        uniqueIdentifier: TC_PMS_GetMISPPartnerLicense_22
+        description: Validate that the MISP partner licenses are retrieved successfully when sorted by ExpiryDateTime in ascending order
+        role: partneradmin
+        restMethod: get
+        checkErrorsOnlyInResponse: true
+        inputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicense
+        outputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseResult
+        input: '{
+        "pageNo": "$REMOVE$",
+        "pageSize": "$REMOVE$",
+        "partnerId": "$REMOVE$",
+        "orgName": "$REMOVE$",
+        "policyGroupName": "$REMOVE$",
+        "policyName": "$REMOVE$",
+        "mispLicenseKeyName": "$REMOVE$",
+        "sortFieldName": "expiryDateTime",
+        "sortType": "asc",
+        "status": "$REMOVE$",
+        "expiryPeriod": "$REMOVE$"
+}'
+        output: '{
+}'
+    Pms_GetMISPPartnerLicense_with_SortField_As_ExpiryDateTime_And_Descending_Order:
+        endPoint: /v1/partnermanager/misp-licenses
+        uniqueIdentifier: TC_PMS_GetMISPPartnerLicense_23
+        description: Validate that the MISP partner licenses are retrieved successfully when sorted by ExpiryDateTime in descending order
+        role: partneradmin
+        restMethod: get
+        checkErrorsOnlyInResponse: true
+        inputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicense
+        outputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseResult
+        input: '{
+        "pageNo": "$REMOVE$",
+        "pageSize": "$REMOVE$",
+        "partnerId": "$REMOVE$",
+        "orgName": "$REMOVE$",
+        "policyGroupName": "$REMOVE$",
+        "policyName": "$REMOVE$",
+        "mispLicenseKeyName": "$REMOVE$",
+        "sortFieldName": "expiryDateTime",
+        "sortType": "desc",
+        "status": "$REMOVE$",
+        "expiryPeriod": "$REMOVE$"
+}'
+        output: '{
+}'
+    Pms_GetMISPPartnerLicense_With_PageSize_Without_PageNumber:
+        endPoint: /v1/partnermanager/misp-licenses
+        uniqueIdentifier: TC_PMS_GetMISPPartnerLicense_24
+        description: Validate that the MISP partner licenses are retrieved successfully when a page size is provided but no page number is specified
+        role: partneradmin
+        restMethod: get
+        checkErrorsOnlyInResponse: true
+        inputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicense
+        outputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseResult
+        input: '{
+        "pageNo": "$REMOVE$",
+        "pageSize": "5",
+        "partnerId": "$REMOVE$",
+        "orgName": "$REMOVE$",
+        "policyGroupName": "$REMOVE$",
+        "policyName": "$REMOVE$",
+        "mispLicenseKeyName": "$REMOVE$",
+        "sortFieldName": "$REMOVE$",
+        "sortType": "$REMOVE$",
+        "status": "$REMOVE$",
+        "expiryPeriod": "$REMOVE$"
+}'
+        output: '{
+}'
+    Pms_GetMISPPartnerLicense_With_Numeric_LicenseKeyName:
+        endPoint: /v1/partnermanager/misp-licenses
+        uniqueIdentifier: TC_PMS_GetMISPPartnerLicense_25
+        description: Validate that the MISP partner licenses are retrieved successfully when filtering using a numeric license key name
+        role: partneradmin
+        restMethod: get
+        checkErrorsOnlyInResponse: true
+        inputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicense
+        outputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseResult
+        input: '{
+        "pageNo": "$REMOVE$",
+        "pageSize": "$REMOVE$",
+        "partnerId": "$REMOVE$",
+        "orgName": "$REMOVE$",
+        "policyGroupName": "$REMOVE$",
+        "policyName": "$REMOVE$",
+        "mispLicenseKeyName": "$ID:GenerateMISPPartnerLicense_with_Numeric_MisplicenseKeyName_sid_licenseKeyName$",
+        "sortFieldName": "$REMOVE$",
+        "sortType": "$REMOVE$",
+        "status": "$REMOVE$",
+        "expiryPeriod": "$REMOVE$"
+}'
+        output: '{
+}'
+    Pms_GetMISPPartnerLicense_with_SortField_As_PartnerId_And_Ascending_Order:
+        endPoint: /v1/partnermanager/misp-licenses
+        uniqueIdentifier: TC_PMS_GetMISPPartnerLicense_26
+        description: Validate that the MISP partner licenses are retrieved successfully when sorted by PartnerId in ascending order
+        role: partneradmin
+        restMethod: get
+        checkErrorsOnlyInResponse: true
+        inputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicense
+        outputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseResult
+        input: '{
+        "pageNo": "$REMOVE$",
+        "pageSize": "$REMOVE$",
+        "partnerId": "$REMOVE$",
+        "orgName": "$REMOVE$",
+        "policyGroupName": "$REMOVE$",
+        "policyName": "$REMOVE$",
+        "mispLicenseKeyName": "$REMOVE$",
+        "sortFieldName": "partnerId",
+        "sortType": "asc",
+        "status": "$REMOVE$",
+        "expiryPeriod": "$REMOVE$"
+}'
+        output: '{
+}'
+    Pms_GetMISPPartnerLicense_With_PolicyName_And_Pagination:
+        endPoint: /v1/partnermanager/misp-licenses
+        uniqueIdentifier: TC_PMS_GetMISPPartnerLicense_27
+        description: Validate that the MISP partner licenses are retrieved successfully when filtering by policy name and using pagination parameters
+        role: partneradmin
+        restMethod: get
+        checkErrorsOnlyInResponse: true
+        inputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicense
+        outputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseResult
+        input: '{
+        "pageNo": "0",
+        "pageSize": "2",
+        "partnerId": "$REMOVE$",
+        "orgName": "$REMOVE$",
+        "policyGroupName": "$REMOVE$",
+        "policyName": "$ID:DefineMISPPolicy_All_Valid_Smoke_pms_sid_name$",
+        "mispLicenseKeyName": "$REMOVE$",
+        "sortFieldName": "$REMOVE$",
+        "sortType": "$REMOVE$",
+        "status": "$REMOVE$",
+        "expiryPeriod": "$REMOVE$"
+}'
+        output: '{
+}'
+    Pms_GetMISPPartnerLicense_With_PolicyName_And_Valid_OrgName:
+        endPoint: /v1/partnermanager/misp-licenses
+        uniqueIdentifier: TC_PMS_GetMISPPartnerLicense_28
+        description: Validate that the MISP partner licenses are retrieved successfully when filtering by both policy name and a valid organization name
+        role: partneradmin
+        restMethod: get
+        checkErrorsOnlyInResponse: true
+        inputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicense
+        outputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseResult
+        input: '{
+        "pageNo": "$REMOVE$",
+        "pageSize": "$REMOVE$",
+        "partnerId": "$REMOVE$",
+        "orgName": "$ID:MISPPartnerRegistration_All_Valid_Smoke_reqsid_Sid_organizationName$",
+        "policyGroupName": "$REMOVE$",
+        "policyName": "$ID:DefineMISPPolicy_All_Valid_Smoke_pms_sid_name$",
+        "mispLicenseKeyName": "$REMOVE$",
+        "sortFieldName": "$REMOVE$",
+        "sortType": "$REMOVE$",
+        "status": "$REMOVE$",
+        "expiryPeriod": "$REMOVE$"
+}'
+        output: '{
+}'
+    Pms_GetMISPPartnerLicense_With_PolicyGroupName_And_Status_Activated:
+        endPoint: /v1/partnermanager/misp-licenses
+        uniqueIdentifier: TC_PMS_GetMISPPartnerLicense_29
+        description: Validate that the MISP partner licenses are retrieved successfully when filtering by policy group name with status set to Activated
+        role: partneradmin
+        restMethod: get
+        checkErrorsOnlyInResponse: true
+        inputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicense
+        outputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseResult
+        input: '{
+        "pageNo": "$REMOVE$",
+        "pageSize": "$REMOVE$",
+        "partnerId": "$REMOVE$",
+        "orgName": "$REMOVE$",
+        "policyGroupName": "$ID:DefineMISPPolicy_All_Valid_Smoke_pms_sid_policyGroupName$",
+        "policyName": "$REMOVE$",
+        "mispLicenseKeyName": "$REMOVE$",
+        "sortFieldName": "$REMOVE$",
+        "sortType": "$REMOVE$",
+        "status": "activated",
+        "expiryPeriod": "$REMOVE$"
+}'
+        output: '{
+}'
+    Pms_GetMISPPartnerLicense_With_NotProviding_PageSize:
+        endPoint: /v1/partnermanager/misp-licenses
+        uniqueIdentifier: TC_PMS_GetMISPPartnerLicense_30
+        description: Validate that the MISP partner licenses are retrieved successfully when pagesize is not provided
+        role: partneradmin
+        restMethod: get
+        checkErrorsOnlyInResponse: true
+        inputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicense
+        outputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseResult
+        input: '{
+        "pageNo": "0",
+        "pageSize": "$REMOVE$",
+        "partnerId": "$REMOVE$",
+        "orgName": "$REMOVE$",
+        "policyGroupName": "$REMOVE$",
+        "policyName": "$REMOVE$",
+        "mispLicenseKeyName": "$REMOVE$",
+        "sortFieldName": "$REMOVE$",
+        "sortType": "$REMOVE$",
+        "status": "$REMOVE$",
+        "expiryPeriod": "$REMOVE$"
+}'
+        output: '{
+}'
+    Pms_GetMISPPartnerLicense_With_MispLicenseKeyName_And_Pagination:
+        endPoint: /v1/partnermanager/misp-licenses
+        uniqueIdentifier: TC_PMS_GetMISPPartnerLicense_31
+        description: Validate that the MISP partner licenses are retrieved successfully where MispLicenseKeyName and pagination are provided
+        role: partneradmin
+        restMethod: get
+        checkErrorsOnlyInResponse: true
+        inputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicense
+        outputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseResult
+        input: '{
+        "pageNo": "0",
+        "pageSize": "8",
+        "partnerId": "$REMOVE$",
+        "orgName": "$REMOVE$",
+        "policyGroupName": "$REMOVE$",
+        "policyName": "$REMOVE$",
+        "mispLicenseKeyName": "$ID:GenerateMISPPartnerLicense_with_Numeric_MisplicenseKeyName_sid_licenseKeyName$",
+        "sortFieldName": "$REMOVE$",
+        "sortType": "$REMOVE$",
+        "status": "$REMOVE$",
+        "expiryPeriod": "$REMOVE$"
+}'
+        output: '{
+}'
+    Pms_GetMISPPartnerLicense_With_Status_Activated_And_ExpiryPeriod_30:
+        endPoint: /v1/partnermanager/misp-licenses
+        uniqueIdentifier: TC_PMS_GetMISPPartnerLicense_32
+        description: Validate that the MISP partner licenses are retrieved successfully where status is activated and expiryPeriod is 30
+        role: partneradmin
+        restMethod: get
+        checkErrorsOnlyInResponse: true
+        inputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicense
+        outputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseResult
+        input: '{
+        "pageNo": "$REMOVE$",
+        "pageSize": "$REMOVE$",
+        "partnerId": "$REMOVE$",
+        "orgName": "$REMOVE$",
+        "policyGroupName": "$REMOVE$",
+        "policyName": "$REMOVE$",
+        "mispLicenseKeyName": "$REMOVE$",
+        "sortFieldName": "$REMOVE$",
+        "sortType": "$REMOVE$",
+        "status": "activated",
+        "expiryPeriod": "30"
+}'
+        output: '{
+}'
+    Pms_GetMISPPartnerLicense_With_Numeric_PolicyGroupName:
+        endPoint: /v1/partnermanager/misp-licenses
+        uniqueIdentifier: TC_PMS_GetMISPPartnerLicense_33
+        description: Validate that the MISP partner licenses are retrieved successfully with numeric policyGroupName
+        role: partneradmin
+        restMethod: get
+        checkErrorsOnlyInResponse: true
+        inputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicense
+        outputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseResult
+        input: '{
+        "pageNo": "$REMOVE$",
+        "pageSize": "$REMOVE$",
+        "partnerId": "$REMOVE$",
+        "orgName": "$REMOVE$",
+        "policyGroupName": "$ID:DefinePolicyGroup_With_Numeric_Value_Smoke_sid_name$",
+        "policyName": "$REMOVE$",
+        "mispLicenseKeyName": "$REMOVE$",
+        "sortFieldName": "$REMOVE$",
+        "sortType": "$REMOVE$",
+        "status": "$REMOVE$",
+        "expiryPeriod": "$REMOVE$"
+}'
+        output: '{
+}'
+    Pms_GetMISPPartnerLicense_With_Null_PartnerId:
+        endPoint: /v1/partnermanager/misp-licenses
+        uniqueIdentifier: TC_PMS_GetMISPPartnerLicense_34
+        description: Validate that the MISP partner licenses are retrieved successfully with null partnerId
+        role: partneradmin
+        restMethod: get
+        checkErrorsOnlyInResponse: true
+        inputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicense
+        outputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseResult
+        input: '{
+        "pageNo": "$REMOVE$",
+        "pageSize": "$REMOVE$",
+        "partnerId": "null",
+        "orgName": "$REMOVE$",
+        "policyGroupName": "$REMOVE$",
+        "policyName": "$REMOVE$",
+        "mispLicenseKeyName": "$REMOVE$",
+        "sortFieldName": "$REMOVE$",
+        "sortType": "$REMOVE$",
+        "status": "$REMOVE$",
+        "expiryPeriod": "$REMOVE$"
+}'
+        output: '{
+}'
+    Pms_GetMISPPartnerLicense_Verify_UUID_And_MaskedKey:
+        endPoint: /v1/partnermanager/misp-licenses
+        uniqueIdentifier: TC_PMS_GetMISPPartnerLicense_35
+        description: Validate that each MISP license record returned in the list response has a UUID-format mispLicenseId and a masked (not raw) licenseKey
+        role: partneradmin
+        restMethod: get
+        inputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicense
+        outputTemplate: pms/MispLicenseV3/GetMISPPartnerLicense/GetMISPPartnerLicenseUuidMaskedKeyResult
+        input: '{
+            "pageNo": "0",
+            "pageSize": "1",
+            "partnerId": "$REMOVE$",
+            "orgName": "$REMOVE$",
+            "policyGroupName": "$REMOVE$",
+            "policyName": "$REMOVE$",
+            "mispLicenseKeyName": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_licenseKeyName$",
+            "sortFieldName": "$REMOVE$",
+            "sortType": "$REMOVE$",
+            "status": "$REMOVE$",
+            "expiryPeriod": "$REMOVE$"
+    }'
+        output: '{
+        "mispLicenseId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_mispLicenseId$",
+        "maskedLicenseKey": "$REGEXP:\\\\*+.{4}"
+    }'

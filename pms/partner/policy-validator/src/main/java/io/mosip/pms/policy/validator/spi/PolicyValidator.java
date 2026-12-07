@@ -1,0 +1,17 @@
+/*
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+
+package io.mosip.pms.policy.validator.spi;
+
+import io.mosip.pms.policy.validator.exception.InvalidPolicySchemaException;
+import io.mosip.pms.policy.validator.exception.PolicyIOException;
+import io.mosip.pms.policy.validator.exception.PolicyObjectValidationFailedException;
+
+public interface PolicyValidator {
+
+	public boolean validatePolicies(String policySchema,String policies) throws InvalidPolicySchemaException, PolicyIOException, PolicyObjectValidationFailedException;
+	
+}

@@ -1,0 +1,15 @@
+GetPartnerExpiringCertificateBeforeCertificateUpload:
+   Pms_GetPartnerExpiringCertificateBeforeCertificateUpload_Neg:
+      endPoint: /v1/partnermanager/partners/partner-certificates-details
+      role: partnerdevice
+      description: Validate that no expiring partner certificates are returned if certificates have not been uploaded yet
+      uniqueIdentifier: TC_PMS_GetPartnerExpiringCertificateNegativeScenariosNegativeScenarios_03
+      restMethod: get
+      inputTemplate: pms/GetPartnerExpiringCertificate/GetPartnerExpiringCertificateBeforeCertificateUpload
+      outputTemplate: pms/GetPartnerExpiringCertificate/GetPartnerExpiringCertificateBeforeCertificateUploadResult
+      input: '{
+      "expiryPeriod": "30"
+}'
+      output: '{
+      "isCertificateAvailable": false		
+}'

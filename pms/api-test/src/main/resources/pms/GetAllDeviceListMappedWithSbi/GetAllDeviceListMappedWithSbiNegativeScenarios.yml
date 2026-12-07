@@ -1,0 +1,76 @@
+GetAllDeviceListMappedWithSbiNegativeScenarios:
+   Pms_GetAllDeviceListMappedWithSbi_without_authentication_Neg:
+      endPoint: /v1/partnermanager/securebiometricinterface/{sbiId}/devices
+      uniqueIdentifier: TC_PMS_GetAllDeviceListMappedWithSbiNegativeScenarios_01
+      description: Validate that retrieving all devices mapped with SBIs fails when authentication is not provided
+      role: invalidtoken
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetAllDeviceListMappedWithSbi/GetAllDeviceListMappedWithSbi
+      outputTemplate: pms/error
+      input: '{
+       "sbiId": "$ID:SaveSecureBiometricInterfaceCreateDto_DeviceProvider_AllValid_Smoke_sid_id$"
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "KER-ATH-401"
+       }
+       ]
+}'
+   Pms_GetAllDeviceListMappedWithSbi_Invalid_SBI_ID_Neg:
+      endPoint: /v1/partnermanager/securebiometricinterface/{sbiId}/devices
+      uniqueIdentifier: TC_PMS_GetAllDeviceListMappedWithSbiNegativeScenarios_02
+      description: Validate that retrieving devices mapped with SBIs fails when an invalid SBI ID is provided
+      role: partnerdevice
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetAllDeviceListMappedWithSbi/GetAllDeviceListMappedWithSbi
+      outputTemplate: pms/error
+      input: '{
+       "sbiId": "AJDJD9281"
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_DEVICE_ERROR_005"
+       }
+       ]
+}'
+   Pms_GetAllDeviceListMappedWithSbi_when_SBI_not_authenticated_device_provider_SBI_ID_Neg:
+      endPoint: /v1/partnermanager/securebiometricinterface/{sbiId}/devices
+      uniqueIdentifier: TC_PMS_GetAllDeviceListMappedWithSbiNegativeScenarios_03
+      description: Validate that retrieving devices mapped with SBIs fails when the SBI ID is not associated with an authenticated device provider
+      role: partnerdevice
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetAllDeviceListMappedWithSbi/GetAllDeviceListMappedWithSbi
+      outputTemplate: pms/error
+      input: '{
+       "sbiId": "$ID:SaveSecureBiometricInterfaceCreateDto_DeviceProvider_With_FTMPartner_Smoke_sid_id$"
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_DEVICE_ERROR_019"
+       }
+       ]
+}'
+   Pms_GetAllDeviceListMappedWithSbi_with_PartnerAdmin_Role_Neg:
+      endPoint: /v1/partnermanager/securebiometricinterface/{sbiId}/devices
+      uniqueIdentifier: TC_PMS_GetAllDeviceListMappedWithSbiNegativeScenarios_04
+      description: Validate that retrieving all devices mapped with SBIs fails when authentication is happened by partner admin
+      role: partneradmin
+      restMethod: get
+      inputTemplate: pms/GetAllDeviceListMappedWithSbi/GetAllDeviceListMappedWithSbi
+      outputTemplate: pms/error
+      input: '{
+       "sbiId": "$ID:SaveSecureBiometricInterfaceCreateDto_DeviceProvider_AllValid_Smoke_sid_id$"
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_CERTIFICATE_ERROR_002"
+       }
+       ]
+}'

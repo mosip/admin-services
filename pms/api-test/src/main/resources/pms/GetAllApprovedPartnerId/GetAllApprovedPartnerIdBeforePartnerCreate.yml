@@ -1,0 +1,18 @@
+GetAllApprovedAuthPartnerId:
+   Pms_GetAllApprovedAuthPartnerId_BeforePartnerCreate_Neg:
+      endPoint: /v1/partnermanager/partners/v3?status=approved&policyGroupAvailable=true&partnerType=Auth_Partner
+      description: Validate that retrieving approved authenticated partner IDs fails when the partner has not been created yet
+      uniqueIdentifier: TC_PMS_GetAllApprovedAuthPartnerIdNegative_03  
+      role: partnerauth
+      restMethod: get
+      inputTemplate: pms/GetAllApprovedPartnerId/getAllApprovedPartnerId
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_CERTIFICATE_ERROR_002"
+       }
+       ]
+}'

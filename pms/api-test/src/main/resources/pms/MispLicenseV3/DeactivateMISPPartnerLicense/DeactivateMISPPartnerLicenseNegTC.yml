@@ -1,0 +1,178 @@
+DeactivateMISPPartnerLicenseNegTC:
+  Pms_DeactivateMISPPartnerLicenseNegTC_without_Access_Token_Neg:
+    endPoint: /v1/partnermanager/misp-licenses/{mispLicenseId}
+    uniqueIdentifier: TC_PMS_DeactivateMISPPartnerLicenseNegTC_01
+    description: Validate that deactivating a MISP partner license fails when no access token is provided
+    role: invalidtoken
+    restMethod: patch
+    inputTemplate: pms/MispLicenseV3/DeactivateMISPPartnerLicense/DeactivateMISPPartnerLicense
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.update.misp.license.patch",
+      "version": "1.0",
+      "requestTime": "$TIMESTAMP$",
+      "mispLicenseId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_without_PolicyID_sid_mispLicenseId$",
+      "status": "INACTIVE"
+}'
+    output: '{
+      "errors": [
+        {
+          "errorCode": "KER-ATH-401"
+        }
+      ]
+}'
+  Pms_DeactivateMISPPartnerLicenseNegTC_with_Invalid_Version_Neg:
+    endPoint: /v1/partnermanager/misp-licenses/{mispLicenseId}
+    uniqueIdentifier: TC_PMS_DeactivateMISPPartnerLicenseNegTC_02
+    description: Validate that deactivating a MISP partner license fails when an invalid or incorrect version is provided
+    role: partneradmin
+    restMethod: patch
+    inputTemplate: pms/MispLicenseV3/DeactivateMISPPartnerLicense/DeactivateMISPPartnerLicense
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.update.misp.license.patch",
+      "version": "invalid_version",
+      "requestTime": "$TIMESTAMP$",
+      "mispLicenseId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_without_PolicyID_sid_mispLicenseId$",
+      "status": "INACTIVE"
+}'
+    output: '{
+      "errors": [
+        {
+          "errorCode": "PMS_REQUEST_ERROR_003"
+        }
+      ]
+}'
+  Pms_DeactivateMISPPartnerLicenseNegTC_with_Invalid_Status_Neg:
+    endPoint: /v1/partnermanager/misp-licenses/{mispLicenseId}
+    uniqueIdentifier: TC_PMS_DeactivateMISPPartnerLicenseNegTC_03
+    description: Validate that deactivating a MISP partner license fails when an invalid license status is provided
+    role: partneradmin
+    restMethod: patch
+    inputTemplate: pms/MispLicenseV3/DeactivateMISPPartnerLicense/DeactivateMISPPartnerLicense
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.update.misp.license.patch",
+      "version": "1.0",
+      "requestTime": "$TIMESTAMP$",
+      "mispLicenseId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_without_PolicyID_sid_mispLicenseId$",
+      "status": "invalid_status"
+}'
+    output: '{
+      "errors": [
+        {
+          "errorCode": "PMS_MSP_442"
+        }
+      ]
+}'
+  Pms_DeactivateMISPPartnerLicenseNegTC_with_Empty_Status_Neg:
+    endPoint: /v1/partnermanager/misp-licenses/{mispLicenseId}
+    uniqueIdentifier: TC_PMS_DeactivateMISPPartnerLicenseNegTC_04
+    description: Validate that deactivating a MISP partner license fails when the status field is left empty
+    role: partneradmin
+    restMethod: patch
+    inputTemplate: pms/MispLicenseV3/DeactivateMISPPartnerLicense/DeactivateMISPPartnerLicense
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.update.misp.license.patch",
+      "version": "1.0",
+      "requestTime": "$TIMESTAMP$",
+      "mispLicenseId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_without_PolicyID_sid_mispLicenseId$",
+      "status": ""
+}'
+    output: '{
+      "errors": [
+        {
+          "errorCode": "PMS_MSP_442"
+        }
+      ]
+}'
+  Pms_DeactivateMISPPartnerLicenseNegTC_without_Status_Field_Neg:
+    endPoint: /v1/partnermanager/misp-licenses/{mispLicenseId}
+    uniqueIdentifier: TC_PMS_DeactivateMISPPartnerLicenseNegTC_05
+    description: Validate that deactivating a MISP partner license fails when the status field is missing from the request
+    role: partneradmin
+    restMethod: patch
+    inputTemplate: pms/MispLicenseV3/DeactivateMISPPartnerLicense/DeactivateMISPPartnerLicense
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.update.misp.license.patch",
+      "version": "1.0",
+      "requestTime": "$TIMESTAMP$",
+      "mispLicenseId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_without_PolicyID_sid_mispLicenseId$",
+      "status": "$REMOVE$"
+}'
+    output: '{
+      "errors": [
+        {
+          "errorCode": "PMS_MSP_442"
+        }
+      ]
+}'
+  Pms_DeactivateMISPPartnerLicenseNegTC_with_Invalid_MispLicenseId_Neg:
+    endPoint: /v1/partnermanager/misp-licenses/{mispLicenseId}
+    uniqueIdentifier: TC_PMS_DeactivateMISPPartnerLicenseNegTC_06
+    description: Validate that deactivating a MISP partner license fails when an invalid mispLicenseId is provided
+    role: partneradmin
+    restMethod: patch
+    inputTemplate: pms/MispLicenseV3/DeactivateMISPPartnerLicense/DeactivateMISPPartnerLicense
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.update.misp.license.patch",
+      "version": "1.0",
+      "requestTime": "$TIMESTAMP$",
+      "mispLicenseId": "@@invalid-mispLicenseId",
+      "status": "INACTIVE"
+}'
+    output: '{
+      "errors": [
+        {
+          "errorCode": "PMS_MSP_441"
+        }
+      ]
+}'
+  Pms_DeactivateMISPPartnerLicenseNegTC_with_Invalid_Id_Neg:
+    endPoint: /v1/partnermanager/misp-licenses/{mispLicenseId}
+    uniqueIdentifier: TC_PMS_DeactivateMISPPartnerLicenseNegTC_07
+    description: Validate that deactivating a MISP partner license fails when an invalid license ID is provided
+    role: partneradmin
+    restMethod: patch
+    inputTemplate: pms/MispLicenseV3/DeactivateMISPPartnerLicense/DeactivateMISPPartnerLicense
+    outputTemplate: pms/error
+    input: '{
+      "id": "invalid_id",
+      "version": "1.0",
+      "requestTime": "$TIMESTAMP$",
+      "mispLicenseId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_without_PolicyID_sid_mispLicenseId$",
+      "status": "INACTIVE"
+}'
+    output: '{
+      "errors": [
+        {
+          "errorCode": "PMS_REQUEST_ERROR_002"
+        }
+      ]
+}'
+  Pms_DeactivateMISPPartnerLicenseNegTC_with_Already_Deactivated_License_Neg:
+    endPoint: /v1/partnermanager/misp-licenses/{mispLicenseId}
+    uniqueIdentifier: TC_PMS_DeactivateMISPPartnerLicenseNegTC_08
+    description: Validate that deactivating a MISP partner license fails when it is already INACTIVE
+    role: partneradmin
+    additionalDependencies: TC_PMS_DeactivateMISPPartnerLicense_01
+    restMethod: patch
+    inputTemplate: pms/MispLicenseV3/DeactivateMISPPartnerLicense/DeactivateMISPPartnerLicense
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.update.misp.license.patch",
+      "version": "1.0",
+      "requestTime": "$TIMESTAMP$",
+      "mispLicenseId": "$ID:GenerateMISPPartnerLicense_Regenerate_Via_Repeat_Post_Smoke_sid_mispLicenseId$",
+      "status": "INACTIVE"
+}'
+    output: '{
+      "errors": [
+        {
+          "errorCode": "PMS_MSP_434"
+        }
+      ]
+}'

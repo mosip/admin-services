@@ -1,0 +1,240 @@
+createUpdatePolicy:
+   Pms_UpdatePolicy_Invalid_PolicyID:
+      endPoint: /v1/policymanager/policies/{policyId}
+      uniqueIdentifier: TC_PMS_createUpdatePolicy_02
+      description: Validate that updating a policy fails when an invalid policy ID is provided
+      role: partneradmin
+      restMethod: put
+      inputTemplate: pms/policy/UpdatePolicy/updatePolicy
+      outputTemplate: pms/error
+      input: '{
+		"desc": "desc mosip policy",
+		"name": "mosip policy",
+		"policyId": "asfgref",
+		"authSubType": "FINGER",
+		"authType": "bio",
+		"mandatory": true,
+		"attributeName": "string",
+		"authTokenType": "partner",
+		"policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+		"policyType": "Auth",
+		"version": "1.0",
+		"requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+   "errors": [
+    {
+        "errorCode": "PMS_POL_008",
+        "message": "Policy ID does not exist"
+    }
+  ]
+}'
+   Pms_UpdatePolicy_Invalid_PolicygroupName:
+      endPoint: /v1/policymanager/policies/{policyId}
+      uniqueIdentifier: TC_PMS_createUpdatePolicy_03
+      description: Validate that updating a policy fails when an invalid policy group name is provided
+      role: partneradmin
+      restMethod: put
+      inputTemplate: pms/policy/UpdatePolicy/updatePolicy
+      outputTemplate: pms/error
+      input: '{
+		"desc": "desc mosip policy",
+		"name": "mosip policy",
+		"policyId": "$ID:DefinePolicy_All_Valid_Smoke_pms_sid_id$",
+		"authSubType": "FINGER",
+		"authType": "bio",
+		"mandatory": true,
+		"attributeName": "string",
+		"authTokenType": "partner",
+		"policyGroupName": "asfgrrw",
+		"policyType": "Auth",
+		"version": "1.0",
+		"requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+   "errors": [
+    {
+        "errorCode": "PMS_POL_019",
+        "message": "Policy group name does not exist"
+    }
+  ]
+}'
+   Pms_UpdatePolicy_Missing_InputParameter_name:
+      endPoint: /v1/policymanager/policies/{policyId}
+      uniqueIdentifier: TC_PMS_createUpdatePolicy_04
+      description: Validate that updating a policy fails when the policy name is missing
+      role: partneradmin
+      restMethod: put
+      inputTemplate: pms/policy/UpdatePolicy/updatePolicy
+      outputTemplate: pms/error
+      input: '{
+		"desc": "desc mosip policy",
+		"name": "$REMOVE$",
+		"policyId": "$ID:DefinePolicy_All_Valid_Smoke_pms_sid_id$",
+		"authSubType": "FINGER",
+		"authType": "bio",
+		"mandatory": true,
+		"attributeName": "string",
+		"authTokenType": "partner",
+		"policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+		"policyType": "Auth",
+		"version": "1.0",
+		"requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS_COR_001",
+      "message": "Invalid request parameter - value is empty or null :request.name"
+    }
+  ]
+}'
+   Pms_UpdatePolicy_Missing_InputParameter_desc:
+      endPoint: /v1/policymanager/policies/{policyId}
+      uniqueIdentifier: TC_PMS_createUpdatePolicy_05
+      description: Validate that updating a policy fails when the policy description is missing
+      role: partneradmin
+      restMethod: put
+      inputTemplate: pms/policy/UpdatePolicy/updatePolicy
+      outputTemplate: pms/error
+      input: '{
+		"desc": "$REMOVE$",
+		"name": "mosip policy",
+		"policyId": "$ID:DefinePolicy_All_Valid_Smoke_pms_sid_id$",
+		"authSubType": "FINGER",
+		"authType": "bio",
+		"mandatory": true,
+		"attributeName": "string",
+		"authTokenType": "partner",
+		"policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+		"policyType": "Auth",
+		"version": "1.0",
+		"requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS_COR_001",
+      "message": "Invalid request parameter - value is empty or null :request.desc"
+    }
+  ]
+}'
+   Pms_UpdatePolicy_Invalid_InputParameter_policyID:
+      endPoint: /v1/policymanager/policies/{policyId}
+      uniqueIdentifier: TC_PMS_createUpdatePolicy_06
+      description: Validate that updating a policy fails when an invalid policy ID is provided
+      role: partneradmin
+      restMethod: put
+      inputTemplate: pms/policy/UpdatePolicy/updatePolicy
+      outputTemplate: pms/error
+      input: '{
+		"desc": "desc mosip policy",
+		"name": "mosip policy",
+		"policyId": "1234abcxz",
+		"authSubType": "FINGER",
+		"authType": "bio",
+		"mandatory": true,
+		"attributeName": "string",
+		"authTokenType": "partner",
+		"policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+		"policyType": "Auth",
+		"version": "1.0",
+		"requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS_POL_008",
+      "message": "Policy ID does not exist"
+    }
+  ]
+}'
+   Pms_UpdatePolicy_Missing_InputParameter_authTokenType_neg:
+      endPoint: /v1/policymanager/policies/{policyId}
+      uniqueIdentifier: TC_PMS_createUpdatePolicy_07
+      description: Validate that updating a policy fails when the authentication token type is missing
+      role: partneradmin
+      restMethod: put
+      inputTemplate: pms/policy/UpdatePolicy/updatePolicy
+      outputTemplate: pms/error
+      input: '{
+		"desc": "desc mosip policy",
+		"name": "mosip policy missing neg",
+		"policyId": "$ID:DefinePolicy_All_Valid_Smoke_pms_sid_id$",
+		"authSubType": "FINGER",
+		"authType": "bio",
+		"mandatory": true,
+		"attributeName": "string",
+		"authTokenType": "$REMOVE$",
+		"policyGroupName": "$ID:DefinePolicyGroup_All_Valid_Smoke_pms_sid_name$",
+		"policyType": "Auth",
+		"version": "1.0",
+		"requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS_PV_006",
+      "message": "Missing input parameter - authTokenType"
+    }
+  ]
+}'
+   Pms_UpdatePolicy_Missing_InputParameter_policyGroupName_neg:
+      endPoint: /v1/policymanager/policies/{policyId}
+      uniqueIdentifier: TC_PMS_createUpdatePolicy_08
+      description: Validate that updating a policy fails when the policy group name is missing
+      role: partneradmin
+      restMethod: put
+      inputTemplate: pms/policy/UpdatePolicy/updatePolicy
+      outputTemplate: pms/error
+      input: '{
+		"desc": "desc mosip policy",
+		"name": "mosip policy",
+		"policyId": "$ID:DefinePolicy_All_Valid_Smoke_pms_sid_id$",
+		"authSubType": "FINGER",
+		"authType": "bio",
+		"mandatory": true,
+		"attributeName": "string",
+		"authTokenType": "partner",
+		"policyGroupName": "$REMOVE$",
+		"policyType": "Auth",
+		"version": "1.0",
+		"requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS_COR_001",
+      "message": "Invalid request parameter - value is empty or null :request.policyGroupName"
+    }
+  ]
+}'
+   Pms_UpdatePolicy_XSS_Script_In_Name_Neg:
+      endPoint: /v1/policymanager/policies/{policyId}
+      uniqueIdentifier: TC_PMS_createUpdatePolicy_09
+      description: Validate that updating a policy fails when the policy name contains script/HTML content
+      role: partneradmin
+      restMethod: put
+      inputTemplate: pms/policy/UpdatePolicy/updatePolicy
+      outputTemplate: pms/error
+      input: '{
+		"desc": "desc mosip policy xss",
+		"name": "<script>alert(1)</script>",
+		"policyId": "$ID:DefinePolicy_All_Valid_Smoke_pms_sid_id$",
+		"authSubType": "FINGER",
+		"authType": "bio",
+		"mandatory": true,
+		"attributeName": "string",
+		"authTokenType": "partner",
+		"policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+		"policyType": "Auth",
+		"version": "1.0",
+		"requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS_REQUEST_ERROR_007"
+    }
+  ]
+}'

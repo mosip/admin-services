@@ -1,0 +1,20 @@
+GetAllApiKeyForAuthPartner:
+   Pms_GetAllApiKeyForAuthPartner:
+      endPoint: /v1/partnermanager/partner-api-keys/v2
+      description: Validate that all API keys are successfully retrieved for an authenticated partner
+      uniqueIdentifier: TC_PMS_GetAllApikeyForAuthPartner2_01
+      role: partneauth
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetAllApiKeyForAuthPartner/getAllApiKeyForAuthPartner
+      outputTemplate: pms/GetAllApiKeyForAuthPartner/getAllApiKeyForAuthPartnerResult
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_CERTIFICATE_ERROR_002"
+       }
+       ]
+}'
+

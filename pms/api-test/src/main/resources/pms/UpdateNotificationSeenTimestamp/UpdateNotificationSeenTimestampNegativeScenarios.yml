@@ -1,0 +1,435 @@
+UpdateNotificationSeenTimestampNegativeScenarios:
+   Pms_UpdateNotificationSeenTimestamp_Without_Authentication_Neg:
+      endPoint: /v1/partnermanager/users/{userId}/notifications-seen-timestamp
+      uniqueIdentifier: TC_PMS_UpdateNotificationSeenTimestampNegativeScenarios_01
+      description: Validate that updating the Notification Seen Timestamp fails when authentication is not provided
+      role: invalidtoken
+      restMethod: put
+      inputTemplate: pms/UpdateNotificationSeenTimestamp/UpdateNotificationSeenTimestamp
+      outputTemplate: pms/error
+      input: '{
+      "id": "mosip.pms.users.notifications.seen.timestamp.put",
+      "version": "1.0",
+      "requesttime": "$TIMESTAMP$",
+      "notificationsSeenDtimes": "2025-06-04T10:00:00Z",
+      "userId": "$RUNCONTEXT$pms-111777"
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "KER-ATH-401"
+       }
+       ]
+}'
+   Pms_UpdateNotificationSeenTimestamp_Invalid_userId_Neg:
+      endPoint: /v1/partnermanager/users/{userId}/notifications-seen-timestamp
+      uniqueIdentifier: TC_PMS_UpdateNotificationSeenTimestampNegativeScenarios_02
+      description: Validate that updating the Notification Seen Timestamp fails when an invalid userId is provided
+      role: partnerauth
+      restMethod: put
+      inputTemplate: pms/UpdateNotificationSeenTimestamp/UpdateNotificationSeenTimestamp
+      outputTemplate: pms/error
+      input: '{
+      "id": "mosip.pms.users.notifications.seen.timestamp.put",
+      "version": "1.0",
+      "requesttime": "$TIMESTAMP$",
+      "notificationsSeenDtimes": "2025-06-04T10:00:00Z",
+      "userId": "base-admin"
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_PRT_055"
+       }
+       ]
+}'
+   Pms_UpdateNotificationSeenTimestamp_Null_userId_Neg:
+      endPoint: /v1/partnermanager/users/{userId}/notifications-seen-timestamp
+      uniqueIdentifier: TC_PMS_UpdateNotificationSeenTimestampNegativeScenarios_03
+      description: Validate that updating the Notification Seen Timestamp fails when the userId is null
+      role: partnerauth
+      restMethod: put
+      inputTemplate: pms/UpdateNotificationSeenTimestamp/UpdateNotificationSeenTimestamp
+      outputTemplate: pms/error
+      input: '{
+      "id": "mosip.pms.users.notifications.seen.timestamp.put",
+      "version": "1.0",
+      "requesttime": "$TIMESTAMP$",
+      "notificationsSeenDtimes": "2025-06-04T10:00:00Z",
+      "userId": "Null"
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_PRT_055"
+       }
+       ]
+}'
+   Pms_UpdateNotificationSeenTimestamp_Invalid_RequestId_Neg:
+      endPoint: /v1/partnermanager/users/{userId}/notifications-seen-timestamp
+      uniqueIdentifier: TC_PMS_UpdateNotificationSeenTimestampNegativeScenarios_04
+      description: Validate that updating the Notification Seen Timestamp fails when an invalid requestId is provided
+      role: partneradmin
+      restMethod: put
+      inputTemplate: pms/UpdateNotificationSeenTimestamp/UpdateNotificationSeenTimestamp
+      outputTemplate: pms/error
+      input: '{
+      "id": "mosip.pms.users.notifications.seen.timestamp",
+      "version": "1.0",
+      "requesttime": "$TIMESTAMP$",
+      "notificationsSeenDtimes": "2025-06-04T10:00:00Z",
+      "userId": "$RUNCONTEXT$pms-111777"
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_REQUEST_ERROR_002"
+       }
+       ]
+}'
+   Pms_UpdateNotificationSeenTimestamp_without_RequestId_Neg:
+      endPoint: /v1/partnermanager/users/{userId}/notifications-seen-timestamp
+      uniqueIdentifier: TC_PMS_UpdateNotificationSeenTimestampNegativeScenarios_05
+      description: Validate that updating the Notification Seen Timestamp fails when the requestId parameter is missing
+      role: partneradmin
+      restMethod: put
+      inputTemplate: pms/UpdateNotificationSeenTimestamp/UpdateNotificationSeenTimestamp
+      outputTemplate: pms/error
+      input: '{
+      "version": "1.0",
+      "requesttime": "$TIMESTAMP$",
+      "notificationsSeenDtimes": "2025-06-04T10:00:00Z",
+      "userId": "$RUNCONTEXT$pms-111777"
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_REQUEST_ERROR_002"
+       }
+       ]
+}'
+   Pms_UpdateNotificationSeenTimestamp_Null_RequestId_Neg:
+      endPoint: /v1/partnermanager/users/{userId}/notifications-seen-timestamp
+      uniqueIdentifier: TC_PMS_UpdateNotificationSeenTimestampNegativeScenarios_06
+      description: Validate that updating the Notification Seen Timestamp fails when the requestId parameter is null
+      role: partneradmin
+      restMethod: put
+      inputTemplate: pms/UpdateNotificationSeenTimestamp/UpdateNotificationSeenTimestamp
+      outputTemplate: pms/error
+      input: '{
+      "id": "Null",
+      "version": "1.0",
+      "requesttime": "$TIMESTAMP$",
+      "notificationsSeenDtimes": "2025-06-04T10:00:00Z",
+      "userId": "$RUNCONTEXT$pms-111777"
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_REQUEST_ERROR_002"
+       }
+       ]
+}'
+   Pms_UpdateNotificationSeenTimestamp_Empty_RequestId_Neg:
+      endPoint: /v1/partnermanager/users/{userId}/notifications-seen-timestamp
+      uniqueIdentifier: TC_PMS_UpdateNotificationSeenTimestampNegativeScenarios_07
+      description: Validate that updating the Notification Seen Timestamp fails when the requestId parameter is empty
+      role: partneradmin
+      restMethod: put
+      inputTemplate: pms/UpdateNotificationSeenTimestamp/UpdateNotificationSeenTimestamp
+      outputTemplate: pms/error
+      input: '{
+      "id": "",
+      "version": "1.0",
+      "requesttime": "$TIMESTAMP$",
+      "notificationsSeenDtimes": "2025-06-04T10:00:00Z",
+      "userId": "$RUNCONTEXT$pms-111777"
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_REQUEST_ERROR_002"
+       }
+       ]
+}'
+   Pms_UpdateNotificationSeenTimestamp_Without_Version_Value_Neg:
+      endPoint: /v1/partnermanager/users/{userId}/notifications-seen-timestamp
+      uniqueIdentifier: TC_PMS_UpdateNotificationSeenTimestampNegativeScenarios_08
+      description: Validate that updating the Notification Seen Timestamp fails when the version parameter value is missing
+      role: partneradmin
+      restMethod: put
+      inputTemplate: pms/UpdateNotificationSeenTimestamp/UpdateNotificationSeenTimestamp
+      outputTemplate: pms/error
+      input: '{
+      "id": "mosip.pms.users.notifications.seen.timestamp.put",
+      "requesttime": "$TIMESTAMP$",
+      "notificationsSeenDtimes": "2025-06-04T10:00:00Z",
+      "userId": "$RUNCONTEXT$pms-111777"
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_REQUEST_ERROR_003"
+       }
+       ]
+}'
+   Pms_UpdateNotificationSeenTimestamp_Null_Version_Value_Neg:
+      endPoint: /v1/partnermanager/users/{userId}/notifications-seen-timestamp
+      uniqueIdentifier: TC_PMS_UpdateNotificationSeenTimestampNegativeScenarios_09
+      description: Validate that updating the Notification Seen Timestamp fails when the version parameter value is null
+      role: partneradmin
+      restMethod: put
+      inputTemplate: pms/UpdateNotificationSeenTimestamp/UpdateNotificationSeenTimestamp
+      outputTemplate: pms/error
+      input: '{
+      "id": "mosip.pms.users.notifications.seen.timestamp.put",
+      "version": "Null",
+      "requesttime": "$TIMESTAMP$",
+      "notificationsSeenDtimes": "2025-06-04T10:00:00Z",
+      "userId": "$RUNCONTEXT$pms-111777"
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_REQUEST_ERROR_003"
+       }
+       ]
+}'
+   Pms_UpdateNotificationSeenTimestamp_Invalid_Version_Value_Neg:
+      endPoint: /v1/partnermanager/users/{userId}/notifications-seen-timestamp
+      uniqueIdentifier: TC_PMS_UpdateNotificationSeenTimestampNegativeScenarios_10
+      description: Validate that updating the Notification Seen Timestamp fails when an invalid version parameter value is provided
+      role: partneradmin
+      restMethod: put
+      inputTemplate: pms/UpdateNotificationSeenTimestamp/UpdateNotificationSeenTimestamp
+      outputTemplate: pms/error
+      input: '{
+      "id": "mosip.pms.users.notifications.seen.timestamp.put",
+      "version": "1010",
+      "requesttime": "$TIMESTAMP$",
+      "notificationsSeenDtimes": "2025-06-04T10:00:00Z",
+      "userId": "$RUNCONTEXT$pms-111777"
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_REQUEST_ERROR_003"
+       }
+       ]
+}'
+   Pms_UpdateNotificationSeenTimestamp_Version_Value1_Neg:
+      endPoint: /v1/partnermanager/users/{userId}/notifications-seen-timestamp
+      uniqueIdentifier: TC_PMS_UpdateNotificationSeenTimestampNegativeScenarios_11
+      description: Validate that updating the Notification Seen Timestamp fails when version is set to an unsupported value -1
+      role: partneradmin
+      restMethod: put
+      inputTemplate: pms/UpdateNotificationSeenTimestamp/UpdateNotificationSeenTimestamp
+      outputTemplate: pms/error
+      input: '{
+      "id": "mosip.pms.users.notifications.seen.timestamp.put",
+      "version": "1",
+      "requesttime": "$TIMESTAMP$",
+      "notificationsSeenDtimes": "2025-06-04T10:00:00Z",
+      "userId": "$RUNCONTEXT$pms-111777"
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_REQUEST_ERROR_003"
+       }
+       ]
+}'
+   Pms_UpdateNotificationSeenTimestamp_Version_Value0_Neg:
+      endPoint: /v1/partnermanager/users/{userId}/notifications-seen-timestamp
+      uniqueIdentifier: TC_PMS_UpdateNotificationSeenTimestampNegativeScenarios_12
+      description: Validate that updating the Notification Seen Timestamp fails when version is set to an invalid value 0
+      role: partneradmin
+      restMethod: put
+      inputTemplate: pms/UpdateNotificationSeenTimestamp/UpdateNotificationSeenTimestamp
+      outputTemplate: pms/error
+      input: '{
+      "id": "mosip.pms.users.notifications.seen.timestamp.put",
+      "version": "0",
+      "requesttime": "$TIMESTAMP$",
+      "notificationsSeenDtimes": "2025-06-04T10:00:00Z",
+      "userId": "$RUNCONTEXT$pms-111777"
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_REQUEST_ERROR_003"
+       }
+       ]
+}'
+   Pms_UpdateNotificationSeenTimestamp_without_RequestTime_Neg:
+      endPoint: /v1/partnermanager/users/{userId}/notifications-seen-timestamp
+      uniqueIdentifier: TC_PMS_UpdateNotificationSeenTimestampNegativeScenarios_13
+      description: Validate that updating the Notification Seen Timestamp fails when the requestTime parameter is missing
+      role: partneradmin
+      restMethod: put
+      inputTemplate: pms/UpdateNotificationSeenTimestamp/UpdateNotificationSeenTimestamp
+      outputTemplate: pms/error
+      input: '{
+      "id": "mosip.pms.users.notifications.seen.timestamp.put",
+      "version": "1.0",
+      "notificationsSeenDtimes": "2025-06-04T10:00:00Z",
+      "userId": "pms-111777"
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_REQUEST_ERROR_004"
+       }
+       ]
+}'
+   Pms_UpdateNotificationSeenTimestamp_Empty_RequestTime_Neg:
+      endPoint: /v1/partnermanager/users/{userId}/notifications-seen-timestamp
+      uniqueIdentifier: TC_PMS_UpdateNotificationSeenTimestampNegativeScenarios_14
+      description: Validate that updating the Notification Seen Timestamp fails when the requestTime parameter is empty
+      role: partneradmin
+      restMethod: put
+      inputTemplate: pms/UpdateNotificationSeenTimestamp/UpdateNotificationSeenTimestamp
+      outputTemplate: pms/error
+      input: '{
+      "id": "mosip.pms.users.notifications.seen.timestamp.put",
+      "version": "1.0",
+      "requesttime": " ",
+      "notificationsSeenDtimes": "2025-06-04T10:00:00Z",
+      "userId": "$RUNCONTEXT$pms-111777"
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_REQUEST_ERROR_004"
+       }
+       ]
+}'
+   Pms_UpdateNotificationSeenTimestamp_without_Object_Neg:
+      endPoint: /v1/partnermanager/users/{userId}/notifications-seen-timestamp
+      uniqueIdentifier: TC_PMS_UpdateNotificationSeenTimestampNegativeScenarios_15
+      description: Validate that updating the Notification Seen Timestamp fails when the request object is missing
+      role: partneradmin
+      restMethod: put
+      inputTemplate: pms/UpdateNotificationSeenTimestamp/UpdateNotificationSeenTimestamp
+      outputTemplate: pms/error
+      input: '{
+      "id": "mosip.pms.users.notifications.seen.timestamp.put",
+      "version": "1.0",
+      "requesttime": "$TIMESTAMP$",
+      "notificationsSeenDtimes": "$REMOVE$",
+      "userId": "$ID:PartnerSelfRegistration_All_Valid_Smoke_sid_partnerId$"
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_NOTIFICATION_ERROR_002"
+       }
+       ]
+}'
+   Pms_UpdateNotificationSeenTimestamp_Empty_notificationsSeenDtimes_Neg:
+      endPoint: /v1/partnermanager/users/{userId}/notifications-seen-timestamp
+      uniqueIdentifier: TC_PMS_UpdateNotificationSeenTimestampNegativeScenarios_16
+      description: Validate that updating the Notification Seen Timestamp fails when notificationsSeenDtimes is empty
+      role: partneradmin
+      restMethod: put
+      inputTemplate: pms/UpdateNotificationSeenTimestamp/UpdateNotificationSeenTimestamp
+      outputTemplate: pms/error
+      input: '{
+      "id": "mosip.pms.users.notifications.seen.timestamp.put",
+      "version": "1.0",
+      "requesttime": "$TIMESTAMP$",
+      "notificationsSeenDtimes": " ",
+      "userId": "$ID:PartnerSelfRegistration_All_Valid_Smoke_sid_partnerId$"
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_NOTIFICATION_ERROR_002"
+       }
+       ]
+}'
+   Pms_UpdateNotificationSeenTimestamp_Invalid_Partner_Admin_Role_Neg:
+      endPoint: /v1/partnermanager/users/{userId}/notifications-seen-timestamp
+      uniqueIdentifier: TC_PMS_UpdateNotificationSeenTimestampNegativeScenarios_17
+      description: Validate that updating the Notification Seen Timestamp fails when performed by a user with an invalid Partner Admin role
+      role: auth
+      restMethod: put
+      inputTemplate: pms/UpdateNotificationSeenTimestamp/UpdateNotificationSeenTimestamp
+      outputTemplate: pms/error
+      input: '{
+      "id": "mosip.pms.users.notifications.seen.timestamp.put",
+      "version": "1.0",
+      "requesttime": "$TIMESTAMP$",
+      "notificationsSeenDtimes": "2025-06-04T10:00:00Z",
+      "userId": "$RUNCONTEXT$pms-111777"
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "KER-ATH-403"
+       }
+       ]
+}'
+   Pms_UpdateNotificationSeenTimestamp_with_Partner_Role_Neg:
+      endPoint: /v1/partnermanager/users/{userId}/notifications-seen-timestamp
+      uniqueIdentifier: TC_PMS_UpdateNotificationSeenTimestampNegativeScenarios_18
+      description: Validate that updating the Notification Seen Timestamp fails when performed by a user with Partner role
+      role: partnerftm
+      restMethod: put
+      inputTemplate: pms/UpdateNotificationSeenTimestamp/UpdateNotificationSeenTimestamp
+      outputTemplate: pms/error
+      input: '{
+      "id": "mosip.pms.users.notifications.seen.timestamp.put",
+      "version": "1.0",
+      "requesttime": "$TIMESTAMP$",
+      "notificationsSeenDtimes": "2025-06-04T10:00:00Z",
+      "userId": "$RUNCONTEXT$pms-111777"
+}'
+      output: '{
+      "errors": [
+       {
+          "errorCode": "PMS_PRT_055"
+       }
+       ]
+}'
+   Pms_UpdateNotificationSeenTimestamp_Invalid_userId_With_PartnerAdminRole_Neg:
+      endPoint: /v1/partnermanager/users/{userId}/notifications-seen-timestamp
+      uniqueIdentifier: TC_PMS_UpdateNotificationSeenTimestampNegativeScenarios_19
+      description: Validate that updating the Notification Seen Timestamp fails when an invalid userId is provided even with Partner Admin role
+      role: partneradmin
+      restMethod: put
+      inputTemplate: pms/UpdateNotificationSeenTimestamp/UpdateNotificationSeenTimestamp
+      outputTemplate: pms/error
+      input: '{
+      "id": "mosip.pms.users.notifications.seen.timestamp.put",
+      "version": "1.0",
+      "requesttime": "$TIMESTAMP$",
+      "notificationsSeenDtimes": "2025-06-04T10:00:00Z",
+      "userId": "base-admin"
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_NOTIFICATION_ERROR_003"
+       }
+       ]
+}'
+   Pms_UpdateNotificationSeenTimestamp_With_InvalidFormat_NotificationsSeenDtimes_Neg:
+      endPoint: /v1/partnermanager/users/{userId}/notifications-seen-timestamp
+      uniqueIdentifier: TC_PMS_UpdateNotificationSeenTimestampNegativeScenarios_20
+      description: Validate that updating the Notification Seen Timestamp fails when notificationsSeenDtimes is provided in an invalid date-time format
+      role: partneradmin
+      restMethod: put
+      checkOnlyStatusCodeInResponse: true
+      inputTemplate: pms/UpdateNotificationSeenTimestamp/UpdateNotificationSeenTimestamp
+      outputTemplate: pms/responseCode
+      input: '{
+      "id": "mosip.pms.users.notifications.seen.timestamp.put",
+      "version": "1.0",
+      "requesttime": "$TIMESTAMP$",
+      "notificationsSeenDtimes": "2025-06-04",
+      "userId": "$RUNCONTEXT$pms-111777"
+}'
+      output: '{
+      "responseCode": "400"
+}'
