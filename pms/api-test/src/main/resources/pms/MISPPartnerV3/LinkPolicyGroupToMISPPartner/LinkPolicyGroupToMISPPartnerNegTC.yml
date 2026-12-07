@@ -1,0 +1,449 @@
+LinkPolicyGroupToMISPPartnerNegTC:
+  Pms_LinkPolicyGroupToMISPPartnerNegTC_Neg:
+    endPoint: /v1/partnermanager/{partnerId}/policy-group
+    uniqueIdentifier: TC_PMS_LinkPolicyGroupToMISPPartnerNegTC_01
+    description: Validate that the API returns an error when attempting to link a policy group to a MISP partner with invalid inputs
+    role: invalidtoken
+    restMethod: post
+    inputTemplate: pms/MISPPartnerV3/LinkPolicyGroupToMISPPartner/LinkPolicyGroupToMISPPartner
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.link.policy.group.post",
+      "version": "1.0",
+      "requestTime": "$TIMESTAMP$",
+      "partnerId": "$ID:MISPPartnerRegistration_Without_PolicyGroup_Smoke_sid_partnerId$",
+      "policyGroupId": "$ID:DefinePolicyGroup_MISP_PolicyGroup_All_Valid_Smoke_sid_id$"
+}'
+    output: '{
+       "errors": [
+          {
+             "errorCode": "KER-ATH-401"
+          }
+     ]
+}'
+  Pms_LinkPolicyGroupToMISPPartnerNegTC_Valid_Request_And_Invalid_PartnerId_Neg:
+    endPoint: /v1/partnermanager/{partnerId}/policy-group
+    uniqueIdentifier: TC_PMS_LinkPolicyGroupToMISPPartnerNegTC_02
+    description: Validate that the API returns an error when attempting to link a policy group to a MISP partner with a valid request but an invalid partner ID
+    role: partneradmin
+    restMethod: post
+    inputTemplate: pms/MISPPartnerV3/LinkPolicyGroupToMISPPartner/LinkPolicyGroupToMISPPartner
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.link.policy.group.post",
+      "version": "1.0",
+      "requestTime": "$TIMESTAMP$",
+      "partnerId": "invalid-partnerid",
+      "policyGroupId": "$ID:DefinePolicyGroup_MISP_PolicyGroup_All_Valid_Smoke_sid_id$"
+}'
+    output: '{
+       "errors": [
+          {
+             "errorCode": "PMS_PRT_005"
+          }
+     ]
+}'
+  Pms_LinkPolicyGroupToMISPPartnerNegTC_InValid_Request_And_Valid_PartnerId_Neg:
+    endPoint: /v1/partnermanager/{partnerId}/policy-group
+    uniqueIdentifier: TC_PMS_LinkPolicyGroupToMISPPartnerNegTC_03
+    description: Validate that the API returns an error when attempting to link a policy group to a MISP partner with an invalid request but a valid partner ID
+    role: partneradmin
+    restMethod: post
+    checkOnlyStatusCodeInResponse: true
+    inputTemplate: pms/MISPPartnerV3/LinkPolicyGroupToMISPPartner/LinkPolicyGroupToMISPPartner
+    outputTemplate: pms/responseCode
+    input: '{
+      "id": "invalid-id",
+      "version": "invalid-version",
+      "requestTime": "invalid-request-time",
+      "partnerId": "$ID:MISPPartnerRegistration_Without_PolicyGroup_Smoke_sid_partnerId$",
+      "policyGroupId": "invalid-policygroupid"
+}'
+    output: '{
+      "responseCode": "400"
+}'
+  Pms_LinkPolicyGroupToMISPPartnerNegTC_Invalid_Id_Neg:
+    endPoint: /v1/partnermanager/{partnerId}/policy-group
+    uniqueIdentifier: TC_PMS_LinkPolicyGroupToMISPPartnerNegTC_04
+    description: Validate that the API returns an error when attempting to link a policy group to a MISP partner using an invalid policy group ID
+    role: partneradmin
+    restMethod: post
+    inputTemplate: pms/MISPPartnerV3/LinkPolicyGroupToMISPPartner/LinkPolicyGroupToMISPPartner
+    outputTemplate: pms/error
+    input: '{
+      "id": "invalid-id",
+      "version": "1.0",
+      "requestTime": "$TIMESTAMP$",
+      "partnerId": "$ID:MISPPartnerRegistration_Without_PolicyGroup_Smoke_sid_partnerId$",
+      "policyGroupId": "$ID:DefinePolicyGroup_MISP_PolicyGroup_All_Valid_Smoke_sid_id$"
+}'
+    output: '{
+       "errors": [
+          {
+             "errorCode": "PMS_REQUEST_ERROR_002"
+          }
+     ]
+}'
+  Pms_LinkPolicyGroupToMISPPartnerNegTC_Using_Auth_Partner_Neg:
+    endPoint: /v1/partnermanager/{partnerId}/policy-group
+    uniqueIdentifier: TC_PMS_LinkPolicyGroupToMISPPartnerNegTC_05
+    description: Validate that the API returns an error when attempting to link a policy group to a MISP partner using an auth token belonging to a partner instead of an admin
+    role: partneradmin
+    restMethod: post
+    inputTemplate: pms/MISPPartnerV3/LinkPolicyGroupToMISPPartner/LinkPolicyGroupToMISPPartner
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.link.policy.group.post",
+      "version": "1.0",
+      "requestTime": "$TIMESTAMP$",
+      "partnerId": "$ID:PartnerSelfRegistration_All_Valid_Smoke_sid_partnerId$",
+      "policyGroupId": "$ID:DefinePolicyGroup_MISP_PolicyGroup_All_Valid_Smoke_sid_id$"
+}'
+    output: '{
+       "errors": [
+          {
+             "errorCode": "PMS_PRT_255"
+          }
+     ]
+}'
+  Pms_LinkPolicyGroupToMISPPartnerNegTC_Using_Device_Partner_Neg:
+    endPoint: /v1/partnermanager/{partnerId}/policy-group
+    uniqueIdentifier: TC_PMS_LinkPolicyGroupToMISPPartnerNegTC_06
+    description: Validate that the API returns an error when attempting to link a policy group to a MISP partner using a device token belonging to a partner instead of an admin
+    role: partneradmin
+    restMethod: post
+    inputTemplate: pms/MISPPartnerV3/LinkPolicyGroupToMISPPartner/LinkPolicyGroupToMISPPartner
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.link.policy.group.post",
+      "version": "1.0",
+      "requestTime": "$TIMESTAMP$",
+      "partnerId": "$ID:PartnerSelfRegistration_Device_provider_All_Valid_Smoke_sid_partnerId$",
+      "policyGroupId": "$ID:DefinePolicyGroup_MISP_PolicyGroup_All_Valid_Smoke_sid_id$"
+}'
+    output: '{
+       "errors": [
+          {
+             "errorCode": "PMS_PRT_255"
+          }
+     ]
+}'
+  Pms_LinkPolicyGroupToMISPPartnerNegTC_Using_FTM_Partner_Neg:
+    endPoint: /v1/partnermanager/{partnerId}/policy-group
+    uniqueIdentifier: TC_PMS_LinkPolicyGroupToMISPPartnerNegTC_07
+    description: Validate that the API returns an error when attempting to link a policy group to a MISP partner using an FTM token belonging to a partner instead of an admin
+    role: partneradmin
+    restMethod: post
+    inputTemplate: pms/MISPPartnerV3/LinkPolicyGroupToMISPPartner/LinkPolicyGroupToMISPPartner
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.link.policy.group.post",
+      "version": "1.0",
+      "requestTime": "$TIMESTAMP$",
+      "partnerId": "$ID:PartnerSelfRegistration_Ftm_provider_All_Valid_Smoke_sid_partnerId$",
+      "policyGroupId": "$ID:DefinePolicyGroup_MISP_PolicyGroup_All_Valid_Smoke_sid_id$"
+}'
+    output: '{
+       "errors": [
+          {
+             "errorCode": "PMS_PRT_255"
+          }
+     ]
+}'
+  Pms_LinkPolicyGroupToMISPPartnerNegTC_Using_Invalid_Version_Neg:
+    endPoint: /v1/partnermanager/{partnerId}/policy-group
+    uniqueIdentifier: TC_PMS_LinkPolicyGroupToMISPPartnerNegTC_08
+    description: Validate that the API returns an error when attempting to link a policy group to a MISP partner using an invalid API version
+    role: partneradmin
+    restMethod: post
+    inputTemplate: pms/MISPPartnerV3/LinkPolicyGroupToMISPPartner/LinkPolicyGroupToMISPPartner
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.link.policy.group.post",
+      "version": "invalid-version",
+      "requestTime": "$TIMESTAMP$",
+      "partnerId": "$ID:MISPPartnerRegistration_Without_PolicyGroup_Smoke_sid_partnerId$",
+      "policyGroupId": "$ID:DefinePolicyGroup_MISP_PolicyGroup_All_Valid_Smoke_sid_id$"
+}'
+    output: '{
+       "errors": [
+          {
+             "errorCode": "PMS_REQUEST_ERROR_003"
+          }
+     ]
+}'
+  Pms_LinkPolicyGroupToMISPPartnerNegTC_Using_Invalid_RequestTime_Neg:
+    endPoint: /v1/partnermanager/{partnerId}/policy-group
+    uniqueIdentifier: TC_PMS_LinkPolicyGroupToMISPPartnerNegTC_09
+    description: Validate that the API returns an error when attempting to link a policy group to a MISP partner using an invalid reques
+    role: partneradmin
+    restMethod: post
+    checkOnlyStatusCodeInResponse: true
+    inputTemplate: pms/MISPPartnerV3/LinkPolicyGroupToMISPPartner/LinkPolicyGroupToMISPPartner
+    outputTemplate: pms/responseCode
+    input: '{
+      "id": "mosip.pms.link.policy.group.post",
+      "version": "1.0",
+      "requestTime": "2025-13-99T25:61:61Z",
+      "partnerId": "$ID:MISPPartnerRegistration_Without_PolicyGroup_Smoke_sid_partnerId$",
+      "policyGroupId": "$ID:DefinePolicyGroup_MISP_PolicyGroup_All_Valid_Smoke_sid_id$"
+}'
+    output: '{
+      "responseCode": "400"
+}'
+  Pms_LinkPolicyGroupToMISPPartnerNegTC_AlreadyLinked_PartnerId_Neg:
+    endPoint: /v1/partnermanager/{partnerId}/policy-group
+    uniqueIdentifier: TC_PMS_LinkPolicyGroupToMISPPartnerNegTC_10
+    description: Validate that the API returns an error when attempting to link a policy group to a MISP partner that is already linked
+    role: partneradmin
+    restMethod: post
+    inputTemplate: pms/MISPPartnerV3/LinkPolicyGroupToMISPPartner/LinkPolicyGroupToMISPPartner
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.link.policy.group.post",
+      "version": "1.0",
+      "requestTime": "$TIMESTAMP$",
+      "partnerId": "$ID:MISPPartnerRegistration_Without_PolicyGroup_Smoke_sid_partnerId$",
+      "policyGroupId": "$ID:DefinePolicyGroup_MISP_PolicyGroup_All_Valid_Smoke_sid_id$"
+}'
+    output: '{
+       "errors": [
+          {
+             "errorCode": "PMS_PRT_049"
+          }
+     ]
+}'
+  Pms_LinkPolicyGroupToMISPPartnerNegTC_Without_requestId_Neg:
+    endPoint: /v1/partnermanager/{partnerId}/policy-group
+    uniqueIdentifier: TC_PMS_LinkPolicyGroupToMISPPartnerNegTC_11
+    description: Validate that the API returns an error when attempting to link a policy group to a MISP partner without providing a request ID
+    role: partneradmin
+    restMethod: post
+    inputTemplate: pms/MISPPartnerV3/LinkPolicyGroupToMISPPartner/LinkPolicyGroupToMISPPartner
+    outputTemplate: pms/error
+    input: '{
+      "version": "1.0",
+      "requestTime": "$TIMESTAMP$",
+      "partnerId": "$ID:MISPPartnerRegistration_Without_PolicyGroup_Smoke_sid_partnerId$",
+	  "policyGroupId": "$ID:DefinePolicyGroup_MISP_PolicyGroup_All_Valid_Smoke_sid_id$"
+}'
+    output: '{
+       "errors": [
+          {
+             "errorCode": "PMS_REQUEST_ERROR_002"
+          }
+     ]
+}'
+  Pms_LinkPolicyGroupToMISPPartnerNegTC_With_Empty_RequestId_Neg:
+    endPoint: /v1/partnermanager/{partnerId}/policy-group
+    uniqueIdentifier: TC_PMS_LinkPolicyGroupToMISPPartnerNegTC_12
+    description: Validate that the API returns an error when attempting to link a policy group to a MISP partner with an empty request ID
+    role: partneradmin
+    restMethod: post
+    inputTemplate: pms/MISPPartnerV3/LinkPolicyGroupToMISPPartner/LinkPolicyGroupToMISPPartner
+    outputTemplate: pms/error
+    input: '{
+      "id": "",
+      "version": "1.0",
+      "requestTime": "$TIMESTAMP$",
+      "partnerId": "$ID:MISPPartnerRegistration_Without_PolicyGroup_Smoke_sid_partnerId$",
+      "policyGroupId": "$ID:DefinePolicyGroup_MISP_PolicyGroup_All_Valid_Smoke_sid_id$"
+}'
+    output: '{
+       "errors": [
+          {
+             "errorCode": "PMS_REQUEST_ERROR_002"
+          }
+     ]
+}'
+  Pms_LinkPolicyGroupToMISPPartnerNegTC_With_NULL_RequestId_Neg:
+    endPoint: /v1/partnermanager/{partnerId}/policy-group
+    uniqueIdentifier: TC_PMS_LinkPolicyGroupToMISPPartnerNegTC_13
+    description: Validate that the API returns an error when attempting to link a policy group to a MISP partner with a null request ID
+    role: partneradmin
+    restMethod: post
+    inputTemplate: pms/MISPPartnerV3/LinkPolicyGroupToMISPPartner/LinkPolicyGroupToMISPPartner
+    outputTemplate: pms/error
+    input: '{
+      "id": "NULL",
+      "version": "1.0",
+      "requestTime": "$TIMESTAMP$",
+      "partnerId": "$ID:MISPPartnerRegistration_Without_PolicyGroup_Smoke_sid_partnerId$",
+      "policyGroupId": "$ID:DefinePolicyGroup_MISP_PolicyGroup_All_Valid_Smoke_sid_id$"
+}'
+    output: '{
+       "errors": [
+          {
+             "errorCode": "PMS_REQUEST_ERROR_002"
+          }
+     ]
+}'
+  Pms_LinkPolicyGroupToMISPPartnerNegTC_Without_Version_Field_Neg:
+    endPoint: /v1/partnermanager/{partnerId}/policy-group
+    uniqueIdentifier: TC_PMS_LinkPolicyGroupToMISPPartnerNegTC_14
+    description: Validate that the API returns an error when attempting to link a policy group to a MISP partner without providing the version field
+    role: partneradmin
+    restMethod: post
+    inputTemplate: pms/MISPPartnerV3/LinkPolicyGroupToMISPPartner/LinkPolicyGroupToMISPPartner
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.link.policy.group.post",
+      "requestTime": "$TIMESTAMP$",
+      "partnerId": "$ID:MISPPartnerRegistration_Without_PolicyGroup_Smoke_sid_partnerId$",
+      "policyGroupId": "$ID:DefinePolicyGroup_MISP_PolicyGroup_All_Valid_Smoke_sid_id$"
+}'
+    output: '{
+       "errors": [
+          {
+             "errorCode": "PMS_REQUEST_ERROR_003"
+          }
+     ]
+}'
+  Pms_LinkPolicyGroupToMISPPartnerNegTC_With_NULL_Version_Parameter_Neg:
+    endPoint: /v1/partnermanager/{partnerId}/policy-group
+    uniqueIdentifier: TC_PMS_LinkPolicyGroupToMISPPartnerNegTC_15
+    description: Validate that the API returns an error when attempting to link a policy group to a MISP partner with a null version parameter
+    role: partneradmin
+    restMethod: post
+    inputTemplate: pms/MISPPartnerV3/LinkPolicyGroupToMISPPartner/LinkPolicyGroupToMISPPartner
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.link.policy.group.post",
+      "version": "NULL",
+      "requestTime": "$TIMESTAMP$",
+      "partnerId": "$ID:MISPPartnerRegistration_Without_PolicyGroup_Smoke_sid_partnerId$",
+      "policyGroupId": "$ID:DefinePolicyGroup_MISP_PolicyGroup_All_Valid_Smoke_sid_id$"
+}'
+    output: '{
+       "errors": [
+          {
+             "errorCode": "PMS_REQUEST_ERROR_003"
+          }
+     ]
+}'
+  Pms_LinkPolicyGroupToMISPPartnerNegTC_With_Version_Value_1_Neg:
+    endPoint: /v1/partnermanager/{partnerId}/policy-group
+    uniqueIdentifier: TC_PMS_LinkPolicyGroupToMISPPartnerNegTC_16
+    description: Validate that the API returns an error when attempting to link a policy group to a MISP partner using version value 1
+    role: partneradmin
+    restMethod: post
+    inputTemplate: pms/MISPPartnerV3/LinkPolicyGroupToMISPPartner/LinkPolicyGroupToMISPPartner
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.link.policy.group.post",
+      "version": "1",
+      "requestTime": "$TIMESTAMP$",
+      "partnerId": "$ID:MISPPartnerRegistration_Without_PolicyGroup_Smoke_sid_partnerId$",
+      "policyGroupId": "$ID:DefinePolicyGroup_MISP_PolicyGroup_All_Valid_Smoke_sid_id$"
+}'
+    output: '{
+       "errors": [
+          {
+             "errorCode": "PMS_REQUEST_ERROR_003"
+          }
+     ]
+}'
+  Pms_LinkPolicyGroupToMISPPartnerNegTC_With_Version_Value_0_Neg:
+    endPoint: /v1/partnermanager/{partnerId}/policy-group
+    uniqueIdentifier: TC_PMS_LinkPolicyGroupToMISPPartnerNegTC_17
+    description: Validate that the API returns an error when attempting to link a policy group to a MISP partner using version value 0
+    role: partneradmin
+    restMethod: post
+    inputTemplate: pms/MISPPartnerV3/LinkPolicyGroupToMISPPartner/LinkPolicyGroupToMISPPartner
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.link.policy.group.post",
+      "version": "0",
+      "requestTime": "$TIMESTAMP$",
+      "partnerId": "$ID:MISPPartnerRegistration_Without_PolicyGroup_Smoke_sid_partnerId$",
+      "policyGroupId": "$ID:DefinePolicyGroup_MISP_PolicyGroup_All_Valid_Smoke_sid_id$"
+}'
+    output: '{
+       "errors": [
+          {
+             "errorCode": "PMS_REQUEST_ERROR_003"
+          }
+     ]
+}'
+  Pms_LinkPolicyGroupToMISPPartnerNegTC_With_Empty_RequestTime_Neg:
+    endPoint: /v1/partnermanager/{partnerId}/policy-group
+    uniqueIdentifier: TC_PMS_LinkPolicyGroupToMISPPartnerNegTC_18
+    description: Validate that the API returns an error when attempting to link a policy group to a MISP partner with an empty request time
+    role: partneradmin
+    restMethod: post
+    inputTemplate: pms/MISPPartnerV3/LinkPolicyGroupToMISPPartner/LinkPolicyGroupToMISPPartner
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.link.policy.group.post",
+      "version": "1.0",
+      "requestTime": "",
+      "partnerId": "$ID:MISPPartnerRegistration_Without_PolicyGroup_Smoke_sid_partnerId$",
+      "policyGroupId": "$ID:DefinePolicyGroup_MISP_PolicyGroup_All_Valid_Smoke_sid_id$"
+}'
+    output: '{
+       "errors": [
+          {
+             "errorCode": "PMS_REQUEST_ERROR_004"
+          }
+     ]
+}'
+  Pms_LinkPolicyGroupToMISPPartnerNegTC_Without_RequestTime_Neg:
+    endPoint: /v1/partnermanager/{partnerId}/policy-group
+    uniqueIdentifier: TC_PMS_LinkPolicyGroupToMISPPartnerNegTC_19
+    description: Validate that the API returns an error when attempting to link a policy group to a MISP partner without providing request time
+    role: partneradmin
+    restMethod: post
+    inputTemplate: pms/MISPPartnerV3/LinkPolicyGroupToMISPPartner/LinkPolicyGroupToMISPPartner
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.link.policy.group.post",
+      "version": "1.0",
+      "partnerId": "$ID:MISPPartnerRegistration_Without_PolicyGroup_Smoke_sid_partnerId$",
+      "policyGroupId": "$ID:DefinePolicyGroup_MISP_PolicyGroup_All_Valid_Smoke_sid_id$"
+}'
+    output: '{
+       "errors": [
+          {
+             "errorCode": "PMS_REQUEST_ERROR_004"
+          }
+     ]
+}'
+  Pms_LinkPolicyGroupToMISPPartnerNegTC_Without_Partneradmin_role_Neg:
+    endPoint: /v1/partnermanager/{partnerId}/policy-group
+    uniqueIdentifier: TC_PMS_LinkPolicyGroupToMISPPartnerNegTC_20
+    description: Validate that the API returns an error when attempting to link a policy group to a MISP partner without a partner admin role
+    role: partnerauth
+    restMethod: post
+    inputTemplate: pms/MISPPartnerV3/LinkPolicyGroupToMISPPartner/LinkPolicyGroupToMISPPartner
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.link.policy.group.post",
+      "version": "1.0",
+      "requestTime": "$TIMESTAMP$",
+      "partnerId": "$ID:MISPPartnerRegistration_Without_PolicyGroup_Smoke_sid_partnerId$",
+      "policyGroupId": "$ID:DefinePolicyGroup_MISP_PolicyGroup_All_Valid_Smoke_sid_id$"
+}'
+    output: '{
+       "errors": [
+          {
+             "errorCode": "KER-ATH-403"
+          }
+     ]
+}'
+  Pms_LinkPolicyGroupToMISPPartnerNegTC_Without_ObjectBody_Neg:
+    endPoint: /v1/partnermanager/pms-111557/policy-group
+    uniqueIdentifier: TC_PMS_LinkPolicyGroupToMISPPartnerNegTC_21
+    description:  Validate that the API returns an error when attempting to link a policy group to a MISP partner without providing the request body
+    role: partnerauth
+    restMethod: post
+    inputTemplate: pms/MISPPartnerV3/LinkPolicyGroupToMISPPartner/LinkPolicyGroupToMISPPartnerWithoutBody
+    outputTemplate: pms/error
+    input: '{
+}'
+    output: '{
+       "errors": [
+          {
+             "errorCode": "PMS_COR_001"
+          }
+     ]
+}'

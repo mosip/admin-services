@@ -1,0 +1,45 @@
+{{- if .Values.istio.enabled }}
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: {{ template "common.names.fullname" . }}
+  namespace: {{ .Release.Namespace }}
+  labels: {{- include "common.labels.standard" . | nindent 4 }}
+    {{- if .Values.commonLabels }}
+    {{- include "common.tplvalues.render" ( dict "value" .Values.commonLabels "context" $ ) | nindent 4 }}
+    {{- end }}
+  {{- if .Values.commonAnnotations }}
+  annotations: {{- include "common.tplvalues.render" ( dict "value" .Values.commonAnnotations "context" $ ) | nindent 4 }}
+  {{- end }}
+spec:
+  hosts:
+  - "*"
+  gateways:
+  {{- include "common.tplvalues.render" ( dict "value" .Values.istio.gateways "context" $ ) | nindent 4 }}
+  {{- /* istio.prefix (single value, before the merge) is still honoured and de-duplicated against istio.prefixes */}}
+  {{- $prefixes := default (list) .Values.istio.prefixes }}
+  {{- if and .Values.istio.prefix (not (has .Values.istio.prefix $prefixes)) }}
+  {{- $prefixes = append $prefixes .Values.istio.prefix }}
+  {{- end }}
+  http:
+  - match:
+    {{- range $prefixes }}
+      - uri:
+          prefix: {{ . }}
+    {{- end }}
+    route:
+    - destination:
+        host: {{ template "common.names.fullname" . }}
+        port:
+          number: {{ .Values.service.port }}
+    corsPolicy:
+    {{- include "common.tplvalues.render" ( dict "value" .Values.istio.corsPolicy "context" $ ) | nindent 6 }}
+
+    headers:
+      request:
+        set:
+          x-forwarded-proto: https
+      response:
+        set:
+          vary: Origin
+{{- end }}

@@ -1,0 +1,11 @@
+{
+    "response": {
+        "pageNo": "{{pageNo}}",
+        "data": [
+            {{#each data}}
+            {{json this}}
+            {{#unless @last}},{{/unless}}
+            {{/each}}
+        ]
+    }
+}

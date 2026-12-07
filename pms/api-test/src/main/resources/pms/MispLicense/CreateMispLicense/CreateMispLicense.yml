@@ -1,0 +1,53 @@
+CreateMispLicense:
+   Pms_CreateMispLicense_allValid_smoke_sid:
+      endPoint: /v1/partnermanager/misps
+      uniqueIdentifier: TC_PMS_CreateMispLicense_01
+      description: Validate that a MISP license is successfully created with a valid SID when all inputs are valid
+      role: partner
+      restMethod: post
+      inputTemplate: pms/MispLicense/CreateMispLicense/createMispLicense
+      outputTemplate: pms/MispLicense/CreateMispLicense/createMispLicenseResult
+      input: '{
+   "providerId": "MISP-AUTOMATION",
+   "requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+   "providerId": "MISP-AUTOMATION",
+   "licenseKeyStatus": "Active"
+}'
+   Pms_CreateMispLicense_MispLicense_allValid_smoke_sid:
+      endPoint: /v1/partnermanager/misps
+      uniqueIdentifier: TC_PMS_CreateMispLicense_02
+      description: Validate that a MISP license is successfully created with all required fields and a valid SID when the request is valid
+      role: partner
+      restMethod: post
+      inputTemplate: pms/MispLicense/CreateMispLicense/createMispLicense
+      outputTemplate: pms/MispLicense/CreateMispLicense/createMispLicenseResult
+      input: '{
+   "providerId": "MISP2-AUTOMATION",
+   "requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+   "providerId": "MISP2-AUTOMATION",
+   "licenseKeyStatus": "Active"
+}'
+   Pms_CreateMispLicense_InValid_ProviderId:
+      endPoint: /v1/partnermanager/misps
+      uniqueIdentifier: TC_PMS_CreateMispLicense_03
+      description: Validate that creating a MISP license fails when an invalid provider ID is provided
+      role: partner
+      restMethod: post
+      inputTemplate: pms/MispLicense/CreateMispLicense/createMispLicense
+      outputTemplate: pms/error
+      input: '{
+   "providerId": "asdfgsd",
+   "requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS_MSP_005"
+    }
+  ]
+}'
+   

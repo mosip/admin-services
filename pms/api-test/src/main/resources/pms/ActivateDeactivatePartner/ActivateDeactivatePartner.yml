@@ -1,0 +1,105 @@
+ActivateDeactivatePartner:
+   Pms_ActivateDeactivatePartner_deactivate_allValid_smoke:
+      endPoint: /v1/partnermanager/partners/{partnerId}
+      uniqueIdentifier: TC_PMS_ActivateDeactivatePartner_01
+      description: Validate that an active partner is successfully deactivated when a valid deactivate request is submitted
+      role: partner
+      checkErrorsOnlyInResponse: true
+      restMethod: patch
+      inputTemplate: pms/ActivateDeactivatePartner/activateDeactivatePartner
+      outputTemplate: pms/ActivateDeactivatePartner/activateDeactivatePartnerResult
+      input: '{
+   "partnerId": "$ID:PartnerSelfRegistration_credentialpartner_All_Valid_Smoke_sid_partnerId$",
+   "requesttime": "$TIMESTAMP$",
+   "status": "De-Active"
+}'
+      output: '{
+}'
+
+   Pms_ActivateDeactivatePartner_deactivate_MISP3:
+      endPoint: /v1/partnermanager/partners/{partnerId}
+      uniqueIdentifier: TC_PMS_ActivateDeactivatePartner_02
+      description: Validate that a MISP3 partner is successfully deactivated when a valid deactivate request is submitted
+      role: partner
+      checkErrorsOnlyInResponse: true
+      restMethod: patch
+      inputTemplate: pms/ActivateDeactivatePartner/activateDeactivatePartner
+      outputTemplate: pms/ActivateDeactivatePartner/activateDeactivatePartnerResult
+      input: '{
+   "partnerId": "$ID:PartnerSelfRegistration_MispLicense_Msip_Smoke_sid_partnerId$",
+   "requesttime": "$TIMESTAMP$",
+   "status": "De-Active"
+}'
+      output: '{
+}'
+
+   Pms_ActivateDeactivatePartner_deactivate_Tech-1233:
+      endPoint: /v1/partnermanager/partners/{partnerId}
+      uniqueIdentifier: TC_PMS_ActivateDeactivatePartner_03
+      description: Validate that the partner with ID Tech-1233 is successfully deactivated when a valid deactivate request is submitted
+      role: partner
+      checkErrorsOnlyInResponse: true
+      restMethod: patch
+      inputTemplate: pms/ActivateDeactivatePartner/activateDeactivatePartner
+      outputTemplate: pms/ActivateDeactivatePartner/activateDeactivatePartnerResult
+      input: '{
+   "partnerId": "$ID:PartnerSelfRegistration_All_for_Get_ApiKey_With_Deactive_Partner_sid_partnerId$",
+   "requesttime": "$TIMESTAMP$",
+   "status": "De-Active"
+}'
+      output: '{
+}'
+
+
+   Pms_ActivateDeactivatePartner_deactivate_Tech_321:
+      endPoint: /v1/partnermanager/partners/{partnerId}
+      uniqueIdentifier: TC_PMS_ActivateDeactivatePartner_04
+      description: Validate that the partner with ID Tech_321 is successfully deactivated when a valid deactivate request is submitted
+      role: partner
+      checkErrorsOnlyInResponse: true
+      restMethod: patch
+      inputTemplate: pms/ActivateDeactivatePartner/activateDeactivatePartner
+      outputTemplate: pms/ActivateDeactivatePartner/activateDeactivatePartnerResult
+      input: '{
+   "partnerId": "$ID:PartnerSelfRegistration_Deactive_Partner_sid_partnerId$",
+   "requesttime": "$TIMESTAMP$",
+   "status": "De-Active"
+}'
+      output: '{
+}'
+   Pms_ActivateDeactivatePartner_activate_allValid_smoke:
+      endPoint: /v1/partnermanager/partners/{partnerId}
+      uniqueIdentifier: TC_PMS_ActivateDeactivatePartner_05
+      description: Validate that an inactive partner is successfully activated when a valid activate request is submitted
+      role: partner
+      checkErrorsOnlyInResponse: true
+      restMethod: patch
+      inputTemplate: pms/ActivateDeactivatePartner/activateDeactivatePartner
+      outputTemplate: pms/ActivateDeactivatePartner/activateDeactivatePartnerResult
+      input: '{
+   "partnerId": "$ID:PartnerSelfRegistration_All_Valid_Smoke_sid_partnerId$",
+   "requesttime": "$TIMESTAMP$",
+   "status": "Active"
+}'
+      output: '{
+}'
+   Pms_ActivateDeactivatePartner_invalid_partnerId:
+      endPoint: /v1/partnermanager/partners/{partnerId}
+      uniqueIdentifier: TC_PMS_ActivateDeactivatePartner_06
+      description: Validate that partner activation or deactivation fails when an invalid partner ID is provided
+      role: partner
+      restMethod: patch
+      inputTemplate: pms/ActivateDeactivatePartner/activateDeactivatePartner
+      outputTemplate: pms/error
+      input: '{
+   "partnerId": "asdfgrwg",
+   "requesttime": "$TIMESTAMP$",
+   "status": "De-Active"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS_PMP_005"
+    }
+  ]
+}'

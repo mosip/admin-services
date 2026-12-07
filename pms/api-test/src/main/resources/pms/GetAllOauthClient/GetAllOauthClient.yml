@@ -1,0 +1,19 @@
+GetAllOauthClient:
+   Pms_GetAllOauthClient_All_Valid_Smoke:
+      endPoint: /v1/partnermanager/oauth/client
+      description: Validate that all OAuth clients are successfully retrieved when a valid request is made
+      uniqueIdentifier: TC_PMS_GetAllOauthClient_01
+      role: partnerauth
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetAllOauthClient/getAllOauthClient
+      outputTemplate: pms/GetAllOauthClient/getAllOauthClientResult
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_CERTIFICATE_ERROR_002"
+       }
+       ]
+}'

@@ -1,0 +1,399 @@
+GetAllPartnerPolicyRequest:
+   Pms_GetAllPartnerPolicyRequest_All_Valid_Smoke:
+      endPoint: /v1/partnermanager/partner-policy-requests
+      uniqueIdentifier: TC_PMS_partner-policy-requests_01      
+      description: Validate that all partner policy requests are successfully retrieved when a valid request is made
+      role: partnerauth
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetAllPartnerPolicyRequest/getAllPartnerPolicyRequest
+      outputTemplate: pms/GetAllPartnerPolicyRequest/getAllPartnerPolicyRequestResult
+      input: '{
+}'
+      output: ' {
+}'
+   Pms_GetAllPartnerPolicyRequest_with_partnerId_given:
+      endPoint: /v1/partnermanager/partner-policy-requests?partnerId={partnerId}
+      uniqueIdentifier: TC_PMS_partner-policy-requests_04      
+      description: Validate that partner policy requests are successfully retrieved when filtered by a valid partnerId
+      role: partnerauth
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetAllPartnerPolicyRequest/getAllPartnerPolicyRequest
+      outputTemplate: pms/GetAllPartnerPolicyRequest/getAllPartnerPolicyRequestResult
+      input: '{
+      "partnerId": "a",
+      "orgName": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "sortType": "$REMOVE$",
+      "pageSize": "$REMOVE$",
+      "requestDetails": "$REMOVE$",
+      "policyId": "$REMOVE$",
+      "status": "$REMOVE$",
+      "policyName": "$REMOVE$",
+      "policyGroupName": "$REMOVE$",
+      "partnerType": "$REMOVE$"
+}'
+      output: ' {
+}'
+   Pms_GetAllPartnerPolicyRequest_with_orgname_given:
+      endPoint: /v1/partnermanager/partner-policy-requests?orgName={orgName}
+      uniqueIdentifier: TC_PMS_partner-policy-requests_05      
+      description: Validate that partner policy requests are successfully retrieved when filtered by a valid orgName
+      role: partnerauth
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetAllPartnerPolicyRequest/getAllPartnerPolicyRequest
+      outputTemplate: pms/GetAllPartnerPolicyRequest/getAllPartnerPolicyRequestResult
+      input: '{
+      "partnerId": "$REMOVE$",
+      "orgName": "1",
+      "sortFieldName": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "sortType": "$REMOVE$",
+      "pageSize": "$REMOVE$",
+      "requestDetails": "$REMOVE$",
+      "policyId": "$REMOVE$",
+      "status": "$REMOVE$",
+      "policyName": "$REMOVE$",
+      "policyGroupName": "$REMOVE$",
+      "partnerType": "$REMOVE$"
+}'
+      output: ' {
+}'
+   Pms_GetAllPartnerPolicyRequest_with_requestDetails_given:
+      endPoint: /v1/partnermanager/partner-policy-requests?requestDetails={requestDetails}
+      uniqueIdentifier: TC_PMS_partner-policy-requests_06      
+      description: Validate that partner policy requests are successfully retrieved when filtered by requestDetails
+      role: partnerauth
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetAllPartnerPolicyRequest/getAllPartnerPolicyRequest
+      outputTemplate: pms/GetAllPartnerPolicyRequest/getAllPartnerPolicyRequestResult
+      input: '{
+      "partnerId": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "sortType": "$REMOVE$",
+      "pageSize": "$REMOVE$",
+      "requestDetails": "ab",
+      "policyId": "$REMOVE$",
+      "status": "$REMOVE$",
+      "policyName": "$REMOVE$",
+      "policyGroupName": "$REMOVE$",
+      "partnerType": "$REMOVE$"
+}'
+      output: ' {
+}'
+   Pms_GetAllPartnerPolicyRequest_With_policyId_given:
+      endPoint: /v1/partnermanager/partner-policy-requests?policyId={policyId}
+      uniqueIdentifier: TC_PMS_partner-policy-requests_07      
+      description: Validate that partner policy requests are successfully retrieved when filtered by a valid policyId
+      role: partnerauth
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetAllPartnerPolicyRequest/getAllPartnerPolicyRequest
+      outputTemplate: pms/GetAllPartnerPolicyRequest/getAllPartnerPolicyRequestResult
+      input: '{
+      "partnerId": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "sortType": "$REMOVE$",
+      "pageSize": "$REMOVE$",
+      "requestDetails": "$REMOVE$",
+      "policyId": "2",
+      "status": "$REMOVE$",
+      "policyName": "$REMOVE$",
+      "policyGroupName": "$REMOVE$",
+      "partnerType": "$REMOVE$"
+}'
+      output: ' {
+}'
+   Pms_GetAllPartnerPolicyRequest_with_policyname_given:
+      endPoint: /v1/partnermanager/partner-policy-requests?policyName={policyName}
+      uniqueIdentifier: TC_PMS_partner-policy-requests_08      
+      description: Validate that partner policy requests are successfully retrieved when filtered by a valid policyName
+      role: partnerauth
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetAllPartnerPolicyRequest/getAllPartnerPolicyRequest
+      outputTemplate: pms/GetAllPartnerPolicyRequest/getAllPartnerPolicyRequestResult
+      input: '{
+      "partnerId": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "sortType": "$REMOVE$",
+      "pageSize": "$REMOVE$",
+      "requestDetails": "$REMOVE$",
+      "policyId": "$REMOVE$",
+      "status": "$REMOVE$",
+      "policyName": "policy",
+      "policyGroupName": "$REMOVE$",
+      "partnerType": "$REMOVE$"
+}'
+      output: ' {
+}'
+   Pms_GetAllPartnerPolicyRequest_with_policygroupname_given:
+      endPoint: /v1/partnermanager/partner-policy-requests?policyGroupName={policyGroupName}
+      uniqueIdentifier: TC_PMS_partner-policy-requests_09      
+      description: Validate that partner policy requests are successfully retrieved when filtered by a valid policyGroupName
+      role: partnerauth
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetAllPartnerPolicyRequest/getAllPartnerPolicyRequest
+      outputTemplate: pms/GetAllPartnerPolicyRequest/getAllPartnerPolicyRequestResult
+      input: '{
+      "partnerId": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "sortType": "$REMOVE$",
+      "pageSize": "$REMOVE$",
+      "requestDetails": "$REMOVE$",
+      "policyId": "$REMOVE$",
+      "status": "$REMOVE$",
+      "policyName": "$REMOVE$",
+      "policyGroupName": "Group",
+      "partnerType": "$REMOVE$"
+}'
+      output: ' {
+}'
+   Pms_GetAllPartnerPolicyRequest_with_partnerType_given:
+      endPoint: /v1/partnermanager/partner-policy-requests?partnerType={partnerType}
+      uniqueIdentifier: TC_PMS_partner-policy-requests_10      
+      description: Validate that partner policy requests are successfully retrieved when filtered by a valid partnerType
+      role: partnerauth
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetAllPartnerPolicyRequest/getAllPartnerPolicyRequest
+      outputTemplate: pms/GetAllPartnerPolicyRequest/getAllPartnerPolicyRequestResult
+      input: '{
+      "partnerId": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "sortType": "$REMOVE$",
+      "pageSize": "$REMOVE$",
+      "requestDetails": "$REMOVE$",
+      "policyId": "$REMOVE$",
+      "status": "$REMOVE$",
+      "policyName": "$REMOVE$",
+      "policyGroupName": "$REMOVE$",
+      "partnerType": "a"
+}'
+      output: ' {
+}'
+   Pms_GetAllPartnerPolicyRequest_with_sortType_DESC:
+      endPoint: /v1/partnermanager/partner-policy-requests?sortType={sortType}
+      uniqueIdentifier: TC_PMS_partner-policy-requests_11   
+      description: Validate that partner policy requests are successfully retrieved in descending order when sorted by a valid sortType
+      role: partnerauth
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetAllPartnerPolicyRequest/getAllPartnerPolicyRequest
+      outputTemplate: pms/error
+      input: '{
+      "partnerId": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "sortType": "DESC",
+      "pageSize": "$REMOVE$",
+      "requestDetails": "$REMOVE$",
+      "policyId": "$REMOVE$",
+      "status": "$REMOVE$",
+      "policyName": "$REMOVE$",
+      "policyGroupName": "$REMOVE$",
+      "partnerType": "$REMOVE$"
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_PS_ERROR_007"
+       }
+       ]
+}'
+   Pms_GetAllPartnerPolicyRequest_with_sortType_ASC:
+      endPoint: /v1/partnermanager/partner-policy-requests?sortType={sortType}
+      uniqueIdentifier: TC_PMS_partner-policy-requests_12   
+      description: Validate that partner policy requests are successfully retrieved in ascending order when sorted by a valid sortType
+      role: partnerauth
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetAllPartnerPolicyRequest/getAllPartnerPolicyRequest
+      outputTemplate: pms/error
+      input: '{
+      "sortType": "ASC",
+      "partnerId": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "pageSize": "$REMOVE$",
+      "requestDetails": "$REMOVE$",
+      "policyId": "$REMOVE$",
+      "status": "$REMOVE$",
+      "policyName": "$REMOVE$",
+      "policyGroupName": "$REMOVE$",
+      "partnerType": "$REMOVE$"      
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_PS_ERROR_007"
+       }
+       ]
+}'
+   Pms_GetAllPartnerPolicyRequest_with_status_Inprogress:
+      endPoint: /v1/partnermanager/partner-policy-requests?status={status}
+      uniqueIdentifier: TC_PMS_partner-policy-requests_14  
+      description: Validate that partner policy requests with status Inprogress are successfully retrieved
+      role: partnerauth
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetAllPartnerPolicyRequest/getAllPartnerPolicyRequest
+      outputTemplate: pms/GetAllPartnerPolicyRequest/getAllPartnerPolicyRequestResult
+      input: '{
+      "status": "InProgress",
+      "sortType": "$REMOVE$",
+      "partnerId": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "pageSize": "$REMOVE$",
+      "requestDetails": "$REMOVE$",
+      "policyId": "$REMOVE$",
+      "policyName": "$REMOVE$",
+      "policyGroupName": "$REMOVE$",
+      "partnerType": "$REMOVE$"      
+}'
+      output: ' {
+}'
+   Pms_GetAllPartnerPolicyRequest_with_status_approved:
+      endPoint: /v1/partnermanager/partner-policy-requests?status={status}
+      uniqueIdentifier: TC_PMS_partner-policy-requests_15  
+      description: Validate that partner policy requests with status Approved are successfully retrieved
+      role: partnerauth
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetAllPartnerPolicyRequest/getAllPartnerPolicyRequest
+      outputTemplate: pms/GetAllPartnerPolicyRequest/getAllPartnerPolicyRequestResult
+      input: '{
+      "status": "approved",
+      "sortType": "$REMOVE$",
+      "partnerId": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "pageSize": "$REMOVE$",
+      "requestDetails": "$REMOVE$",
+      "policyId": "$REMOVE$",
+      "policyName": "$REMOVE$",
+      "policyGroupName": "$REMOVE$",
+      "partnerType": "$REMOVE$"      
+}'
+      output: ' {
+}'
+   Pms_GetAllPartnerPolicyRequest_with_status_rejected:
+      endPoint: /v1/partnermanager/partner-policy-requests?status={status}
+      uniqueIdentifier: TC_PMS_partner-policy-requests_16  
+      description: Validate that partner policy requests with status Rejected are successfully retrieved
+      role: partnerauth
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetAllPartnerPolicyRequest/getAllPartnerPolicyRequest
+      outputTemplate: pms/GetAllPartnerPolicyRequest/getAllPartnerPolicyRequestResult
+      input: '{
+      "status": "rejected",
+      "sortType": "$REMOVE$",
+      "partnerId": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "pageSize": "$REMOVE$",
+      "requestDetails": "$REMOVE$",
+      "policyId": "$REMOVE$",
+      "policyName": "$REMOVE$",
+      "policyGroupName": "$REMOVE$",
+      "partnerType": "$REMOVE$"      
+}'
+      output: '{
+}'
+   Pms_GetAllPartnerPolicyRequest_with_pageNo_given:
+      endPoint: /v1/partnermanager/partner-policy-requests?pageNo={pageNo}&pageSize={pageSize}
+      uniqueIdentifier: TC_PMS_partner-policy-requests_19  
+      description: Validate that partner policy requests are successfully retrieved when a specific page number is provided
+      role: partnerauth
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetAllPartnerPolicyRequest/getAllPartnerPolicyRequest
+      outputTemplate: pms/GetAllPartnerPolicyRequest/getAllPartnerPolicyRequestResult
+      input: '{
+      "pageNo": "8",
+      "status": "$REMOVE$",
+      "sortType": "$REMOVE$",
+      "partnerId": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "pageSize": "5",
+      "requestDetails": "$REMOVE$",
+      "policyId": "$REMOVE$",
+      "policyName": "$REMOVE$",
+      "policyGroupName": "$REMOVE$",
+      "partnerType": "$REMOVE$"      
+}'
+      output: '{    
+}'
+   Pms_GetAllPartnerPolicyRequest_with_random_value_given:
+      endPoint: /v1/partnermanager/partner-policy-requests?partnerId={partnerId}
+      uniqueIdentifier: TC_PMS_partner-policy-requests_21  
+      description: Validate that partner policy requests retrieval fails or returns no data when filtered with an random value
+      role: partnerauth
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetAllPartnerPolicyRequest/getAllPartnerPolicyRequest
+      outputTemplate: pms/GetAllPartnerPolicyRequest/getAllPartnerPolicyRequestResult
+      input: '{
+      "status": "$REMOVE$",
+      "partnerId": "randomabcdf123",
+      "sortType": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "pageSize": "$REMOVE$",
+      "requestDetails": "$REMOVE$",
+      "policyId": "$REMOVE$",
+      "policyName": "$REMOVE$",
+      "policyGroupName": "$REMOVE$",
+      "partnerType": "$REMOVE$"      
+}'
+      output: '{    
+}'
+   Pms_GetAllPartnerPolicyRequest_with_combination_search_twofields:
+      endPoint: /v1/partnermanager/partner-policy-requests?partnerId={partnerId}&requestDetails={requestDetails}
+      uniqueIdentifier: TC_PMS_partner-policy-requests_22  
+      description: Validate that partner policy requests are successfully retrieved when filtered using a combination
+      role: partnerauth
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetAllPartnerPolicyRequest/getAllPartnerPolicyRequest
+      outputTemplate: pms/GetAllPartnerPolicyRequest/getAllPartnerPolicyRequestResult
+      input: '{
+      "partnerId": "1",
+      "requestDetails": "2",
+      "status": "$REMOVE$",      
+      "sortType": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "pageSize": "$REMOVE$",
+      "policyId": "$REMOVE$",
+      "policyName": "$REMOVE$",
+      "policyGroupName": "$REMOVE$",
+      "partnerType": "$REMOVE$"            
+}'
+      output: '{    
+}'

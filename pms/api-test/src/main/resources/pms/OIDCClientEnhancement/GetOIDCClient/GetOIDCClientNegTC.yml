@@ -1,0 +1,356 @@
+GetOIDCClientV2NegTC:
+  Pms_GetOIDCClientV2NegTC_With_Invalid_Access_Token_Neg:
+    endPoint: /v1/partnermanager/oidc-clients
+    uniqueIdentifier: TC_PMS_GetOIDCClientV2NegTC_01
+    description: Validate that retrieving OIDC client details fails when an invalid access token is used
+    role: invalidtoken
+    restMethod: get
+    inputTemplate: pms/OIDCClientEnhancement/GetOIDCClient/GetOIDCClientInput
+    outputTemplate: pms/error
+    input: '{
+}'
+    output: '{
+      "errors": [
+        {
+           "errorCode": "KER-ATH-401"
+        }
+    ]
+}'
+  Pms_GetOIDCClientV2NegTC_With_Different_Partner's_Access_Token_Neg:
+    endPoint: /v1/partnermanager/oidc-clients
+    uniqueIdentifier: TC_PMS_GetOIDCClientV2NegTC_02
+    description: Validate that retrieving OIDC client details fails when an access token from a different partner is used
+    role: partnerdevice
+    restMethod: get
+    inputTemplate: pms/OIDCClientEnhancement/GetOIDCClient/GetOIDCClientInput
+    outputTemplate: pms/error
+    input: '{
+}'
+    output: '{
+      "errors": [
+        {
+           "errorCode": "KER-ATH-403"
+        }
+    ]
+}'
+  Pms_GetOIDCClientV2NegTC_With_Invalid_ClientName_Neg:
+    endPoint: /v1/partnermanager/oidc-clients
+    uniqueIdentifier: TC_PMS_GetOIDCClientV2NegTC_03
+    description: Validate that retrieving OIDC client details fails when an invalid client name is provided
+    role: partnerauth
+    restMethod: get
+    inputTemplate: pms/OIDCClientEnhancement/GetOIDCClient/GetOIDCClient
+    outputTemplate: pms/error
+    input: '{
+    "clientName": "/%invalidClientName%",
+    "orgName": "$REMOVE$",
+    "pageNo": "$REMOVE$",
+    "pageSize": "$REMOVE$",
+    "partnerId": "$REMOVE$",
+    "policyGroupName": "$REMOVE$",
+    "policyName": "$REMOVE$",
+    "sortFieldName": "$REMOVE$",
+    "sortType": "$REMOVE$",
+    "status": "$REMOVE$"
+}'
+    output: '{
+      "errors": [
+        {
+           "errorCode": "PMS_REQUEST_ERROR_007"
+        }
+    ]
+}'
+  Pms_GetOIDCClientV2NegTC_With_Invalid_orgName_Neg:
+    endPoint: /v1/partnermanager/oidc-clients
+    uniqueIdentifier: TC_PMS_GetOIDCClientV2NegTC_04
+    description: Validate that retrieving OIDC client details fails when an invalid organization name is provided
+    role: partnerauth
+    restMethod: get
+    inputTemplate: pms/OIDCClientEnhancement/GetOIDCClient/GetOIDCClient
+    outputTemplate: pms/error
+    input: '{
+    "clientName": "$REMOVE$",
+    "orgName": "/%invalidOrgName%",
+    "pageNo": "$REMOVE$",
+    "pageSize": "$REMOVE$",
+    "partnerId": "$REMOVE$",
+    "policyGroupName": "$REMOVE$",
+    "policyName": "$REMOVE$",
+    "sortFieldName": "$REMOVE$",
+    "sortType": "$REMOVE$",
+    "status": "$REMOVE$"
+}'
+    output: '{
+      "errors": [
+        {
+           "errorCode": "PMS_REQUEST_ERROR_007"
+        }
+    ]
+}'
+  Pms_GetOIDCClientV2NegTC_With_Invalid_PageNo_Neg:
+    endPoint: /v1/partnermanager/oidc-clients
+    uniqueIdentifier: TC_PMS_GetOIDCClientV2NegTC_05
+    description: Validate that retrieving OIDC client details fails when an invalid page number is provided
+    role: partnerauth
+    restMethod: get
+    inputTemplate: pms/OIDCClientEnhancement/GetOIDCClient/GetOIDCClient
+    outputTemplate: pms/error
+    input: '{
+    "clientName": "$REMOVE$",
+    "orgName": "$REMOVE$",
+    "pageNo": "abc",
+    "pageSize": "$REMOVE$",
+    "partnerId": "$REMOVE$",
+    "policyGroupName": "$REMOVE$",
+    "policyName": "$REMOVE$",
+    "sortFieldName": "$REMOVE$",
+    "sortType": "$REMOVE$",
+    "status": "$REMOVE$"
+}'
+    output: '{
+      "errors": [
+        {
+           "errorCode": "PMS_PRT_360"
+        }
+    ]
+}'
+  Pms_GetOIDCClientV2NegTC_With_Invalid_PageSize_Neg:
+    endPoint: /v1/partnermanager/oidc-clients
+    uniqueIdentifier: TC_PMS_GetOIDCClientV2NegTC_06
+    description: Validate that retrieving OIDC client details fails when an invalid page size is provided
+    role: partnerauth
+    restMethod: get
+    checkOnlyStatusCodeInResponse: true
+    inputTemplate: pms/OIDCClientEnhancement/GetOIDCClient/GetOIDCClient
+    outputTemplate: pms/responseCode
+    input: '{
+    "clientName": "$REMOVE$",
+    "orgName": "$REMOVE$",
+    "pageNo": "$REMOVE$",
+    "pageSize": "%abc/",
+    "partnerId": "$REMOVE$",
+    "policyGroupName": "$REMOVE$",
+    "policyName": "$REMOVE$",
+    "sortFieldName": "$REMOVE$",
+    "sortType": "$REMOVE$",
+    "status": "$REMOVE$"
+}'
+    output: '{
+    "responseCode": "400"
+}'
+  Pms_GetOIDCClientV2NegTC_With_Invalid_PartnerId_Neg:
+    endPoint: /v1/partnermanager/oidc-clients
+    uniqueIdentifier: TC_PMS_GetOIDCClientV2NegTC_07
+    description: Validate that retrieving OIDC client details fails when an invalid Partner ID is provided
+    role: partnerauth
+    restMethod: get
+    inputTemplate: pms/OIDCClientEnhancement/GetOIDCClient/GetOIDCClient
+    outputTemplate: pms/error
+    input: '{
+    "clientName": "$REMOVE$",
+    "orgName": "$REMOVE$",
+    "pageNo": "$REMOVE$",
+    "pageSize": "$REMOVE$",
+    "partnerId": "%/invalidPartnerId<>",
+    "policyGroupName": "$REMOVE$",
+    "policyName": "$REMOVE$",
+    "sortFieldName": "$REMOVE$",
+    "sortType": "$REMOVE$",
+    "status": "$REMOVE$"
+}'
+    output: '{
+      "errors": [
+        {
+           "errorCode": "PMS_REQUEST_ERROR_007"
+        }
+    ]
+}'
+  Pms_GetOIDCClientV2NegTC_With_Invalid_PolicyGroupName_Neg:
+    endPoint: /v1/partnermanager/oidc-clients
+    uniqueIdentifier: TC_PMS_GetOIDCClientV2NegTC_08
+    description: Validate that retrieving OIDC client details fails when an invalid policy group name is provided
+    role: partnerauth
+    restMethod: get
+    inputTemplate: pms/OIDCClientEnhancement/GetOIDCClient/GetOIDCClient
+    outputTemplate: pms/error
+    input: '{
+    "clientName": "$REMOVE$",
+    "orgName": "$REMOVE$",
+    "pageNo": "$REMOVE$",
+    "pageSize": "$REMOVE$",
+    "partnerId": "$REMOVE$",
+    "policyGroupName": "%/invalidPolicyGroupName{}",
+    "policyName": "$REMOVE$",
+    "sortFieldName": "$REMOVE$",
+    "sortType": "$REMOVE$",
+    "status": "$REMOVE$"
+}'
+    output: '{
+      "errors": [
+        {
+           "errorCode": "PMS_REQUEST_ERROR_007"
+        }
+    ]
+}'
+  Pms_GetOIDCClientV2NegTC_With_Invalid_PolicyName_Neg:
+    endPoint: /v1/partnermanager/oidc-clients
+    uniqueIdentifier: TC_PMS_GetOIDCClientV2NegTC_09
+    description: Validate that retrieving OIDC client details fails when an invalid policy name is provided
+    role: partnerauth
+    restMethod: get
+    inputTemplate: pms/OIDCClientEnhancement/GetOIDCClient/GetOIDCClient
+    outputTemplate: pms/error
+    input: '{
+    "clientName": "$REMOVE$",
+    "orgName": "$REMOVE$",
+    "pageNo": "$REMOVE$",
+    "pageSize": "$REMOVE$",
+    "partnerId": "$REMOVE$",
+    "policyGroupName": "$REMOVE$",
+    "policyName": "/%invalidPolicyName[]",
+    "sortFieldName": "$REMOVE$",
+    "sortType": "$REMOVE$",
+    "status": "$REMOVE$"
+}'
+    output: '{
+      "errors": [
+        {
+           "errorCode": "PMS_REQUEST_ERROR_007"
+        }
+    ]
+}'
+  Pms_GetOIDCClientV2NegTC_With_Invalid_SortFieldName_Neg:
+    endPoint: /v1/partnermanager/oidc-clients
+    uniqueIdentifier: TC_PMS_GetOIDCClientV2NegTC_10
+    description: Validate that retrieving OIDC client details fails when an invalid sort field name is provided
+    role: partnerauth
+    restMethod: get
+    inputTemplate: pms/OIDCClientEnhancement/GetOIDCClient/GetOIDCClient
+    outputTemplate: pms/error
+    input: '{
+    "clientName": "$REMOVE$",
+    "orgName": "$REMOVE$",
+    "pageNo": "$REMOVE$",
+    "pageSize": "$REMOVE$",
+    "partnerId": "$REMOVE$",
+    "policyGroupName": "$REMOVE$",
+    "policyName": "$REMOVE$",
+    "sortFieldName": "/%invalidSortFieldName*",
+    "sortType": "$REMOVE$",
+    "status": "$REMOVE$"
+}'
+    output: '{
+      "errors": [
+        {
+           "errorCode": "PMS_REQUEST_ERROR_007"
+        }
+    ]
+}'
+  Pms_GetOIDCClientV2NegTC_With_Valid_SortType_And_Without_SortFieldName_Neg:
+    endPoint: /v1/partnermanager/oidc-clients
+    uniqueIdentifier: TC_PMS_GetOIDCClientV2NegTC_11
+    description: Validate that retrieving OIDC client details fails when a valid sort type is provided but the sort field name is missing
+    role: partnerauth
+    restMethod: get
+    inputTemplate: pms/OIDCClientEnhancement/GetOIDCClient/GetOIDCClient
+    outputTemplate: pms/error
+    input: '{
+    "clientName": "$REMOVE$",
+    "orgName": "$REMOVE$",
+    "pageNo": "$REMOVE$",
+    "pageSize": "$REMOVE$",
+    "partnerId": "$REMOVE$",
+    "policyGroupName": "$REMOVE$",
+    "policyName": "$REMOVE$",
+    "sortFieldName": "$REMOVE$",
+    "sortType": "asc",
+    "status": "$REMOVE$"
+}'
+    output: '{
+      "errors": [
+        {
+           "errorCode": "PMS_PS_ERROR_007"
+        }
+    ]
+}'
+  Pms_GetOIDCClientV2NegTC_With_Invalid_SortType_Neg:
+    endPoint: /v1/partnermanager/oidc-clients
+    uniqueIdentifier: TC_PMS_GetOIDCClientV2NegTC_12
+    description: Validate that retrieving OIDC client details fails when an invalid sort type is provided
+    role: partnerauth
+    restMethod: get
+    inputTemplate: pms/OIDCClientEnhancement/GetOIDCClient/GetOIDCClient
+    outputTemplate: pms/error
+    input: '{
+    "clientName": "$REMOVE$",
+    "orgName": "$REMOVE$",
+    "pageNo": "$REMOVE$",
+    "pageSize": "$REMOVE$",
+    "partnerId": "$REMOVE$",
+    "policyGroupName": "$REMOVE$",
+    "policyName": "$REMOVE$",
+    "sortFieldName": "partnerId",
+    "sortType": "%123invalid/",
+    "status": "$REMOVE$"
+}'
+    output: '{
+      "errors": [
+        {
+           "errorCode": "PMS_REQUEST_ERROR_007"
+        }
+    ]
+}'
+  Pms_GetOIDCClientV2NegTC_With_Invalid_Status_Neg:
+    endPoint: /v1/partnermanager/oidc-clients
+    uniqueIdentifier: TC_PMS_GetOIDCClientV2NegTC_13
+    description: Validate that retrieving OIDC client details fails when an invalid status is provided
+    role: partnerauth
+    restMethod: get
+    inputTemplate: pms/OIDCClientEnhancement/GetOIDCClient/GetOIDCClient
+    outputTemplate: pms/error
+    input: '{
+    "clientName": "$REMOVE$",
+    "orgName": "$REMOVE$",
+    "pageNo": "$REMOVE$",
+    "pageSize": "$REMOVE$",
+    "partnerId": "$REMOVE$",
+    "policyGroupName": "$REMOVE$",
+    "policyName": "$REMOVE$",
+    "sortFieldName": "$REMOVE$",
+    "sortType": "$REMOVE$",
+    "status": "%invalid/"
+}'
+    output: '{
+      "errors": [
+        {
+           "errorCode": "PMS_REQUEST_ERROR_007"
+        }
+    ]
+}'
+  Pms_GetOIDCClientV2NegTC_With_PageNo_Without_PageSize_Neg:
+    endPoint: /v1/partnermanager/oidc-clients
+    uniqueIdentifier: TC_PMS_GetOIDCClientV2NegTC_14
+    description: Validate that retrieving OIDC client details fails when a page number is provided without specifying the page size
+    role: partnerauth
+    restMethod: get
+    inputTemplate: pms/OIDCClientEnhancement/GetOIDCClient/GetOIDCClient
+    outputTemplate: pms/error
+    input: '{
+    "clientName": "$REMOVE$",
+    "orgName": "$REMOVE$",
+    "pageNo": "0",
+    "pageSize": "$REMOVE$",
+    "partnerId": "$REMOVE$",
+    "policyGroupName": "$REMOVE$",
+    "policyName": "$REMOVE$",
+    "sortFieldName": "$REMOVE$",
+    "sortType": "$REMOVE$",
+    "status": "$REMOVE$"
+}'
+    output: '{
+      "errors": [
+        {
+           "errorCode": "PMS_PS_ERROR_006"
+        }
+    ]
+}'

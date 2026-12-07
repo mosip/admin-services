@@ -1,0 +1,162 @@
+DeviceDetailsFilter:
+   Pms_DeviceDetailsFilter_Valid_Smoke:
+      endPoint: /v1/partnermanager/devicedetail/filtervalues
+      uniqueIdentifier: TC_PMS_DeviceDetailsFilter_01
+      description: Validate that device details are successfully filtered using valid criteria
+      role: partner
+      checkErrorsOnlyInResponse: true
+      additionalDependencies: TC_PMS_createServiceToSaveDeviceDetail_01
+      restMethod: post
+      inputTemplate: pms/FilterAPIs/DeviceDetailsFilter/deviceDetailsFilter
+      outputTemplate: pms/FilterAPIs/DeviceDetailsFilter/deviceDetailsFilterResult
+      input: '{
+  "filters": [{
+        "columnName": "id",
+        "type": "unique",
+        "text": "device-id-123"
+      }],
+   "purpose": "REGISTRATION",
+  "requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+}'
+
+   Pms_DeviceDetailsFilter_To_MapSBI:
+      endPoint: /v1/partnermanager/devicedetail/filtervalues
+      uniqueIdentifier: TC_PMS_DeviceDetailsFilter_02
+      description: Validate that device details are correctly filtered for mapping to a Secure Biometric Interface
+      role: partner
+      checkErrorsOnlyInResponse: true
+      restMethod: post
+      inputTemplate: pms/FilterAPIs/DeviceDetailsFilter/deviceDetailsFilter
+      outputTemplate: pms/FilterAPIs/DeviceDetailsFilter/deviceDetailsFilterResult
+      input: '{
+  "filters": [{
+        "columnName": "id",
+        "type": "unique",
+        "text": "device-id-321"
+      }],
+   "purpose": "REGISTRATION",
+  "requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+}'
+   Pms_DeviceDetailsFilter_all_Valid_Smoke:
+      endPoint: /v1/partnermanager/devicedetail/filtervalues
+      uniqueIdentifier: TC_PMS_DeviceDetailsFilter_03
+      description: Validate that all device details are successfully filtered with valid inputs
+      role: partner
+      checkErrorsOnlyInResponse: true
+      additionalDependencies: TC_PMS_createServiceToSaveDeviceDetail_01
+      restMethod: post
+      inputTemplate: pms/FilterAPIs/DeviceDetailsFilter/deviceDetailsFilter
+      outputTemplate: pms/FilterAPIs/DeviceDetailsFilter/deviceDetailsFilterResult
+      input: '{
+  "filters": [{
+    "columnName": "id",
+    "type": "all",
+    "text": "device-id-123"
+  }],
+   "purpose": "REGISTRATION",
+  "requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+        "fieldID": "id",
+        "fieldCode": "device-id-123"
+}'
+   Pms_DeviceDetailsFilter_Invalid_EmptyFilterType:
+      endPoint: /v1/partnermanager/devicedetail/filtervalues
+      uniqueIdentifier: TC_PMS_DeviceDetailsFilter_04
+      description: Validate that device detail filtering fails when the filterType is empty
+      role: partner
+      restMethod: post
+      inputTemplate: pms/FilterAPIs/DeviceDetailsFilter/deviceDetailsFilter
+      outputTemplate: pms/error
+      input: '{
+	"filters": [{
+		"columnName": "id",
+		"type": "",
+		"text": "device-id-123"
+	}],
+	"purpose": "REGISTRATION",
+	"requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS-MSD-322"
+    }
+  ]
+}'
+   Pms_DeviceDetailsFilter_Invalid_EmptyFilterColumn:
+      endPoint: /v1/partnermanager/devicedetail/filtervalues
+      uniqueIdentifier: TC_PMS_DeviceDetailsFilter_05
+      description: Validate that device detail filtering fails when the filterColumn is empty
+      role: partner
+      restMethod: post
+      inputTemplate: pms/FilterAPIs/DeviceDetailsFilter/deviceDetailsFilter
+      outputTemplate: pms/error
+      input: '{
+	"filters": [{
+		"columnName": "",
+		"type": "all",
+		"text": "device-id-123"
+	}],
+	"purpose": "REGISTRATION",
+	"requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS_COR_001"
+    }
+  ]
+}'
+   Pms_DeviceDetailsFilter_Invalid_Column_doesnt_exist:
+      endPoint: /v1/partnermanager/devicedetail/filtervalues
+      uniqueIdentifier: TC_PMS_DeviceDetailsFilter_06
+      description: Validate that device detail filtering fails when the specified filter column does not exist
+      role: partner
+      restMethod: post
+      inputTemplate: pms/FilterAPIs/DeviceDetailsFilter/deviceDetailsFilter
+      outputTemplate: pms/error
+      input: '{
+	"filters": [{
+		"columnName": "asff",
+		"type": "all",
+		"text": "device-id-123"
+	}],
+	"purpose": "REGISTRATION",
+	"requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS-MSD-317"
+    }
+  ]
+}'
+   Pms_DeviceDetailsFilter_Invalid_type_doesnt_exist:
+      endPoint: /v1/partnermanager/devicedetail/filtervalues
+      uniqueIdentifier: TC_PMS_DeviceDetailsFilter_07
+      description: Validate that device detail filtering fails when the specified filter type does not exist
+      role: partner
+      restMethod: post
+      inputTemplate: pms/FilterAPIs/DeviceDetailsFilter/deviceDetailsFilter
+      outputTemplate: pms/error
+      input: '{
+	"filters": [{
+		"columnName": "id",
+		"type": "asdf",
+		"text": "device-id-123"
+	}],
+	"purpose": "REGISTRATION",
+	"requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS-MSD-324"
+    }
+  ]
+}'

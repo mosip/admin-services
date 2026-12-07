@@ -1,0 +1,663 @@
+createSearchPolicy:
+   Pms_SearchPolicy_AllValid_Smoke:
+      endPoint: /v1/policymanager/policies/search
+      uniqueIdentifier: TC_PMS_createSearchPartner_01
+      description: Validate that policies can be searched and retrieved successfully for all valid inputs
+      role: partner
+      checkErrorsOnlyInResponse: true
+      restMethod: post
+      inputTemplate: pms/policy/Search/searchPolicy
+      outputTemplate: pms/policy/Search/searchPolicyResult
+      input: '{
+  "policyType": "DataShare",
+  "pageFetch": "$REMOVE$",
+  "pageStart": "0",
+  "requesttime": "$TIMESTAMP$",
+  "version": "v1"
+}'
+      output: '{
+      "data": [
+     {
+        "policyType": "DataShare",
+        "schema": "$IGNORE$"
+      }
+    ]
+}'
+   Pms_SearchPolicy_Only_FilterCriteria_Smoke:
+      endPoint: /v1/policymanager/policies/search
+      uniqueIdentifier: TC_PMS_createSearchPartner_03
+      description: Validate that policies can be searched successfully using only filter criteria
+      role: partner
+      checkErrorsOnlyInResponse: true
+      restMethod: post
+      inputTemplate: pms/policy/Search/searchPolicy
+      outputTemplate: pms/policy/Search/searchPolicyResult
+      input: '{
+      "filters": [
+      {
+        "columnName": "name",
+        "type": "contains",
+        "value": "Data Share2"
+      }
+    ],
+  "policyType": "DataShare",
+  "pageFetch": "$REMOVE$",
+  "pageStart": "0",
+  "requesttime": "$TIMESTAMP$",
+  "version": "v1"
+}'
+      output: '{
+}'
+   Pms_SearchPolicy_Only_SortaCriteria_Smoke:
+      endPoint: /v1/policymanager/policies/search
+      uniqueIdentifier: TC_PMS_createSearchPartner_04
+      description: Validate that policies can be searched successfully using only sorting
+      role: partner
+      checkErrorsOnlyInResponse: true
+      restMethod: post
+      inputTemplate: pms/policy/Search/searchPolicy
+      outputTemplate: pms/policy/Search/searchPolicyResult
+      input: '{
+    "sort": [
+      {
+        "sortField": "name",
+        "sortType": "desc"
+      }
+    ],
+  "policyType": "DataShare",
+  "pageFetch": "$REMOVE$",
+  "pageStart": "0",
+  "requesttime": "$TIMESTAMP$",
+  "version": "v1"
+}'
+      output: '{
+      "data": [
+     {
+        "policyType": "DataShare",
+        "schema": "$IGNORE$"
+      }
+    ]
+}'
+   Pms_SearchPolicy_Only_PaginationCriteria_Smoke:
+      endPoint: /v1/policymanager/policies/search
+      uniqueIdentifier: TC_PMS_createSearchPartner_05
+      description: Validate that policies can be searched successfully using only pagination
+      role: partner
+      checkErrorsOnlyInResponse: true
+      restMethod: post
+      inputTemplate: pms/policy/Search/searchPolicy
+      outputTemplate: pms/policy/Search/searchPolicyResult
+      input: '{
+  "policyType": "DataShare",
+  "pageFetch": "10",
+  "pageStart": "0",
+  "requesttime": "$TIMESTAMP$",
+  "version": "v1"
+}'
+      output: '{
+      "data": [
+     {
+        "policyType": "DataShare",
+        "schema": "$IGNORE$"
+      }
+    ]
+}'
+   Pms_SearchPolicy_type_contains_Smoke_asc:
+      endPoint: /v1/policymanager/policies/search
+      uniqueIdentifier: TC_PMS_createSearchPartner_06
+      description: Validate that policies can be searched successfully when the type contains a given value sorted in ascending order
+      role: partner
+      restMethod: post
+      inputTemplate: pms/policy/Search/searchPolicy
+      outputTemplate: pms/policy/Search/searchPolicyResult
+      input: '{
+    "filters": [
+      {
+        "columnName": "name",
+        "type": "contains",
+        "value": "data share"
+      }
+    ],
+    "sort": [
+      {
+        "sortField": "name",
+        "sortType": "desc"
+      }
+    ],
+  "policyType": "DataShare",
+  "pageFetch": "5",
+  "pageStart": "0",
+  "requesttime": "$TIMESTAMP$",
+  "version": "v1"
+}'
+      output: '{
+   "data": [
+     {
+        "version": "1.0",
+        "policyType": "DataShare",
+        "schema": "$IGNORE$"
+      }
+    ]
+}'
+   Pms_SearchPolicy_type_contains_Smoke_desc:
+      endPoint: /v1/policymanager/policies/search
+      uniqueIdentifier: TC_PMS_createSearchPartner_07
+      description: Validate that policies can be searched successfully when the type contains a given value sorted in descending order
+      role: partner
+      restMethod: post
+      inputTemplate: pms/policy/Search/searchPolicy
+      outputTemplate: pms/policy/Search/searchPolicyResult
+      input: '{
+    "filters": [
+      {
+        "columnName": "name",
+        "type": "contains",
+        "value": "data share"
+      }
+    ],
+    "sort": [
+      {
+        "sortField": "name",
+        "sortType": "desc"
+      }
+    ],
+  "policyType": "DataShare",
+  "pageFetch": "5",
+  "pageStart": "0",
+  "requesttime": "$TIMESTAMP$",
+  "version": "v1"
+}'
+      output: '{
+   "data": [
+     {
+        "version": "1.0",
+        "policyType": "DataShare",
+        "schema": "$IGNORE$"
+      }
+    ]
+}'
+   Pms_SearchPolicy_type_equals_Smoke_desc:
+      endPoint: /v1/policymanager/policies/search
+      uniqueIdentifier: TC_PMS_createSearchPartner_08
+      description: Validate that policies can be searched successfully when the type equals a given value sorted in descending order
+      role: partner
+      restMethod: post
+      inputTemplate: pms/policy/Search/searchPolicy
+      outputTemplate: pms/policy/Search/searchPolicyResult
+      input: '{
+    "filters": [
+      {
+        "columnName": "name",
+        "type": "equals",
+        "value": "$RUNCONTEXT$mosip data share policy"
+      }
+    ],
+    "sort": [
+      {
+        "sortField": "name",
+        "sortType": "desc"
+      }
+    ],
+  "policyType": "DataShare",
+  "pageFetch": "5",
+  "pageStart": "0",
+  "requesttime": "$TIMESTAMP$",
+  "version": "v1"
+}'
+      output: '{
+   "data": [
+     {
+        "policyType": "DataShare",
+        "schema": "$IGNORE$"
+      }
+    ]
+}'
+   Pms_SearchPolicy_type_equals_Smoke_asc:
+      endPoint: /v1/policymanager/policies/search
+      uniqueIdentifier: TC_PMS_createSearchPartner_09
+      description: Validate that policies can be searched successfully when the type equals a given value sorted in ascending order  
+      role: partner
+      restMethod: post
+      inputTemplate: pms/policy/Search/searchPolicy
+      outputTemplate: pms/policy/Search/searchPolicyResult
+      input: '{
+    "filters": [
+      {
+        "columnName": "name",
+        "type": "equals",
+        "value": "$RUNCONTEXT$mosip data share policy"
+      }
+    ],
+    "sort": [
+      {
+        "sortField": "name",
+        "sortType": "asc"
+      }
+    ],
+  "policyType": "DataShare",
+  "pageFetch": "5",
+  "pageStart": "0",
+  "requesttime": "$TIMESTAMP$",
+  "version": "v1"
+}'
+      output: '{
+   "data": [
+     {
+        "policyType": "DataShare",
+        "schema": "$IGNORE$"
+      }
+    ]
+}'
+   Pms_SearchPolicy_type_startswith_Smoke_asc:
+      endPoint: /v1/policymanager/policies/search
+      uniqueIdentifier: TC_PMS_createSearchPartner_10
+      description: Validate that policies can be searched successfully when the type starts with a given value sorted in ascending order
+      role: partner
+      restMethod: post
+      inputTemplate: pms/policy/Search/searchPolicy
+      outputTemplate: pms/policy/Search/searchPolicyResult
+      input: '{
+    "filters": [
+      {
+        "columnName": "name",
+        "type": "startswith",
+        "value": "mosip"
+      }
+    ],
+    "sort": [
+      {
+        "sortField": "name",
+        "sortType": "asc"
+      }
+    ],
+  "policyType": "DataShare",
+  "pageFetch": "5",
+  "pageStart": "0",
+  "requesttime": "$TIMESTAMP$",
+  "version": "v1"
+}'
+      output: '{
+   "data": [
+     {
+        "policyType": "DataShare",
+        "schema": "$IGNORE$"
+      }
+    ]
+}'
+   Pms_SearchPolicy_type_startswith_Smoke_desc:
+      endPoint: /v1/policymanager/policies/search
+      uniqueIdentifier: TC_PMS_createSearchPartner_11
+      description: Validate that policies can be searched successfully when the type starts with a given value sorted in descending order
+      role: partner
+      restMethod: post
+      inputTemplate: pms/policy/Search/searchPolicy
+      outputTemplate: pms/policy/Search/searchPolicyResult
+      input: '{
+    "filters": [
+      {
+        "columnName": "name",
+        "type": "startswith",
+        "value": "mosip"
+      }
+    ],
+    "sort": [
+      {
+        "sortField": "name",
+        "sortType": "desc"
+      }
+    ],
+  "policyType": "DataShare",
+  "pageFetch": "5",
+  "pageStart": "0",
+  "requesttime": "$TIMESTAMP$",
+  "version": "v1"
+}'
+      output: '{
+   "data": [
+     {
+        "version": "1.0",
+        "policyType": "DataShare",
+        "schema": "$IGNORE$"
+      }
+    ]
+}'
+   Pms_SearchPolicy_with_invalid_value_contains:
+      endPoint: /v1/policymanager/policies/search
+      uniqueIdentifier: TC_PMS_createSearchPartner_12
+      description: Validate that searching policies returns fails when an invalid value is used with the contains filter
+      role: partner
+      checkErrorsOnlyInResponse: true
+      checkErrorsOnlyInResponse: true
+      restMethod: post
+      inputTemplate: pms/policy/Search/searchPolicy
+      outputTemplate: pms/policy/Search/searchPolicyResult
+      input: '{
+    "filters": [
+      {
+        "columnName": "name",
+        "type": "contains",
+        "value": ")()()****$$$$$$$$$$)))"
+      }
+    ],
+    "sort": [
+      {
+        "sortField": "name",
+        "sortType": "desc"
+      }
+    ],
+  "policyType": "DataShare",
+  "pageFetch": "5",
+  "pageStart": "0",
+  "requesttime": "$TIMESTAMP$",
+  "version": "v1"
+}'
+      output: '{
+}'
+   Pms_SearchPolicy_with_invalid_value_equals:
+      endPoint: /v1/policymanager/policies/search
+      uniqueIdentifier: TC_PMS_createSearchPartner_13
+      description: Validate that searching policies returns fails when an invalid value is used with the equals filter
+      role: partner
+      checkErrorsOnlyInResponse: true
+      restMethod: post
+      inputTemplate: pms/policy/Search/searchPolicy
+      outputTemplate: pms/policy/Search/searchPolicyResult
+      input: '{
+    "filters": [
+      {
+        "columnName": "name",
+        "type": "equals",
+        "value": "Da@@3344"
+      }
+    ],
+    "sort": [
+      {
+        "sortField": "name",
+        "sortType": "desc"
+      }
+    ],
+  "policyType": "DataShare",
+  "pageFetch": "5",
+  "pageStart": "0",
+  "requesttime": "$TIMESTAMP$",
+  "version": "v1"
+}'
+      output: '{
+}'
+   Pms_SearchPolicy_with_invalid_value_startswith:
+      endPoint: /v1/policymanager/policies/search
+      uniqueIdentifier: TC_PMS_createSearchPartner_14
+      description: Validate that searching policies returns fails when an invalid value is used with the starts with filter
+      role: partner
+      checkErrorsOnlyInResponse: true
+      restMethod: post
+      inputTemplate: pms/policy/Search/searchPolicy
+      outputTemplate: pms/policy/Search/searchPolicyResult
+      input: '{
+    "filters": [
+      {
+        "columnName": "name",
+        "type": "startswith",
+        "value": "Da@@3344"
+      }
+    ],
+    "sort": [
+      {
+        "sortField": "name",
+        "sortType": "desc"
+      }
+    ],
+  "policyType": "DataShare",
+  "pageFetch": "5",
+  "pageStart": "0",
+  "requesttime": "$TIMESTAMP$",
+  "version": "v1"
+}'
+      output: '{
+}'
+   Pms_SearchPolicy_with_invalid_columnName:
+      endPoint: /v1/policymanager/policies/search
+      uniqueIdentifier: TC_PMS_createSearchPartner_15
+      description: Validate that searching policies fails when an invalid column name is provided
+      role: partner
+      restMethod: post
+      inputTemplate: pms/policy/Search/searchPolicy
+      outputTemplate: pms/error
+      input: '{
+    "filters": [
+      {
+        "columnName": "n@@@@@343e",
+        "type": "startswith",
+        "value": "Data Share2"
+      }
+    ],
+    "sort": [
+      {
+        "sortField": "name",
+        "sortType": "desc"
+      }
+    ],
+  "policyType": "DataShare",
+  "pageFetch": "5",
+  "pageStart": "0",
+  "requesttime": "$TIMESTAMP$",
+  "version": "v1"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS-MSD-310"
+    }
+  ]
+}'
+   Pms_SearchPolicy_with_missing_columnName:
+      endPoint: /v1/policymanager/policies/search
+      uniqueIdentifier: TC_PMS_createSearchPartner_16
+      description: Validate that searching policies fails when the column name is missing
+      role: partner
+      restMethod: post
+      inputTemplate: pms/policy/Search/searchPolicy
+      outputTemplate: pms/error
+      input: '{
+    "filters": [
+      {
+        "columnName": "$REMOVE$",
+        "type": "startswith",
+        "value": "mosip"
+      }
+    ],
+    "sort": [
+      {
+        "sortField": "name",
+        "sortType": "desc"
+      }
+    ],
+  "policyType": "DataShare",
+  "pageFetch": "5",
+  "pageStart": "0",
+  "requesttime": "$TIMESTAMP$",
+  "version": "v1"
+}'
+      output: '{
+      
+      "errors": [
+    {
+      "errorCode": "PMS_COR_003"
+    }
+  ]
+}'
+   Pms_SearchPolicy_with_missing_type:
+      endPoint: /v1/policymanager/policies/search
+      uniqueIdentifier: TC_PMS_createSearchPartner_17
+      description: Validate that searching policies fails when the type filter is missing
+      role: partner
+      restMethod: post
+      inputTemplate: pms/policy/Search/searchPolicy
+      outputTemplate: pms/error
+      input: '{
+    "filters": [
+      {
+        "columnName": "name",
+        "type": "$REMOVE$",
+        "value": "Data Share2"
+      }
+    ],
+    "sort": [
+      {
+        "sortField": "name",
+        "sortType": "desc"
+      }
+    ],
+  "policyType": "DataShare",
+  "pageFetch": "5",
+  "pageStart": "0",
+  "requesttime": "$TIMESTAMP$",
+  "version": "v1"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS-MSD-312"
+    }
+  ]
+}'
+   Pms_SearchPolicy_with_invalid_sort_type:
+      endPoint: /v1/policymanager/policies/search
+      uniqueIdentifier: TC_PMS_createSearchPartner_18
+      description: Validate that searching policies fails when an invalid sort type is provided
+      role: partner
+      restMethod: post
+      inputTemplate: pms/policy/Search/searchPolicy
+      outputTemplate: pms/error
+      input: '{
+    "filters": [
+      {
+        "columnName": "name",
+        "type": "startswith",
+        "value": "Data Share2"
+      }
+    ],
+    "sort": [
+      {
+        "sortField": "name",
+        "sortType": "dc"
+      }
+    ],
+  "policyType": "DataShare",
+  "pageFetch": "5",
+  "pageStart": "0",
+  "requesttime": "$TIMESTAMP$",
+  "version": "v1"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS-MSD-358"
+    }
+  ]
+}'
+   Pms_SearchPolicy_with_missing_sort_type:
+      endPoint: /v1/policymanager/policies/search
+      uniqueIdentifier: TC_PMS_createSearchPartner_19
+      description: Validate that searching policies fails when the sort type is missing
+      role: partner
+      restMethod: post
+      inputTemplate: pms/policy/Search/searchPolicy
+      outputTemplate: pms/error
+      input: '{
+    "filters": [
+      {
+        "columnName": "name",
+        "type": "startswith",
+        "value": "mosip"
+      }
+    ],
+    "sort": [
+      {
+        "sortField": "name",
+        "sortType": "$REMOVE$"
+      }
+    ],
+  "policyType": "DataShare",
+  "pageFetch": "5",
+  "pageStart": "0",
+  "requesttime": "$TIMESTAMP$",
+  "version": "v1"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS-MSD-314"
+    }
+  ]
+}'
+   Pms_SearchPolicy_with_invalid_sort_field:
+      endPoint: /v1/policymanager/policies/search
+      uniqueIdentifier: TC_PMS_createSearchPartner_20
+      description: Validate that searching policies fails when an invalid sort field is provided
+      role: partner
+      restMethod: post
+      inputTemplate: pms/policy/Search/searchPolicy
+      outputTemplate: pms/error
+      input: '{
+    "filters": [
+      {
+        "columnName": "name",
+        "type": "startswith",
+        "value": "mosip"
+      }
+    ],
+    "sort": [
+      {
+        "sortField": "n@@@@3334$$$e",
+        "sortType": "desc"
+      }
+    ],
+  "policyType": "DataShare",
+  "pageFetch": "5",
+  "pageStart": "0",
+  "requesttime": "$TIMESTAMP$",
+  "version": "v1"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS-MSD-357"
+    }
+  ]
+}'
+   Pms_SearchPolicy_with_missing_sort_field:
+      endPoint: /v1/policymanager/policies/search
+      uniqueIdentifier: TC_PMS_createSearchPartner_21
+      description: Validate that searching policies fails when the sort field is missing
+      role: partner
+      restMethod: post
+      inputTemplate: pms/policy/Search/searchPolicy
+      outputTemplate: pms/error
+      input: '{
+    "filters": [
+      {
+        "columnName": "name",
+        "type": "startswith",
+        "value": "Data Share2"
+      }
+    ],
+    "sort": [
+      {
+        "sortField": "$REMOVE$",
+        "sortType": "desc"
+      }
+    ],
+  "policyType": "DataShare",
+  "pageFetch": "5",
+  "pageStart": "0",
+  "requesttime": "$TIMESTAMP$",
+  "version": "v1"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS-MSD-314"
+    }
+  ]
+}'

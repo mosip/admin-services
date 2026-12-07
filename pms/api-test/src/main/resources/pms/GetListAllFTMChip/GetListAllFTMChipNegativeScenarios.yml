@@ -1,0 +1,127 @@
+GetListAllFTMChipNegativeScenarios:
+   Pms_GetListAllFTMChip_Without_Authentication_Neg:
+      endPoint: /v1/partnermanager/ftpchipdetail
+      uniqueIdentifier: TC_PMS_GetListAllFTMChipNegativeScenarios_01
+      description: Validate that FTM chip list retrieval fails when no authentication is provided
+      role: invalidtoken
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetListAllFTMChip/GetListAllFTMChip
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "KER-ATH-401"
+       }
+       ]
+}'
+   Pms_GetListAllFTMChip_Invalid_Token_Neg:
+      endPoint: /v1/partnermanager/ftpchipdetail
+      uniqueIdentifier: TC_PMS_GetListAllFTMChipNegativeScenarios_02
+      description: Validate that FTM chip list retrieval fails when an invalid token is used
+      role: invalidtoken
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetListAllFTMChip/GetListAllFTMChip
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "KER-ATH-401"
+       }
+       ]
+}'
+   Pms_GetListAllFTMChip_WhenNo_FTM_Chips_AddedNeg:
+      endPoint: /v1/partnermanager/ftpchipdetail
+      uniqueIdentifier: TC_PMS_GetListAllFTMChipNegativeScenarios_03
+      description: Validate that the FTM chip list is empty when no FTM chips are added
+      checkErrorsOnlyInResponse: true
+      role: partnerftm
+      restMethod: get
+      inputTemplate: pms/GetListAllFTMChip/GetListAllFTMChip
+      outputTemplate: pms/GetListAllFTMChip/GetListAllFTMChipResultNegative
+      input: '{
+}'
+      output: '{
+      
+}'
+   Pms_GetListAllFTMChip_With_Auth_Partner_Authentication_Neg:
+      endPoint: /v1/partnermanager/ftpchipdetail
+      uniqueIdentifier: TC_PMS_GetListAllFTMChipNegativeScenarios_04
+      description: Validate that FTM chip list retrieval fails when accessed using an authenticated partner token that is not authorized
+      role: partnerauth
+      restMethod: get
+      inputTemplate: pms/GetListAllFTMChip/GetListAllFTMChip
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "KER-ATH-403"
+       }
+       ]
+}'
+   Pms_GetListAllFTMChip_With_Device_Partner_Authentication_Neg:
+      endPoint: /v1/partnermanager/ftpchipdetail
+      uniqueIdentifier: TC_PMS_GetListAllFTMChipNegativeScenarios_05
+      description: Validate that FTM chip list retrieval fails when accessed using a device partner authentication token
+      role: partnerdevice
+      restMethod: get
+      inputTemplate: pms/GetListAllFTMChip/GetListAllFTMChip
+      outputTemplate: pms/error
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "KER-ATH-403"
+       }
+       ]
+}'
+   Pms_GetListAllFTMChip_With_InValid_ExpiryPeriod_With_SpecialCharacters_Neg:
+      endPoint: /v1/partnermanager/ftpchipdetail?expiryPeriod=@@@*%%
+      uniqueIdentifier: TC_PMS_GetListAllFTMChipNegativeScenarios_06
+      description: Validate that FTM chip list retrieval fails when special characters expiryPeriod is provided
+      role: partnerftm
+      restMethod: get
+      checkOnlyStatusCodeInResponse: true
+      inputTemplate: pms/GetListAllFTMChip/GetListAllFTMChip
+      outputTemplate: pms/responseCode
+      input: '{
+}'
+      output: ' {
+      "responseCode": "400"
+}'
+   Pms_GetListAllFTMChip_With_InValid_ExpiryPeriod_More_Than_30_Neg:
+      endPoint: /v1/partnermanager/ftpchipdetail?expiryPeriod=1128
+      uniqueIdentifier: TC_PMS_GetListAllFTMChipNegativeScenarios_07
+      description: Validate that FTM chip list retrieval fails when more than 30 value is provided in expiryPeriod
+      role: partnerftm
+      restMethod: get
+      checkOnlyStatusCodeInResponse: true
+      inputTemplate: pms/GetListAllFTMChip/GetListAllFTMChip
+      outputTemplate: pms/responseCode
+      input: '{
+}'
+      output: ' {
+      "responseCode": "400"
+}'
+   Pms_GetListAllFTMChip_With_InValid_ExpiryPeriod_With_Only_Characters_Neg:
+      endPoint: /v1/partnermanager/ftpchipdetail?expiryPeriod=abc
+      uniqueIdentifier: TC_PMS_GetListAllFTMChipNegativeScenarios_08
+      description: Validate that FTM chip list retrieval fails when only character value is provided in expiryPeriod
+      role: partnerftm
+      restMethod: get
+      checkOnlyStatusCodeInResponse: true
+      inputTemplate: pms/GetListAllFTMChip/GetListAllFTMChip
+      outputTemplate: pms/responseCode
+      input: '{
+}'
+      output: ' {
+      "responseCode": "400"
+}'

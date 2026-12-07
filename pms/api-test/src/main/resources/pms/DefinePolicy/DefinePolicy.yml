@@ -1,0 +1,1181 @@
+definePolicy:
+   Pms_DefinePolicy_All_Valid_Smoke_pms_sid:
+      endPoint: /v1/policymanager/policies
+      description: Validate that a policy is successfully created when all inputs are valid
+      role: partneradmin
+      uniqueIdentifier: TC_PMS_definePolicy_01
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/DefinePolicy/definePolicyResult
+      input: '{
+      "desc": "$RUNCONTEXT$desc mosip policy 19234",
+      "name": "$RUNCONTEXT$mosip policy 19234",
+      "attributeName": "fullName",
+      "authTokenType": "policy",
+      "policyGroupName": "$ID:DefinePolicyGroup_All_Valid_Smoke_pms_sid_name$",
+      "policyType": "Auth",
+      "version": "1.0",
+      "requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "policyGroupName": "$ID:DefinePolicyGroup_All_Valid_Smoke_pms_sid_name$",
+    "name": "$RUNCONTEXT$mosip policy 19234",
+    "desc": "$RUNCONTEXT$desc mosip policy 19234",
+    "is_Active": false
+}'
+
+   Pms_DefinePolicy_All_Valid_Smoke_For_Get_ApiKey_with_deactivated_sid:
+      endPoint: /v1/policymanager/policies
+      role: partneradmin
+      description: Validate that a policy is successfully created and can be used to get an API key even when associated SBIs are deactivated
+      uniqueIdentifier: TC_PMS_definePolicy_02
+      restMethod: post
+      checkErrorsOnlyInResponse: true
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/policy/DefinePolicy/definePolicyResult
+      input: '{
+      "desc": "$RUNCONTEXT$desc mosip policy",
+      "name": "$RUNCONTEXT$mosip policy",
+      "authSubType": "FINGER",
+      "authType": "bio",
+      "mandatory": true,
+      "attributeName": "string",
+      "authTokenType": "partner",
+      "policyGroupName": "$ID:DefinePolicyGroup_All_Valid_Smoke_pms_sid_name$",
+      "policyType": "Auth",
+      "version": "1.0",
+      "requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "policyGroupName": "$ID:DefinePolicyGroup_All_Valid_Smoke_pms_sid_name$",
+    "name": "$RUNCONTEXT$mosip policy",
+    "desc": "$RUNCONTEXT$desc mosip policy",
+    "is_Active": false
+}' 
+
+   Pms_DefinePolicy_All_Valid_For_Test_AuthTypeToken_Null_Neg:
+      endPoint: /v1/policymanager/policies
+      role: partneradmin
+      description: Validate that policy creation fails when the AuthTypeToken value is null
+      uniqueIdentifier: TC_PMS_definePolicy_03
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/error
+      input: '{
+      "desc": "desc mosip policy group AuthTypeToken",
+      "name": "mosip policy AuthTypeToken Neg",
+      "authSubType": "FINGER",
+      "authType": "bio",
+      "mandatory": true,
+      "attributeName": "string",
+      "authTokenType": "null",
+      "policyGroupName": "$ID:DefinePolicyGroup_ForNeg_Valid_Smoke_pms_sid_name$",
+      "policyType": "Auth",
+      "version": "1.0",
+      "requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "errors": [
+    {
+            "errorCode": "PMS_PV_005"
+        }
+  ]
+}'
+
+   Pms_DefinePolicy_All_Valid_For_Test_AuthTypeToken_Policy_Neg:
+      endPoint: /v1/policymanager/policies
+      role: partneradmin
+      description: Validate that a policy is successfully created with AuthTypeToken configured
+      uniqueIdentifier: TC_PMS_definePolicy_04
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/error
+      input: '{
+      "desc": "desc mosip policy group AuthTypeToken",
+      "name": "mosip policy AuthTypeToken Neg",
+      "authSubType": "FINGER",
+      "authType": "bio",
+      "mandatory": true,
+      "attributeName": "string",
+      "authTokenType": "Policy",
+      "policyGroupName": "$ID:DefinePolicyGroup_ForNeg_Valid_Smoke_pms_sid_name$",
+      "policyType": "Auth",
+      "version": "1.0",
+      "requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "errors": [
+    {
+            "errorCode": "PMS_PV_005"
+        }
+  ]
+}'
+
+   Pms_DefinePolicy_All_Valid_For_Test_AuthTypeToken_Invalid_Neg:
+      endPoint: /v1/policymanager/policies
+      role: partneradmin
+      description: Validate that policy creation fails when an invalid AuthTypeToken is provided
+      uniqueIdentifier: TC_PMS_definePolicy_05
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/error
+      input: '{
+      "desc": "desc mosip policy group AuthTypeToken",
+      "name": "mosip policy AuthTypeToken neg",
+      "authSubType": "FINGER",
+      "authType": "bio",
+      "mandatory": true,
+      "attributeName": "string",
+      "authTokenType": "kjh54",
+      "policyGroupName": "$ID:DefinePolicyGroup_ForNeg_Valid_Smoke_pms_sid_name$",
+      "policyType": "Auth",
+      "version": "1.0",
+      "requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+   "errors": [
+    {
+            "errorCode": "PMS_PV_005"
+        }
+  ]
+}'
+
+   Pms_DefinePolicy_All_Valid_For_Test_AuthTypeToken_Blank_Neg:
+      endPoint: /v1/policymanager/policies
+      role: partneradmin
+      description: Validate that policy creation fails when the AuthTypeToken is left blank
+      uniqueIdentifier: TC_PMS_definePolicy_06
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/error
+      input: '{
+      "desc": "desc mosip policy group AuthTypeToken",
+      "name": "mosip policy AuthTypeToken Neg",
+      "authSubType": "FINGER",
+      "authType": "bio",
+      "mandatory": true,
+      "attributeName": "string",
+      "authTokenType": "",
+      "policyGroupName": "$ID:DefinePolicyGroup_ForNeg_Valid_Smoke_pms_sid_name$",
+      "policyType": "Auth",
+      "version": "1.0",
+      "requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+   "errors": [
+    {
+            "errorCode": "PMS_PV_005"
+        }
+  ]
+}'
+   Pms_DefinePolicy_without_AuthTypeToken_Neg:
+      endPoint: /v1/policymanager/policies
+      role: partneradmin
+      description: Validate that policy creation fails when the AuthTypeToken is not provided
+      uniqueIdentifier: TC_PMS_definePolicy_07
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/error
+      input: '{
+      "desc": "desc mosip policy group AuthTypeToken",
+      "name": "mosip policy AuthTypeToken Neg",
+      "authSubType": "FINGER",
+      "authType": "bio",
+      "mandatory": true,
+      "attributeName": "string",
+      "authTokenType": "$IGNORE$",
+      "policyGroupName": "$ID:DefinePolicyGroup_ForNeg_Valid_Smoke_pms_sid_name$",
+      "policyType": "Auth",
+      "version": "1.0",
+      "requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+   "errors": [
+    {
+            "errorCode": "PMS_PV_005"
+        }
+  ]
+}'
+
+   Pms_DefinePolicy_All_Valid_For_Test_AuthTypeToken_Space_Neg:
+      endPoint: /v1/policymanager/policies
+      role: partneradmin
+      description: Validate that policy creation fails when the AuthTypeToken contains only spaces
+      uniqueIdentifier: TC_PMS_definePolicy_08
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/error
+      input: '{
+      "desc": "desc mosip policy group AuthTypeToken",
+      "name": "mosip policy AuthTypeToken Neg",
+      "authSubType": "FINGER",
+      "authType": "bio",
+      "mandatory": true,
+      "attributeName": "string",
+      "authTokenType": " ",
+      "policyGroupName": "$ID:DefinePolicyGroup_ForNeg_Valid_Smoke_pms_sid_name$",
+      "policyType": "Auth",
+      "version": "1.0",
+      "requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "errors": [
+    {
+            "errorCode": "PMS_PV_005"
+        }
+  ]
+}'
+
+   Pms_DefinePolicy_RandomTokenType_All_Valid_Smoke_sid:
+      endPoint: /v1/policymanager/policies
+      role: partneradmin
+      description: Validate that a policy is successfully created with a random token type
+      uniqueIdentifier: TC_PMS_definePolicy_09
+      restMethod: post
+      checkErrorsOnlyInResponse: true
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/policy/DefinePolicy/definePolicyResult
+      input: '{
+      "desc": "$RUNCONTEXT$desc mosip policy2",
+      "name": "$RUNCONTEXT$mosip policy2 Neg",
+      "authSubType": "FINGER",
+      "authType": "bio",
+      "mandatory": false,
+      "attributeName": "string",
+      "authTokenType": "random",
+      "policyGroupName": "$ID:DefinePolicyGroup_All_Valid_Smoke_pms_sid_name$",
+      "policyType": "Auth",
+      "version": "1.0",
+      "requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "policyGroupName": "$ID:DefinePolicyGroup_All_Valid_Smoke_pms_sid_name$",
+    "name": "$RUNCONTEXT$mosip policy2",
+    "desc": "$RUNCONTEXT$desc mosip policy2",
+    "is_Active": false
+}'
+
+   Pms_DefinePolicy_DemoAuth_With_Same_Policy_Neg:
+      endPoint: /v1/policymanager/policies
+      role: partneradmin
+      description: Validate that policy creation fails when DemoAuth uses an existing policy
+      uniqueIdentifier: TC_PMS_definePolicy_10
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/error
+      input: '{
+      "desc": "$RUNCONTEXT$desc mosip policy",
+      "name": "$RUNCONTEXT$mosip policy 19234",
+      "authSubType": "FINGER",
+      "authType": "demo",
+      "mandatory": true,
+      "attributeName": "string",
+      "authTokenType": "partner",
+      "policyGroupName": "$ID:DefinePolicyGroup_All_Valid_Smoke_pms_sid_name$",
+      "policyType": "Auth",
+      "version": "1.0",
+      "requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "errors": [
+    {
+      "errorCode": "PMS_POL_009",
+      "message": "$IGNORE$"
+    }
+  ]
+}'
+
+   Pms_DefinePolicy_Remove_Demo_Neg:
+      endPoint: /v1/policymanager/policies
+      role: partneradmin
+      description: Validate that policy update fails when Demo authentication is removed
+      uniqueIdentifier: TC_PMS_definePolicy_11
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicyNeg
+      outputTemplate: pms/error
+      input: '{
+      "desc": "desc mosip policy5",
+      "name": "mosip policy5 Neg",
+      "authSubType": "FINGER",
+      "authType": "$REMOVE$",
+      "mandatory": true,
+      "attributeName": "string",
+      "authTokenType": "partner",
+      "policyGroupName": "$ID:DefinePolicyGroup_ForNeg_Valid_Smoke_pms_sid_name$",
+      "policyType": "Auth",
+      "version": "1.0",
+      "requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+     "errors": [
+    {
+      "errorCode": "PMS_PV_006"
+    }
+  ]
+}'
+#   Pms_DefinePolicy_AlreadyExists_InValid:
+#      endPoint: /v1/policymanager/policies
+#      role: partneradmin
+#      description: Define policy for existing policy
+#      uniqueIdentifier: TC_PMS_definePolicy_12
+#      restMethod: post
+#      inputTemplate: pms/DefinePolicy/definePolicy
+#      outputTemplate: pms/error
+#      input: '{
+#      "desc": "desc mosip policy",
+#      "name": "mosip policy Neg",
+#      "authSubType": "FINGER",
+#      "authType": "bio",
+#      "mandatory": true,
+#      "attributeName": "string",
+#      "authTokenType": "partner",
+#      "policyGroupName": "mosip policy group",
+#      "policyType": "Auth",
+#      "version": "1.0",
+#      "requesttime": "$TIMESTAMP$"
+#}'
+#      output: ' {
+#    "errors": [
+#    {
+#         "errorCode": "PMS_POL_009"
+#     }
+#  ]
+#}'
+   Pms_DefinePolicy_PolicyGrpNotExists_InValid_Neg:
+      endPoint: /v1/policymanager/policies
+      role: partneradmin
+      description: Validate that policy creation fails when the specified policy group does not exist
+      uniqueIdentifier: TC_PMS_definePolicy_13
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/error
+      input: '{
+      "desc": "desc mosip policy",
+      "name": "mosip policy Neg",
+      "authSubType": "FINGER",
+      "authType": "bio",
+      "mandatory": true,
+      "attributeName": "string",
+      "authTokenType": "partner",
+      "policyGroupName": "asbgdfg",
+      "policyType": "Auth",
+      "version": "1.0",
+      "requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "errors": [
+    {
+         "errorCode": "PMS_POL_019"
+    }
+  ]
+}'
+   Pms_DefinePolicy_PolicyGrpInActive_InValid_Neg:
+      endPoint: /v1/policymanager/policies
+      role: partneradmin
+      description: Validate that policy creation fails when the specified policy group is inactive
+      uniqueIdentifier: TC_PMS_definePolicy_14
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/error
+      input: '{
+      "desc": "desc mosip policy",
+      "name": "mosip policy 192345",
+      "authSubType": "FINGER",
+      "authType": "bio",
+      "mandatory": true,
+      "attributeName": "string",
+      "authTokenType": "partner",
+      "policyGroupName": "$ID:DefinePolicyGroup_All_Valid_Smoke_DeleteBeforePolicyCreation_pms_sid_name$",
+      "policyType": "Auth",
+      "version": "1.0",
+      "requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "errors": [
+    {
+            "errorCode": "PMS_POL_053"
+        }
+  ]
+}'
+   Pms_DefinePolicy_Missing_InputParameter_name_Neg:
+      endPoint: /v1/policymanager/policies
+      role: partneradmin
+      description: Validate that policy creation fails when the policy name input parameter is missing
+      uniqueIdentifier: TC_PMS_definePolicy_15
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/error
+      input: '{
+            "desc": "desc mosip policy",
+            "name": "$REMOVE$",
+            "authSubType": "FINGER",
+            "authType": "bio",
+            "mandatory": true,
+            "attributeName": "string",
+            "authTokenType": "partner",
+            "policyGroupName": "mosip policy group",
+            "policyType": "Auth",
+            "version": "1.0",
+            "requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS_COR_001"
+    }
+  ]
+}'
+   Pms_DefinePolicy_Missing_InputParameter_desc_Neg:
+      endPoint: /v1/policymanager/policies
+      role: partneradmin
+      description: Validate that policy creation fails when the policy description input parameter is missing
+      uniqueIdentifier: TC_PMS_definePolicy_16
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/error
+      input: '{
+            "desc": "$REMOVE$",
+            "name": "mosip policy Neg",
+            "authSubType": "FINGER",
+            "authType": "bio",
+            "mandatory": true,
+            "attributeName": "string",
+            "authTokenType": "partner",
+            "policyGroupName": "mosip policy group",
+            "policyType": "Auth",
+            "version": "1.0",
+            "requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS_COR_001"
+    }
+  ]
+}'
+   Pms_DefinePolicy_Missing_InputParameter_mandatory_Neg:
+      endPoint: /v1/policymanager/policies
+      role: partneradmin
+      description: Validate that policy creation fails when a mandatory input parameter is missing
+      uniqueIdentifier: TC_PMS_definePolicy_17
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicyNeg
+      outputTemplate: pms/error
+      input: '{
+            "desc": "desc mosip policy",
+            "name": "mosip policy group Neg 1",
+            "authSubType": "FINGER",
+            "authType": "bio",
+            "mandatory": $REMOVE$,
+            "attributeName": "string",
+            "authTokenType": "partner",
+            "policyGroupName": "$ID:DefinePolicyGroup_ForNeg_Valid_Smoke_pms_sid_name$",
+            "policyType": "Auth",
+            "version": "1.0",
+            "allowedKycAttributes": "$REMOVE$",
+            "requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+   "errors": [
+    {
+            "errorCode": "PMS_PV_006"
+        }
+  ]
+}'
+   Pms_DefinePolicy_Missing_InputParameter_authType_neg:
+      endPoint: /v1/policymanager/policies
+      role: partneradmin
+      description: Validate that policy creation fails when the AuthType input parameter is missing
+      uniqueIdentifier: TC_PMS_definePolicy_18
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicyNeg
+      outputTemplate: pms/error
+      input: '{
+            "desc": "desc mosip policy",
+            "name": "mosip policy group Neg",
+            "authSubType": "FINGER",
+            "authType": "$REMOVE$",
+            "mandatory": true,
+            "attributeName": "string",
+            "authTokenType": "partner",
+            "policyGroupName": "$ID:DefinePolicyGroup_ForNeg_Valid_Smoke_pms_sid_name$",
+            "policyType": "Auth",
+            "version": "1.0",
+            "requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+   "errors": [
+    {
+            "errorCode": "PMS_PV_006"
+        }
+  ]
+}'
+   Pms_DefinePolicy_Missing_InputParameter_authTokenType_Neg:
+      endPoint: /v1/policymanager/policies
+      role: partneradmin
+      description: Validate that policy creation fails when the AuthTokenType input parameter is missing
+      uniqueIdentifier: TC_PMS_definePolicy_19
+      restMethod: post
+      additionalDependencies: TC_PMS_definePolicyGroup_01
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/error
+      input: '{
+            "desc": "desc mosip policy",
+            "name": "mosip policy group Neg2",
+            "authSubType": "FINGER",
+            "authType": "bio",
+            "mandatory": true,
+            "attributeName": "string",
+            "authTokenType": "$REMOVE$",
+            "policyGroupName": "$ID:DefinePolicyGroup_All_Valid_Smoke_pms_sid_name$",
+            "policyType": "Auth",
+            "version": "1.0",
+            "requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+   "errors": [
+    {
+            "errorCode": "PMS_PV_006"
+        }
+  ]
+}'
+   Pms_DefinePolicy_Missing_InputParameter_policyGroupName_Neg:
+      endPoint: /v1/policymanager/policies
+      role: partneradmin
+      description: Validate that policy creation fails when the policyGroupName input parameter is missing
+      uniqueIdentifier: TC_PMS_definePolicy_21
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/error
+      input: '{
+            "desc": "desc mosip policy",
+            "name": "mosip policy Neg",
+            "authSubType": "FINGER",
+            "authType": "bio",
+            "mandatory": true,
+            "attributeName": "string",
+            "authTokenType": "partner",
+            "policyGroupName": "$REMOVE$",
+            "policyType": "Auth",
+            "version": "1.0",
+            "requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS_COR_001"
+    }
+  ]
+}'
+   Pms_DefinePolicy_Missing_InputParameter_policyType_Neg:
+      endPoint: /v1/policymanager/policies
+      role: partneradmin
+      description: Validate that policy creation fails when the policyType input parameter is missing
+      uniqueIdentifier: TC_PMS_definePolicy_22
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/error
+      input: '{
+            "desc": "desc mosip policy",
+            "name": "mosip policy Neg",
+            "authSubType": "FINGER",
+            "authType": "bio",
+            "mandatory": true,
+            "attributeName": "string",
+            "authTokenType": "partner",
+            "policyGroupName": "mosip policy group",
+            "policyType": "$REMOVE$",
+            "version": "1.0",
+            "requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS_COR_001"
+    }
+  ]
+}'
+   Pms_DefinePolicy_when_authTokenType_null_Neg:
+      endPoint: /v1/policymanager/policies
+      role: partneradmin
+      description: Validate that policy creation fails when the AuthTokenType is null
+      uniqueIdentifier: TC_PMS_definePolicy_23
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/error
+      input: '{
+      "desc": "desc mosip policy9",
+      "name": "mosip policy9 Neg",
+      "authSubType": "FINGER",
+      "authType": "bio",
+      "mandatory": true,
+      "attributeName": "string",
+      "authTokenType": "",
+      "policyGroupName": "$ID:DefinePolicyGroup_ForNeg_Valid_Smoke_pms_sid_name$",
+      "policyType": "Auth",
+      "version": "1.0",
+      "requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS_PV_005"
+    }
+  ]
+}'
+   Pms_DefinePolicy_when_authTokenType_invalid_Neg:
+      endPoint: /v1/policymanager/policies
+      role: partneradmin
+      description: Validate that policy creation fails when the AuthTokenType is invalid
+      uniqueIdentifier: TC_PMS_definePolicy_24
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/error
+      input: '{
+      "desc": "desc mosip policy9",
+      "name": "mosip policy9 Neg",
+      "authSubType": "FINGER",
+      "authType": "bio",
+      "mandatory": true,
+      "attributeName": "string",
+      "authTokenType": "162g@fsgs",
+      "policyGroupName": "$ID:DefinePolicyGroup_ForNeg_Valid_Smoke_pms_sid_name$",
+      "policyType": "Auth",
+      "version": "1.0",
+      "requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS_PV_005"
+    }
+  ]
+}'
+   Pms_DefinePolicy_when_authTokenType_missing_Neg:
+      endPoint: /v1/policymanager/policies
+      role: partneradmin
+      description: Validate that policy creation fails when the AuthTokenType parameter is missing
+      uniqueIdentifier: TC_PMS_definePolicy_25
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/error
+      input: '{
+      "desc": "desc mosip policy9",
+      "name": "mosip policy9 Neg",
+      "authSubType": "FINGER",
+      "authType": "bio",
+      "mandatory": true,
+      "attributeName": "string",
+      "authTokenType": "$REMOVE$",
+      "policyGroupName": "$ID:DefinePolicyGroup_ForNeg_Valid_Smoke_pms_sid_name$",
+      "policyType": "Auth",
+      "version": "1.0",
+      "requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS_PV_006"
+    }
+  ]
+}'
+
+   Pms_DefinePolicy_demo_All_Valid_Smoke_sid:
+      endPoint: /v1/policymanager/policies
+      role: partneradmin
+      description: Validate that a policy is successfully created using Demo authentication
+      uniqueIdentifier: TC_PMS_definePolicy_26
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/DefinePolicy/definePolicyResult
+      input: '{
+      "desc": "$RUNCONTEXT$desc mosip policy9",
+      "name": "$RUNCONTEXT$mosip policy9 Neg",
+      "authSubType": "FINGER",
+      "authType": "demo",
+      "mandatory": true,
+      "attributeName": "string",
+      "authTokenType": "partner",
+      "policyGroupName": "$ID:DefinePolicyGroup_ForNeg_Valid_Smoke_pms_sid_name$",
+      "policyType": "Auth",
+      "version": "1.0",
+      "requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "policyGroupName": "$ID:DefinePolicyGroup_ForNeg_Valid_Smoke_pms_sid_name$",
+    "name": "$RUNCONTEXT$mosip policy9 Neg",
+    "desc": "$RUNCONTEXT$desc mosip policy9",
+    "is_Active": false
+}'
+
+   Pms_DefinePolicy_All_Valid_Smoke_For_Deactive_pms_sid:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_definePolicy_27
+      description: Validate that a policy is successfully created when the PMS is deactivated
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/DefinePolicy/definePolicyResult
+      input: '{
+	"desc": "$RUNCONTEXT$desc deactive mosip policy 19234",
+	"name": "$RUNCONTEXT$mosip deactive policy 19234",
+	"attributeName": "fullName",
+	"authTokenType": "policy",
+	"policyGroupName": "$ID:DefinePolicyGroup_All_Valid_Smoke_ForDeactivatePolicy_pms_sid_name$",
+	"policyType": "Auth",
+	"version": "1.0",
+	"requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "policyGroupName": "$ID:DefinePolicyGroup_All_Valid_Smoke_ForDeactivatePolicy_pms_sid_name$",
+    "name": "$RUNCONTEXT$mosip deactive policy 19234",
+    "desc": "$RUNCONTEXT$desc deactive mosip policy 19234",
+    "is_Active": false
+}'
+
+   Pms_DefinePolicy_All_Valid_For_Published_Policy_pms_sid:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_definePolicy_28
+      description: Validate that a policy is successfully created when the PMS is in a published state
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/DefinePolicy/definePolicyResult
+      input: '{
+	"desc": "$RUNCONTEXT$desc published mosip policy 19234",
+	"name": "$RUNCONTEXT$mosip published policy 19234",
+	"attributeName": "fullName",
+	"authTokenType": "policy",
+	"policyGroupName": "$ID:DefinePolicyGroup_All_Valid_ForPublishedPolicy_pms_sid_name$",
+	"policyType": "Auth",
+	"version": "1.0",
+	"requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "policyGroupName": "$ID:DefinePolicyGroup_All_Valid_ForPublishedPolicy_pms_sid_name$",
+    "name": "$RUNCONTEXT$mosip published policy 19234",
+    "desc": "$RUNCONTEXT$desc published mosip policy 19234",
+    "is_Active": false
+}'
+
+   Pms_DefinePolicy_All_Valid_For_Draft_Policy_pms_sid:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_definePolicy_29
+      description: Validate that a policy is successfully created when the PMS is in draft state
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/DefinePolicy/definePolicyResult
+      input: '{
+	"desc": "$RUNCONTEXT$desc draft mosip policy 19234",
+	"name": "$RUNCONTEXT$mosip draft policy 19234",
+	"attributeName": "fullName",
+	"authTokenType": "policy",
+	"policyGroupName": "$ID:DefinePolicyGroup_All_Valid_ForDraftPolicy_pms_sid_name$",
+	"policyType": "Auth",
+	"version": "1.0",
+	"requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "policyGroupName": "$ID:DefinePolicyGroup_All_Valid_ForDraftPolicy_pms_sid_name$",
+    "name": "$RUNCONTEXT$mosip draft policy 19234",
+    "desc": "$RUNCONTEXT$desc draft mosip policy 19234",
+    "is_Active": false
+}'
+
+   Pms_DefinePolicy_All_Valid_For_Reject_Policy_pms_sid:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_definePolicy_30
+      description: Validate that a policy is successfully created when the PMS has a rejected policy
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/DefinePolicy/definePolicyResult
+      input: '{
+	"desc": "$RUNCONTEXT$desc reject mosip policy 19234",
+	"name": "$RUNCONTEXT$mosip reject policy 19234",
+	"attributeName": "fullName",
+	"authTokenType": "policy",
+	"policyGroupName": "$ID:DefinePolicyGroup_All_Valid_Smoke_pms_sid_name$",
+	"policyType": "Auth",
+	"version": "1.0",
+	"requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "policyGroupName": "$ID:DefinePolicyGroup_All_Valid_Smoke_pms_sid_name$",
+    "name": "$RUNCONTEXT$mosip reject policy 19234",
+    "desc": "$RUNCONTEXT$desc reject mosip policy 19234",
+    "is_Active": false
+}'
+
+   Pms_DefinePolicy_All_Valid_For_InProgressMapping_Policy_pms_sid:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_definePolicy_31
+      description: Validate that a policy is successfully created when the PMS has a policy in In-Progress mapping state
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/DefinePolicy/definePolicyResult
+      input: '{
+	"desc": "$RUNCONTEXT$desc in progress mapping mosip policy 19234",
+	"name": "$RUNCONTEXT$mosip in progress mapping policy 19234",
+	"attributeName": "fullName",
+	"authTokenType": "policy",
+	"policyGroupName": "$ID:DefinePolicyGroup_All_Valid_Smoke_pms_sid_name$",
+	"policyType": "Auth",
+	"version": "1.0",
+	"requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "policyGroupName": "$ID:DefinePolicyGroup_All_Valid_Smoke_pms_sid_name$",
+    "name": "$RUNCONTEXT$mosip in progress mapping policy 19234",
+    "desc": "$RUNCONTEXT$desc in progress mapping mosip policy 19234",
+    "is_Active": false
+}'
+
+   Pms_DefinePolicy_All_Valid_For_CredentialPartner_PolicyMappingReject_sid:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_definePolicy_32
+      description: Validate that a policy is successfully created for rejecting credential partner policy mapping
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/DefinePolicy/definePolicyResult
+      input: '{
+	"desc": "$RUNCONTEXT$credential partner policy mapping reject",
+	"name": "$RUNCONTEXT$credential partner policy mapping reject",
+	"attributeName": "fullName",
+	"authTokenType": "policy",
+	"policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+	"policyType": "Auth",
+	"version": "1.0",
+	"requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+    "name": "$RUNCONTEXT$credential partner policy mapping reject",
+    "desc": "$RUNCONTEXT$credential partner policy mapping reject",
+    "is_Active": false
+}'
+
+   Pms_DefinePolicy_All_Valid_For_CredentialPartner_BioExtractorsNeg_sid:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_definePolicy_37
+      description: Validate that a policy is successfully created for bio extractors negative tests
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/DefinePolicy/definePolicyResult
+      input: '{
+	"desc": "$RUNCONTEXT$credential partner bio extractors neg",
+	"name": "$RUNCONTEXT$credential partner bio extractors neg",
+	"attributeName": "fullName",
+	"authTokenType": "policy",
+	"policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+	"policyType": "Auth",
+	"version": "1.0",
+	"requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+    "name": "$RUNCONTEXT$credential partner bio extractors neg",
+    "desc": "$RUNCONTEXT$credential partner bio extractors neg",
+    "is_Active": false
+}'
+
+   Pms_DefinePolicy_All_Valid_For_CredentialPartner_ExtractorsNotAdded_sid:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_definePolicy_44
+      description: Validate that a policy is successfully created for the mapping-approval extractors-not-added negative test
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/DefinePolicy/definePolicyResult
+      input: '{
+	"desc": "$RUNCONTEXT$credential partner extractors not added",
+	"name": "$RUNCONTEXT$credential partner extractors not added",
+	"attributeName": "fullName",
+	"authTokenType": "policy",
+	"policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+	"policyType": "Auth",
+	"version": "1.0",
+	"requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+    "name": "$RUNCONTEXT$credential partner extractors not added",
+    "desc": "$RUNCONTEXT$credential partner extractors not added",
+    "is_Active": false
+}'
+
+   Pms_DefinePolicy_All_Valid_For_CredentialPartner_CredentialTypesNotAdded_sid:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_definePolicy_45
+      description: Validate that a policy is successfully created for the mapping-approval credential-types-not-added negative test
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/DefinePolicy/definePolicyResult
+      input: '{
+	"desc": "$RUNCONTEXT$credential partner credential types not added",
+	"name": "$RUNCONTEXT$credential partner credential types not added",
+	"attributeName": "fullName",
+	"authTokenType": "policy",
+	"policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+	"policyType": "Auth",
+	"version": "1.0",
+	"requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+    "name": "$RUNCONTEXT$credential partner credential types not added",
+    "desc": "$RUNCONTEXT$credential partner credential types not added",
+    "is_Active": false
+}'
+
+   Pms_DefinePolicy_All_Valid_For_CredentialPartner_BioExtractorsMultiple_sid:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_definePolicy_38
+      description: Validate that a policy is successfully created for the bio extractors multiple-extractors test
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/DefinePolicy/definePolicyResult
+      input: '{
+	"desc": "$RUNCONTEXT$credential partner bio extractors multiple",
+	"name": "$RUNCONTEXT$credential partner bio extractors multiple",
+	"attributeName": "fullName",
+	"authTokenType": "policy",
+	"policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+	"policyType": "Auth",
+	"version": "1.0",
+	"requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+    "name": "$RUNCONTEXT$credential partner bio extractors multiple",
+    "desc": "$RUNCONTEXT$credential partner bio extractors multiple",
+    "is_Active": false
+}'
+
+   Pms_DefinePolicy_NeverPublished_InProgress_sid:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_definePolicy_40
+      description: Validate that a policy is successfully created and intentionally left unpublished (in-progress) for tests that need a non-active policy
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/DefinePolicy/definePolicyResult
+      input: '{
+	"desc": "$RUNCONTEXT$never published in progress policy",
+	"name": "$RUNCONTEXT$never published in progress policy",
+	"attributeName": "fullName",
+	"authTokenType": "policy",
+	"policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+	"policyType": "Auth",
+	"version": "1.0",
+	"requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+    "name": "$RUNCONTEXT$never published in progress policy",
+    "desc": "$RUNCONTEXT$never published in progress policy",
+    "is_Active": false
+}'
+
+   Pms_DefinePolicy_All_Valid_For_CredentialPartner_CredentialTypePartnerRole_sid:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_definePolicy_39
+      description: Validate that a policy is successfully created for the credential-types-request PARTNER role test
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/DefinePolicy/definePolicyResult
+      input: '{
+	"desc": "$RUNCONTEXT$credential partner credential type role",
+	"name": "$RUNCONTEXT$credential partner credential type role",
+	"attributeName": "fullName",
+	"authTokenType": "policy",
+	"policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+	"policyType": "Auth",
+	"version": "1.0",
+	"requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+    "name": "$RUNCONTEXT$credential partner credential type role",
+    "desc": "$RUNCONTEXT$credential partner credential type role",
+    "is_Active": false
+}'
+
+   Pms_DefinePolicy_All_Valid_For_CredentialPartner_BioExtractorsEmptySubTypesNeg_sid:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_definePolicy_43
+      description: Validate that a policy is successfully created for the bio extractors empty-biometricSubTypes test
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/DefinePolicy/definePolicyResult
+      input: '{
+	"desc": "$RUNCONTEXT$credential partner bio extractors empty subtypes neg",
+	"name": "$RUNCONTEXT$credential partner bio extractors empty subtypes neg",
+	"attributeName": "fullName",
+	"authTokenType": "policy",
+	"policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+	"policyType": "Auth",
+	"version": "1.0",
+	"requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+    "name": "$RUNCONTEXT$credential partner bio extractors empty subtypes neg",
+    "desc": "$RUNCONTEXT$credential partner bio extractors empty subtypes neg",
+    "is_Active": false
+}'
+
+   Pms_DefinePolicy_All_Valid_For_Reject_Policy_pms_Retry_sid:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_definePolicy_42
+      description: Validate that a policy is successfully created when the PMS has a rejected policy (retry scenario)
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/DefinePolicy/definePolicyResult
+      input: '{
+	"desc": "$RUNCONTEXT$desc reject mosip policy retry 19234",
+	"name": "$RUNCONTEXT$mosip reject policy retry 19234",
+	"attributeName": "fullName",
+	"authTokenType": "policy",
+	"policyGroupName": "$ID:DefinePolicyGroup_All_Valid_Smoke_pms_sid_name$",
+	"policyType": "Auth",
+	"version": "1.0",
+	"requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "policyGroupName": "$ID:DefinePolicyGroup_All_Valid_Smoke_pms_sid_name$",
+    "name": "$RUNCONTEXT$mosip reject policy retry 19234",
+    "desc": "$RUNCONTEXT$desc reject mosip policy retry 19234",
+    "is_Active": false
+}'
+
+   Pms_DefinePolicy_All_Valid_For_CredentialPartner_CredentialTypePartnerRole_Retry_sid:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_definePolicy_41
+      description: Validate that a policy is successfully created for the credential-types-request PARTNER role test (retry scenario)
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/DefinePolicy/definePolicyResult
+      input: '{
+	"desc": "$RUNCONTEXT$credential partner credential type role retry",
+	"name": "$RUNCONTEXT$credential partner credential type role retry",
+	"attributeName": "fullName",
+	"authTokenType": "policy",
+	"policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+	"policyType": "Auth",
+	"version": "1.0",
+	"requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "policyGroupName": "$ID:UpdatePolicyGroup_activate_All_Valid_Smoke_Sid_name$",
+    "name": "$RUNCONTEXT$credential partner credential type role retry",
+    "desc": "$RUNCONTEXT$credential partner credential type role retry",
+    "is_Active": false
+}'
+
+   Pms_DefinePolicy_For_AuthPartner_sid:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_definePolicy_33
+      description: Validate that a policy is successfully created for mapping the same auth partner to a second approved policy
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicy
+      outputTemplate: pms/DefinePolicy/definePolicyResult
+      input: '{
+      "desc": "$RUNCONTEXT$desc mosip auth partner second policy 19234",
+      "name": "$RUNCONTEXT$mosip auth partner second policy 19234",
+      "attributeName": "fullName",
+      "authTokenType": "policy",
+      "policyGroupName": "$ID:DefinePolicyGroup_All_Valid_Smoke_pms_sid_name$",
+      "policyType": "Auth",
+      "version": "1.0",
+      "requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "policyGroupName": "$ID:DefinePolicyGroup_All_Valid_Smoke_pms_sid_name$",
+    "name": "$RUNCONTEXT$mosip auth partner second policy 19234",
+    "desc": "$RUNCONTEXT$desc mosip auth partner second policy 19234",
+    "is_Active": false
+}'
+
+   Pms_DefinePolicy_WithOut_FullName_Email_Gender_sid:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_definePolicy_34
+      description: Validate that a policy is successfully created without fullName, email and gender in allowedKycAttributes
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicyWithoutFullNameEmailGender
+      outputTemplate: pms/DefinePolicy/definePolicyResult
+      input: '{
+      "desc": "$RUNCONTEXT$desc mosip policy without fullname email gender",
+      "name": "$RUNCONTEXT$mosip policy without fullname email gender",
+      "authTokenType": "policy",
+      "policyGroupName": "$ID:DefinePolicyGroup_All_Valid_Smoke_pms_sid_name$",
+      "policyType": "Auth",
+      "version": "1.0",
+      "requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "policyGroupName": "$ID:DefinePolicyGroup_All_Valid_Smoke_pms_sid_name$",
+    "name": "$RUNCONTEXT$mosip policy without fullname email gender",
+    "desc": "$RUNCONTEXT$desc mosip policy without fullname email gender",
+    "is_Active": false
+}'
+
+   Pms_DefinePolicy_WithOut_AllowedAuthTypes_sid:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_definePolicy_35
+      description: Validate that a policy is successfully created with no allowedAuthTypes configured
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicyWithoutAllowedAuthTypes
+      outputTemplate: pms/DefinePolicy/definePolicyResult
+      input: '{
+      "desc": "$RUNCONTEXT$desc mosip policy without allowed auth types",
+      "name": "$RUNCONTEXT$mosip policy without allowed auth types",
+      "authTokenType": "policy",
+      "policyGroupName": "$ID:DefinePolicyGroup_All_Valid_Smoke_pms_sid_name$",
+      "policyType": "Auth",
+      "version": "1.0",
+      "requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "policyGroupName": "$ID:DefinePolicyGroup_All_Valid_Smoke_pms_sid_name$",
+    "name": "$RUNCONTEXT$mosip policy without allowed auth types",
+    "desc": "$RUNCONTEXT$desc mosip policy without allowed auth types",
+    "is_Active": false
+}'
+
+   Pms_DefinePolicy_WithOut_AllowedKycAttributes_sid:
+      endPoint: /v1/policymanager/policies
+      uniqueIdentifier: TC_PMS_definePolicy_36
+      description: Validate that a policy is successfully created with no allowedKycAttributes configured
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/DefinePolicy/definePolicyWithoutAllowedKycAttributes
+      outputTemplate: pms/DefinePolicy/definePolicyResult
+      input: '{
+      "desc": "$RUNCONTEXT$desc mosip policy without allowed kyc attributes",
+      "name": "$RUNCONTEXT$mosip policy without allowed kyc attributes",
+      "authTokenType": "policy",
+      "policyGroupName": "$ID:DefinePolicyGroup_All_Valid_Smoke_pms_sid_name$",
+      "policyType": "Auth",
+      "version": "1.0",
+      "requesttime": "$TIMESTAMP$"
+}'
+      output: ' {
+    "policyGroupName": "$ID:DefinePolicyGroup_All_Valid_Smoke_pms_sid_name$",
+    "name": "$RUNCONTEXT$mosip policy without allowed kyc attributes",
+    "desc": "$RUNCONTEXT$desc mosip policy without allowed kyc attributes",
+    "is_Active": false
+}'

@@ -1,0 +1,109 @@
+UpdatePartnerDetails:
+   Pms_UpdatePartnerDetails_All_Valid_Smoke:
+      endPoint: /v1/partnermanager/partners/{partnerId}
+      uniqueIdentifier: TC_PMS_updatePartnerDetails_01
+      description: Validate that updating Partner details with all valid inputs is successful and the changes are reflected correctly
+      role: partner
+      restMethod: put
+      additionalDependencies: TC_PMS_createPartnerSelfRegistration_01
+      inputTemplate: pms/UpdatePartner/updatePartner
+      outputTemplate: pms/UpdatePartner/updatePartnerResult
+      input: '{
+    "partnerId": "$ID:PartnerSelfRegistration_All_Valid_Smoke_sid_partnerId$",
+    "address": "Bangalore Ind",
+    "contactNumber": "8553967576",
+    "requesttime": "$TIMESTAMP$"
+  }'
+      output: ' {
+        "partnerId": "$ID:PartnerSelfRegistration_All_Valid_Smoke_sid_partnerId$",
+        "status": "approved"
+    }'
+    
+   Pms_UpdatePartnerDetails_invalid_partnerId:
+      endPoint: /v1/partnermanager/partners/{partnerId}
+      uniqueIdentifier: TC_PMS_updatePartnerDetails_02
+      description: Validate that updating Partner details fails when an invalid partnerId is provided
+      role: partner
+      restMethod: put
+      inputTemplate: pms/UpdatePartner/updatePartner
+      outputTemplate: pms/error
+      input: '{
+    "partnerId": "Tech-1231234",
+    "address": "Bangalore Ind",
+    "contactNumber": "8553967576",
+    "requesttime": "$TIMESTAMP$"
+  }'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS_PRT_005"
+    }
+  ]
+}'
+
+   Pms_UpdatePartnerDetails_Missing_InputParameter_Address:
+      endPoint: /v1/partnermanager/partners/{partnerId}
+      uniqueIdentifier: TC_PMS_updatePartnerDetails_03
+      description: Validate that updating Partner details fails when the address parameter is missing
+      role: partner
+      restMethod: put
+      inputTemplate: pms/UpdatePartner/updatePartner
+      outputTemplate: pms/error
+      input: '{
+    "partnerId": "Tech-123",
+    "address": "$REMOVE$",
+    "contactNumber": "8553967576",
+    "requesttime": "$TIMESTAMP$"
+  }'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS_COR_001"
+    }
+  ]
+}'
+
+   Pms_UpdatePartnerDetails_Missing_InputParameter_contactNumber:
+      endPoint: /v1/partnermanager/partners/{partnerId}
+      uniqueIdentifier: TC_PMS_updatePartnerDetails_04
+      description: Validate that updating Partner details fails when the contactNumber parameter is missing
+      role: partner
+      restMethod: put
+      inputTemplate: pms/UpdatePartner/updatePartner
+      outputTemplate: pms/error
+      input: '{
+    "partnerId": "Tech-123",
+    "address": "Bangalore Ind",
+    "contactNumber": "$REMOVE$",
+    "requesttime": "$TIMESTAMP$"
+  }'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS_COR_001"
+    }
+  ]
+}'
+
+   Pms_UpdatePartnerDetails_CrossPartner_BOLA_Neg:
+      endPoint: /v1/partnermanager/partners/{partnerId}
+      uniqueIdentifier: TC_PMS_updatePartnerDetails_05
+      description: Validate that a partner cannot update the details of a partner it does not own
+      role: partnerauth
+      restMethod: put
+      additionalDependencies: TC_PMS_createCredentialPartnerSelfRegistration_01
+      inputTemplate: pms/UpdatePartner/updatePartner
+      outputTemplate: pms/error
+      input: '{
+    "partnerId": "$ID:PartnerSelfRegistration_credentialpartner_All_Valid_Smoke_sid_partnerId$",
+    "address": "Bangalore Ind",
+    "contactNumber": "8553967576",
+    "requesttime": "$TIMESTAMP$"
+  }'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS_PRT_055"
+    }
+  ]
+}'

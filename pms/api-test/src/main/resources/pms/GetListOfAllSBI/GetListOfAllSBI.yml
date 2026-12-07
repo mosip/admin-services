@@ -1,0 +1,431 @@
+GetListOfAllSBI:
+   Pms_GetListOfAllSBI_All_Valid_Smoke_sid:
+      endPoint: /v1/partnermanager/securebiometricinterface
+      uniqueIdentifier: TC_PMS_SBI_List_03      
+      description: Validate that all SBIs are successfully retrieved when a valid SBI ID is provided
+      role: partneradmin
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetListOfAllSBI/getListOfAllSBI
+      outputTemplate: pms/GetListOfAllSBI/getListOfAllSBIResult
+      input: '{
+}'
+      output: ' {
+}'
+   Pms_GetListOfAllSBI_status_rejected:
+      endPoint: /v1/partnermanager/securebiometricinterface?status={status}
+      uniqueIdentifier: TC_PMS_SBI_List_33     
+      description: Validate that SBIs with status Rejected are successfully retrieved
+      role: partneradmin
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetListOfAllSBI/getListOfAllSBI
+      outputTemplate: pms/GetListOfAllSBI/getListOfAllSBIResult
+      input: '{
+      "status": "rejected",
+      "partnerId": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "sortType": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "pageSize": "$REMOVE$",
+      "sbiVersion": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "sbiId": "$REMOVE$",
+      "policyId": "$REMOVE$",
+      "sbiExpiryStatus": "$REMOVE$",
+      "expiryPeriod": "$REMOVE$"                                                      
+}'
+      output: ' {
+}'
+   Pms_GetListOfAllSBI_status_approved_sid:
+      endPoint: /v1/partnermanager/securebiometricinterface?status={status}
+      uniqueIdentifier: TC_PMS_SBI_List_32      
+      description: Validate that SBIs with status Approved are successfully retrieved when filtered by a valid SBI ID
+      role: partneradmin
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetListOfAllSBI/getListOfAllSBI
+      outputTemplate: pms/GetListOfAllSBI/getListOfAllSBIResult
+      input: '{
+      "status": "approved",
+      "partnerId": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "sortType": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "pageSize": "$REMOVE$",
+      "sbiVersion": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "sbiId": "$REMOVE$",
+      "policyId": "$REMOVE$",
+      "sbiExpiryStatus": "$REMOVE$",
+      "expiryPeriod": "$REMOVE$"    
+}'
+      output: ' {
+}'
+   Pms_GetListOfAllSBI_status_deactivated:
+      endPoint: /v1/partnermanager/securebiometricinterface?status={status}
+      uniqueIdentifier: TC_PMS_SBI_List_31      
+      description: Validate that SBIs with status Deactivated are successfully retrieved
+      role: partneradmin
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetListOfAllSBI/getListOfAllSBI
+      outputTemplate: pms/GetListOfAllSBI/getListOfAllSBIResult
+      input: '{
+      "status": "deactivated",
+      "partnerId": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "sortType": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "pageSize": "$REMOVE$",
+      "sbiVersion": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "sbiId": "$REMOVE$",
+      "policyId": "$REMOVE$",
+      "sbiExpiryStatus": "$REMOVE$",
+      "expiryPeriod": "$REMOVE$"           
+}'
+      output: ' {
+}'
+   Pms_GetListOfAllSBI_status_pending_approval_sid:
+      endPoint: /v1/partnermanager/securebiometricinterface?status={status}
+      uniqueIdentifier: TC_PMS_SBI_List_30     
+      description: Validate that SBIs with status Pending Approval are successfully retrieved when filtered by a valid SBI ID
+      role: partneradmin
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetListOfAllSBI/getListOfAllSBI
+      outputTemplate: pms/GetListOfAllSBI/getListOfAllSBIResult
+      input: '{
+      "status": "pending_approval",
+      "partnerId": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "sortType": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "pageSize": "$REMOVE$",
+      "sbiVersion": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "sbiId": "$REMOVE$",
+      "policyId": "$REMOVE$",
+      "sbiExpiryStatus": "$REMOVE$",
+      "expiryPeriod": "$REMOVE$"    
+}'
+      output: ' {
+}'
+   Pms_GetListOfAllSBI_sbiExpiryStatus_expired:
+      endPoint: /v1/partnermanager/securebiometricinterface?sbiExpiryStatus={sbiExpiryStatus}
+      uniqueIdentifier: TC_PMS_SBI_List_29      
+      description: Validate that SBIs with expiry status Expired are successfully retrieved
+      role: partneradmin
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetListOfAllSBI/getListOfAllSBI
+      outputTemplate: pms/GetListOfAllSBI/getListOfAllSBIResult
+      input: '{
+      "sbiExpiryStatus": "expired",
+      "status": "$REMOVE$",
+      "partnerId": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "sortType": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "pageSize": "$REMOVE$",
+      "sbiVersion": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "sbiId": "$REMOVE$",
+      "policyId": "$REMOVE$",
+      "expiryPeriod": "$REMOVE$" 
+}'
+      output: ' {
+}'
+   Pms_GetListOfAllSBI_sbiExpiryStatus_valid:
+      endPoint: /v1/partnermanager/securebiometricinterface?sbiExpiryStatus={sbiExpiryStatus}
+      uniqueIdentifier: TC_PMS_SBI_List_28      
+      description: Validate that SBIs with expiry status Valid are successfully retrieved
+      role: partneradmin
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetListOfAllSBI/getListOfAllSBI
+      outputTemplate: pms/GetListOfAllSBI/getListOfAllSBIResult
+      input: '{
+      "sbiExpiryStatus": "valid",
+      "status": "$REMOVE$",
+      "partnerId": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "sortType": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "pageSize": "$REMOVE$",
+      "sbiVersion": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "sbiId": "$REMOVE$",
+      "policyId": "$REMOVE$",
+      "expiryPeriod": "$REMOVE$" 
+}'
+      output: ' {
+}'
+   Pms_GetListOfAllSBI_orgName_valid:
+      endPoint: /v1/partnermanager/securebiometricinterface
+      uniqueIdentifier: TC_PMS_SBI_List_14      
+      description: Validate that SBIs are successfully retrieved when filtered by a valid orgName
+      role: partneradmin
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetListOfAllSBI/getListOfAllSBI
+      outputTemplate: pms/GetListOfAllSBI/getListOfAllSBIResult
+      input: '{
+      "orgName": "1",
+      "sbiExpiryStatus": "$REMOVE$",
+      "status": "$REMOVE$",
+      "partnerId": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "sortType": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "pageSize": "$REMOVE$",
+      "sbiId": "$REMOVE$",
+      "sbiVersion": "$REMOVE$",
+      "policyId": "$REMOVE$",
+      "expiryPeriod": "$REMOVE$"  
+}'
+      output: ' {
+}'
+   Pms_GetListOfAllSBI_partnerId_valid_sid:
+      endPoint: /v1/partnermanager/securebiometricinterface?partnerId={partnerId}
+      uniqueIdentifier: TC_PMS_SBI_List_27      
+      description: Validate that SBIs are successfully retrieved when filtered by a valid partnerId and SBI ID
+      role: partneradmin
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetListOfAllSBI/getListOfAllSBI
+      outputTemplate: pms/GetListOfAllSBI/getListOfAllSBIResult
+      input: '{
+      "partnerId": "$ID:PartnerSelfRegistration_Device_provider_All_Valid_Smoke_sid_partnerId$",
+      "orgName": "$REMOVE$",
+      "sbiExpiryStatus": "$REMOVE$",
+      "status": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "sortType": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "pageSize": "$REMOVE$",
+      "sbiId": "$REMOVE$",
+      "sbiVersion": "$REMOVE$",
+      "policyId": "$REMOVE$",
+      "expiryPeriod": "$REMOVE$"
+	  
+}'
+      output: ' {
+}'
+
+   Pms_GetListOfAllSBI_sortType_ASC:
+      endPoint: /v1/partnermanager/securebiometricinterface?sortType={sortType}&sortFieldName={sortFieldName}&pageNo={pageNo}&pageSize={pageSize}
+      uniqueIdentifier: TC_PMS_SBI_List_25      
+      description: Validate that SBIs are successfully retrieved in ascending order when sorted by a valid sortType
+      role: partneradmin
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetListOfAllSBI/getListOfAllSBI
+      outputTemplate: pms/GetListOfAllSBI/getListOfAllSBIResult
+      input: '{
+      "sbiExpiryStatus": "$REMOVE$",
+      "status": "$REMOVE$",
+      "partnerId": "$REMOVE$",
+      "sortFieldName": "status",
+      "sortType": "ASC",
+      "pageNo": "0",
+      "pageSize": "5",
+      "sbiId": "$REMOVE$",
+      "sbiVersion": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "policyId": "$REMOVE$",
+      "expiryPeriod": "$REMOVE$"
+}'
+      output: ' {
+}'
+
+   Pms_GetListOfAllSBI_sortType_DESC:
+      endPoint: /v1/partnermanager/securebiometricinterface?sortType={sortType}&sortFieldName={sortFieldName}&pageNo={pageNo}&pageSize={pageSize}
+      uniqueIdentifier: TC_PMS_SBI_List_17      
+      description: Validate that SBIs are successfully retrieved in descending order when sorted by a valid sortType
+      role: partneradmin
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetListOfAllSBI/getListOfAllSBI
+      outputTemplate: pms/GetListOfAllSBI/getListOfAllSBIResult
+      input: '{
+      "sbiExpiryStatus": "$REMOVE$",
+      "status": "$REMOVE$",
+      "partnerId": "$REMOVE$",
+      "sortFieldName": "status",
+      "sortType": "DESC",
+      "pageNo": "0",
+      "pageSize": "5",
+      "sbiId": "$REMOVE$",
+      "sbiVersion": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "policyId": "$REMOVE$",
+      "expiryPeriod": "$REMOVE$"
+}'
+      output: ' {
+}'
+
+   Pms_GetListOfAllSBI_random_value_given_sid:
+      endPoint: /v1/partnermanager/securebiometricinterface
+      uniqueIdentifier: TC_PMS_SBI_List_18      
+      description: Validate that SBI retrieval fails when a random or invalid SBI ID is provided
+      role: partneradmin
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetListOfAllSBI/getListOfAllSBI
+      outputTemplate: pms/GetListOfAllSBI/getListOfAllSBIResult
+      input: '{
+      "partnerId": "^&&%%%",
+      "orgName": "$REMOVE$",
+      "sbiExpiryStatus": "$REMOVE$",
+      "status": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "sortType": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "pageSize": "$REMOVE$",
+      "sbiId": "$REMOVE$",
+      "sbiVersion": "$REMOVE$",
+      "policyId": "$REMOVE$",
+      "expiryPeriod": "$REMOVE$"
+}'
+      output: ' {
+}'
+   Pms_GetListOfAllSBI_sbiVersion_given:
+      endPoint: /v1/partnermanager/securebiometricinterface?sbiVersion={sbiVersion}
+      uniqueIdentifier: TC_PMS_SBI_List_26   
+      description: Validate that SBIs are successfully retrieved when filtered by a valid SBI version
+      role: partneradmin
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetListOfAllSBI/getListOfAllSBI
+      outputTemplate: pms/GetListOfAllSBI/getListOfAllSBIResult
+      input: '{
+      "sbiExpiryStatus": "$REMOVE$",
+      "status": "$REMOVE$",
+      "partnerId": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "sortType": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "pageSize": "$REMOVE$",
+      "sbiId": "$REMOVE$",
+      "sbiVersion": "abcd",
+      "orgName": "$REMOVE$",
+      "policyId": "$REMOVE$",
+      "expiryPeriod": "$REMOVE$"
+}'
+      output: ' {
+}'
+   Pms_GetListOfAllSBI_pagesize_given_valid:
+      endPoint: /v1/partnermanager/securebiometricinterface
+      uniqueIdentifier: TC_PMS_SBI_List_20      
+      description: Validate that SBIs are successfully retrieved when a valid page size is specified
+      role: partneradmin
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetListOfAllSBI/getListOfAllSBI
+      outputTemplate: pms/GetListOfAllSBI/getListOfAllSBIResult
+      input: '{
+      "pageSize": "12",
+      "sbiVersion": "$REMOVE$",
+      "partnerId": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "sbiId": "$REMOVE$",
+      "sbiExpiryStatus": "$REMOVE$",
+      "status": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "sortType": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "policyId": "$REMOVE$",
+      "expiryPeriod": "10"
+}'
+      output: ' {
+}'
+   Pms_GetListOfAllSBI_Partner_device_token:
+      endPoint: /v1/partnermanager/securebiometricinterface
+      uniqueIdentifier: TC_PMS_SBI_List_21    
+      description: Validate that SBIs are successfully retrieved for a partner when a valid device token is provided
+      role: partnerdevice
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetListOfAllSBI/getListOfAllSBI
+      outputTemplate: pms/GetListOfAllSBI/getListOfAllSBIResult
+      input: '{
+}'
+      output: ' {
+}'
+   Pms_GetListOfAllSBI_Filter_Expiry_Period_30_days_Sid:
+      endPoint: /v1/partnermanager/securebiometricinterface?expiryPeriod={expiryPeriod}
+      uniqueIdentifier: TC_PMS_SBI_List_22
+      description: Validate that SBIs expiring within 30 days are successfully retrieved when filtered by a valid SBI ID
+      role: partnerdevice
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetListOfAllSBI/getListOfAllSBI
+      outputTemplate: pms/GetListOfAllSBI/getListOfAllSBIResult
+      input: '{
+      "pageSize": "$REMOVE$",
+      "sbiVersion": "$REMOVE$",
+      "partnerId": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "sbiId": "$REMOVE$",
+      "sbiExpiryStatus": "$REMOVE$",
+      "status": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "sortType": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "policyId": "$REMOVE$",
+      "expiryPeriod": "30"
+}'
+      output: ' {
+}'
+   Pms_GetListOfAllSBI_Filter_Expiry_Period_15_days:
+      endPoint: /v1/partnermanager/securebiometricinterface?expiryPeriod={expiryPeriod}
+      uniqueIdentifier: TC_PMS_SBI_List_23
+      description: Validate that SBIs expiring within 15 days are successfully retrieved
+      role: partnerdevice
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetListOfAllSBI/getListOfAllSBI
+      outputTemplate: pms/GetListOfAllSBI/getListOfAllSBIResult
+      input: '{
+      "pageSize": "$REMOVE$",
+      "sbiVersion": "$REMOVE$",
+      "partnerId": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "sbiId": "$REMOVE$",
+      "sbiExpiryStatus": "$REMOVE$",
+      "status": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "sortType": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "policyId": "$REMOVE$",
+      "expiryPeriod": "15"
+}'
+      output: ' {
+}'
+   Pms_GetListOfAllSBI_Filter_Expiry_Period_10_days:
+      endPoint: /v1/partnermanager/securebiometricinterface?expiryPeriod={expiryPeriod}
+      uniqueIdentifier: TC_PMS_SBI_List_24
+      description: Validate that SBIs expiring within 10 days are successfully retrieved
+      role: partnerdevice
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetListOfAllSBI/getListOfAllSBI
+      outputTemplate: pms/GetListOfAllSBI/getListOfAllSBIResult
+      input: '{
+      "pageSize": "$REMOVE$",
+      "sbiVersion": "$REMOVE$",
+      "partnerId": "$REMOVE$",
+      "orgName": "$REMOVE$",
+      "sbiId": "$REMOVE$",
+      "sbiExpiryStatus": "$REMOVE$",
+      "status": "$REMOVE$",
+      "sortFieldName": "$REMOVE$",
+      "sortType": "$REMOVE$",
+      "pageNo": "$REMOVE$",
+      "policyId": "$REMOVE$",
+      "expiryPeriod": "10"
+}'
+      output: ' {
+}'

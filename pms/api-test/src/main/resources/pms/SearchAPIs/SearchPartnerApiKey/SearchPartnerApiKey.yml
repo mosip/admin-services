@@ -1,0 +1,243 @@
+SearchPartnerApiKey:
+   Pms_SearchPartnerApiKey_AllValid_Smoke:
+      endPoint: /v1/partnermanager/partners/apikey/search
+      uniqueIdentifier: TC_PMS_SearchPartnerApiKey_01
+      description: Validate that searching Partner API Keys with all valid inputs returns the expected results successfully
+      role: partner
+      checkErrorsOnlyInResponse: true
+      restMethod: post
+      inputTemplate: pms/SearchAPIs/SearchPartnerApiKey/searchPartnerApiKey
+      outputTemplate: pms/SearchAPIs/SearchPartnerApiKey/searchPartnerApiKeyResult
+      input: '{
+  "pageFetch": "$REMOVE$",
+  "pageStart": "0",
+  "requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+}'
+   Pms_SearchPartnerApiKey_Only_FilterCriteria_Smoke:
+      endPoint: /v1/partnermanager/partners/apikey/search
+      uniqueIdentifier: TC_PMS_SearchPartnerApiKey_02
+      description: Validate that searching Partner API Keys using only filter criteria returns the expected results correctly
+      role: partner
+      checkErrorsOnlyInResponse: true
+      restMethod: post
+      inputTemplate: pms/SearchAPIs/SearchPartnerApiKey/searchPartnerApiKey
+      outputTemplate: pms/SearchAPIs/SearchPartnerApiKey/searchPartnerApiKeyResult
+      input: '{
+    "filters": [
+      {
+        "columnName": "policyApiKey",
+        "type": "unique",
+        "value": "mpolicy_part_auth_api"
+      }
+    ],
+  "pageFetch": "$REMOVE$",
+  "pageStart": "0",
+  "requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+}'
+   Pms_SearchPartnerApiKey_Only_SortCriteria_Smoke:
+      endPoint: /v1/partnermanager/partners/apikey/search
+      uniqueIdentifier: TC_PMS_SearchPartnerApiKey_03
+      description: Validate that searching Partner API Keys using only sort criteria returns results correctly
+      role: partner
+      checkErrorsOnlyInResponse: true
+      restMethod: post
+      inputTemplate: pms/SearchAPIs/SearchPartnerApiKey/searchPartnerApiKey
+      outputTemplate: pms/SearchAPIs/SearchPartnerApiKey/searchPartnerApiKeyResult
+      input: '{
+    "sort": [
+      {
+        "sortField": "isActive",
+        "sortType": "asc"
+      }
+    ],
+  "pageFetch": "$REMOVE$",
+  "pageStart": "0",
+  "requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+}'
+   Pms_SearchPartnerApiKey_Only_Pagination_Criteria_Smoke:
+      endPoint: /v1/partnermanager/partners/apikey/search
+      uniqueIdentifier: TC_PMS_SearchPartnerApiKey_04
+      description: Validate that searching Partner API Keys using only pagination criteria returns results correctly
+      role: partner
+      checkErrorsOnlyInResponse: true
+      restMethod: post
+      inputTemplate: pms/SearchAPIs/SearchPartnerApiKey/searchPartnerApiKey
+      outputTemplate: pms/SearchAPIs/SearchPartnerApiKey/searchPartnerApiKeyResult
+      input: '{
+  "pageFetch": "10",
+  "pageStart": "0",
+  "requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+}'
+   Pms_SearchPartnerApiKey_type_contains_Smoke_asc_sid:
+      endPoint: /v1/partnermanager/partners/apikey/search
+      uniqueIdentifier: TC_PMS_SearchPartnerApiKey_05
+      description: Validate that searching Partner API Keys with type containing a value, sorted ascending by sid returns correct results
+      role: partner
+      checkErrorsOnlyInResponse: true
+      restMethod: post
+      inputTemplate: pms/SearchAPIs/SearchPartnerApiKey/searchPartnerApiKey
+      outputTemplate: pms/SearchAPIs/SearchPartnerApiKey/searchPartnerApiKeyResult
+      input: '{
+    "filters": [
+      {
+        "columnName": "policyApiKey",
+        "type": "unique",
+        "value": "mpolicy_part_auth_api"
+      }
+    ],
+    "sort": [
+      {
+        "sortField": "isActive",
+        "sortType": "asc"
+      }
+    ],
+  "pageFetch": "1",
+  "pageStart": "0",
+  "requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+}'
+   Pms_SearchPartnerApiKey_type_contains_invalid_pagination:
+      endPoint: /v1/partnermanager/partners/apikey/search
+      uniqueIdentifier: TC_PMS_SearchPartnerApiKey_06
+      description: Validate that searching Partner API Keys with type containing a value and invalid pagination parameters returns an appropriate error
+      role: partner
+      restMethod: post
+      inputTemplate: pms/SearchAPIs/SearchPartnerApiKey/searchPartnerApiKey
+      outputTemplate: pms/error
+      input: '{
+    "filters": [
+      {
+        "columnName": "policyApiKey",
+        "type": "contains",
+        "value": "mpolicy_part_auth_api"
+      }
+    ],
+    "sort": [
+      {
+        "sortField": "policyApiKey",
+        "sortType": "asc"
+      }
+    ],
+  "pageFetch": "0",
+  "pageStart": "0",
+  "requesttime": "$TIMESTAMP$",
+  "version": "v1"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS-MSD-313"
+    }
+  ]
+}'
+   Pms_SearchPartnerApiKey_type_contains_invalid_sortField:
+      endPoint: /v1/partnermanager/partners/apikey/search
+      uniqueIdentifier: TC_PMS_SearchPartnerApiKey_07
+      description: Validate that searching Partner API Keys with type containing a value and an invalid sortField returns an appropriate error
+      role: partner
+      restMethod: post
+      inputTemplate: pms/SearchAPIs/SearchPartnerApiKey/searchPartnerApiKey
+      outputTemplate: pms/error
+      input: '{
+    "filters": [
+      {
+        "columnName": "policyApiKey",
+        "type": "contains",
+        "value": "mpolicy_part_auth_api"
+      }
+    ],
+    "sort": [
+      {
+        "sortField": "abcd",
+        "sortType": "asc"
+      }
+    ],
+  "pageFetch": "0",
+  "pageStart": "0",
+  "requesttime": "$TIMESTAMP$",
+  "version": "v1"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS-MSD-357"
+    }
+  ]
+}'
+   Pms_SearchPartnerApiKey_type_contains_invalid_sortType:
+      endPoint: /v1/partnermanager/partners/apikey/search
+      uniqueIdentifier: TC_PMS_SearchPartnerApiKey_08
+      description: Validate that searching Partner API Keys with type containing a value and an invalid sortType returns an appropriate error
+      role: partner
+      restMethod: post
+      inputTemplate: pms/SearchAPIs/SearchPartnerApiKey/searchPartnerApiKey
+      outputTemplate: pms/error
+      input: '{
+    "filters": [
+      {
+        "columnName": "policyApiKey",
+        "type": "contains",
+        "value": "mpolicy_part_auth_api"
+      }
+    ],
+    "sort": [
+      {
+        "sortField": "policyApiKey",
+        "sortType": "abcd"
+      }
+    ],
+  "pageFetch": "0",
+  "pageStart": "0",
+  "requesttime": "$TIMESTAMP$",
+  "version": "v1"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS-MSD-358"
+    }
+  ]
+}'
+   Pms_SearchPartnerApiKey_type_contains_invalid_columnName:
+      endPoint: /v1/partnermanager/partners/apikey/search
+      uniqueIdentifier: TC_PMS_SearchPartnerApiKey_09
+      description: Validate that searching Partner API Keys with type containing a value and an invalid column name returns an appropriate error
+      role: partner
+      restMethod: post
+      inputTemplate: pms/SearchAPIs/SearchPartnerApiKey/searchPartnerApiKey
+      outputTemplate: pms/error
+      input: '{
+    "filters": [
+      {
+        "columnName": "abcd",
+        "type": "contains",
+        "value": "mpolicy_part_auth_api"
+      }
+    ],
+    "sort": [
+      {
+        "sortField": "policyApiKey",
+        "sortType": "asc"
+      }
+    ],
+  "pageFetch": "0",
+  "pageStart": "0",
+  "requesttime": "$TIMESTAMP$",
+  "version": "v1"
+}'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS-MSD-310"
+    }
+  ]
+}'

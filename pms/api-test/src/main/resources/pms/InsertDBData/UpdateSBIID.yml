@@ -1,0 +1,40 @@
+UpdateSBIID:
+   PMS_UpdateSBIID_30_days_Valid_smoke_Pos:
+      endPoint: no endpoint
+      uniqueIdentifier: TC_UpdateSBID_InsertQuery_01
+      description: Validate that the SBI ID is successfully updated with a validity of 30 days when a valid request is submitted
+      role: partnerdevice
+      restMethod: post
+      inputTemplate: pms/InsertDBData/UpdateSBIID
+      outputTemplate: pms/InsertDBData/UpdateSBIIDResult
+      input: '{
+      "id": "$ID:SaveSecureBiometricInterfaceCreateDto_DeviceProvider_AllValid_Smoke_sid_id$"
+}'
+      output: '{
+}'
+   PMS_UpdateSBIID_15_days_Valid_smoke_Pos:
+      endPoint: no endpoint
+      uniqueIdentifier: TC_UpdateSBID_InsertQuery_02
+      description: Validate that the SBI ID is successfully updated with a validity of 15 days when a valid request is submitted
+      role: partnerdevice
+      restMethod: post
+      inputTemplate: pms/InsertDBData/UpdateSBIID15daysSBIExpiry
+      outputTemplate: pms/InsertDBData/UpdateSBIIDResult
+      input: '{
+      "id": "$ID:SaveSecureBiometricInterface_All_Valid_Smoke_sid_id$"
+}'
+      output: '{
+}'
+   PMS_UpdateSBIID_10_days_Valid_smoke_Pos:
+      endPoint: no endpoint
+      uniqueIdentifier: TC_UpdateSBID_InsertQuery_03
+      description: Validate that the SBI ID is successfully updated with a validity of 10 days when a valid request is submitted
+      role: partnerdevice
+      restMethod: post
+      inputTemplate: pms/InsertDBData/UpdateSBIID10daysSBIExpiry
+      outputTemplate: pms/InsertDBData/UpdateSBIIDResult
+      input: '{
+      "id": "$ID:SaveSecureBiometricInterface_Valid_Smoke_sid_id$"
+}'
+      output: '{
+}'

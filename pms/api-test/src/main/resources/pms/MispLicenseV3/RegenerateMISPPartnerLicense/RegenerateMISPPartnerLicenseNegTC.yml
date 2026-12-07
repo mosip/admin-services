@@ -1,0 +1,451 @@
+RegenerateMISPPartnerLicenseNegTC:
+  Pms_RegenerateMISPPartnerLicenseNegTC_Invalid_Access_Token_Neg:
+    endPoint: /v1/partnermanager/misp-licenses/{partnerId}
+    uniqueIdentifier: TC_PMS_RegenerateMISPPartnerLicenseNegTC_01
+    description: Validate that the API returns an error when attempting to regenerate a MISP partner license using an invalid access token
+    role: invalidtoken
+    restMethod: put
+    inputTemplate: pms/MispLicenseV3/RegenerateMISPPartnerLicense/RegenerateMISPPartnerLicense
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.regenerate.misp.license.put",
+      "version": "1.0",
+      "requestTime": "$TIMESTAMP$",
+      "partnerId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_partnerId$",
+      "policyId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_policyId$",
+      "licenseKeyName": "$LICENSE_KEY_NAME$",
+      "expiryDate": "$EXPIRYDATE_10YEARS$"
+}'
+    output: '{
+      "errors": [
+         {
+            "errorCode": "KER-ATH-401"
+         }
+      ]
+}'
+  Pms_RegenerateMISPPartnerLicenseNegTC_with_Invalid_PartnerID_Neg:
+    endPoint: /v1/partnermanager/misp-licenses/{partnerId}
+    uniqueIdentifier: TC_PMS_RegenerateMISPPartnerLicenseNegTC_02
+    description: Validate that the API returns an error when attempting to regenerate a MISP partner license using an invalid partner ID
+    role: partneradmin
+    restMethod: put
+    inputTemplate: pms/MispLicenseV3/RegenerateMISPPartnerLicense/RegenerateMISPPartnerLicense
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.regenerate.misp.license.put",
+      "version": "1.0",
+      "requestTime": "$TIMESTAMP$",
+      "partnerId": "pms-invalid",
+      "policyId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_policyId$",
+      "licenseKeyName": "$LICENSE_KEY_NAME$",
+      "expiryDate": "$EXPIRYDATE_10YEARS$"
+}'
+    output: '{
+      "errors": [
+         {
+            "errorCode": "PMS_MSP_439"
+         }
+      ]
+}'
+  Pms_RegenerateMISPPartnerLicenseNegTC_with_Invalid_PartnerID_Format_Neg:
+    endPoint: /v1/partnermanager/misp-licenses/{partnerId}
+    uniqueIdentifier: TC_PMS_RegenerateMISPPartnerLicenseNegTC_03
+    description: Validate that the API returns an error when attempting to regenerate a MISP partner license using a partner ID with an invalid format
+    role: partneradmin
+    restMethod: put
+    inputTemplate: pms/MispLicenseV3/RegenerateMISPPartnerLicense/RegenerateMISPPartnerLicense
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.regenerate.misp.license.put",
+      "version": "1.0",
+      "requestTime": "$TIMESTAMP$",
+      "partnerId": "pms-@@111555",
+      "policyId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_policyId$",
+      "licenseKeyName": "$LICENSE_KEY_NAME$",
+      "expiryDate": "$EXPIRYDATE_10YEARS$"
+}'
+    output: '{
+      "errors": [
+         {
+            "errorCode": "PMS_MSP_439"
+         }
+      ]
+}'
+  Pms_RegenerateMISPPartnerLicenseNegTC_with_NotApproved_PolicyID_Neg:
+    endPoint: /v1/partnermanager/misp-licenses/{partnerId}
+    uniqueIdentifier: TC_PMS_RegenerateMISPPartnerLicenseNegTC_04
+    description: Validate that the API returns an error when attempting to regenerate a MISP partner license using a policy ID that has not been approved
+    role: partneradmin
+    restMethod: put
+    inputTemplate: pms/MispLicenseV3/RegenerateMISPPartnerLicense/RegenerateMISPPartnerLicense
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.regenerate.misp.license.put",
+      "version": "1.0",
+      "requestTime": "$TIMESTAMP$",
+      "partnerId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_partnerId$",
+      "policyId": "notapproved-policyId",
+      "licenseKeyName": "$LICENSE_KEY_NAME$",
+      "expiryDate": "$EXPIRYDATE_10YEARS$"
+}'
+    output: '{
+      "errors": [
+         {
+            "errorCode": "PMS_MSP_439"
+         }
+      ]
+}'
+  Pms_RegenerateMISPPartnerLicenseNegTC_with_SpecialCharacter_In_PolicyID_Neg:
+    endPoint: /v1/partnermanager/misp-licenses/{partnerId}
+    uniqueIdentifier: TC_PMS_RegenerateMISPPartnerLicenseNegTC_05
+    description: Validate that the API returns an error when attempting to regenerate a MISP partner license using a policy ID containing special characters
+    role: partneradmin
+    restMethod: put
+    inputTemplate: pms/MispLicenseV3/RegenerateMISPPartnerLicense/RegenerateMISPPartnerLicense
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.regenerate.misp.license.put",
+      "version": "1.0",
+      "requestTime": "$TIMESTAMP$",
+      "partnerId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_partnerId$",
+      "policyId": "453@@677",
+      "licenseKeyName": "$LICENSE_KEY_NAME$",
+      "expiryDate": "$EXPIRYDATE_10YEARS$"
+}'
+    output: '{
+      "errors": [
+         {
+            "errorCode": "PMS_MSP_439"
+         }
+      ]
+}'
+  Pms_RegenerateMISPPartnerLicenseNegTC_with_Empty_LicenseKeyName_Neg:
+    endPoint: /v1/partnermanager/misp-licenses/{partnerId}
+    uniqueIdentifier: TC_PMS_RegenerateMISPPartnerLicenseNegTC_06
+    description: Validate that the API returns an error when attempting to regenerate a MISP partner license with an empty license key name
+    role: partneradmin
+    restMethod: put
+    inputTemplate: pms/MispLicenseV3/RegenerateMISPPartnerLicense/RegenerateMISPPartnerLicense
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.regenerate.misp.license.put",
+      "version": "1.0",
+      "requestTime": "$TIMESTAMP$",
+      "partnerId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_partnerId$",
+      "policyId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_policyId$",
+      "licenseKeyName": "",
+      "expiryDate": "$EXPIRYDATE_10YEARS$"
+}'
+    output: '{
+      "errors": [
+         {
+            "errorCode": "PMS_MSP_422"
+         }
+      ]
+}'
+  Pms_RegenerateMISPPartnerLicenseNegTC_with_LicenseKeyName_Exceeding_Max_Length_Neg:
+    endPoint: /v1/partnermanager/misp-licenses/{partnerId}
+    uniqueIdentifier: TC_PMS_RegenerateMISPPartnerLicenseNegTC_07
+    description: Validate that the API returns an error when attempting to regenerate a MISP partner license using a license key name that exceeds the maximum allowed length
+    role: partneradmin
+    restMethod: put
+    inputTemplate: pms/MispLicenseV3/RegenerateMISPPartnerLicense/RegenerateMISPPartnerLicense
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.regenerate.misp.license.put",
+      "version": "1.0",
+      "requestTime": "$TIMESTAMP$",
+      "partnerId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_partnerId$",
+      "policyId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_policyId$",
+      "licenseKeyName": "MISP_API_Automation_License_Key_ThisLicenseKeyNameIsExceedingTheMaximumAllowedLengthWhichIsExpectedToBeLessThanOrEqualToFiftyCharacters_$TIMESTAMP$",
+      "expiryDate": "$EXPIRYDATE_10YEARS$"
+}'
+    output: '{
+      "errors": [
+         {
+            "errorCode": "PMS_MSP_435"
+         }
+      ]
+}'
+  Pms_RegenerateMISPPartnerLicenseNegTC_with_SpecialCharacter_In_LicenseKeyName_Neg:
+    endPoint: /v1/partnermanager/misp-licenses/{partnerId}
+    uniqueIdentifier: TC_PMS_RegenerateMISPPartnerLicenseNegTC_08
+    description: Validate that the API returns an error when attempting to regenerate a MISP partner license using a license key name containing special characters
+    role: partneradmin
+    restMethod: put
+    inputTemplate: pms/MispLicenseV3/RegenerateMISPPartnerLicense/RegenerateMISPPartnerLicense
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.regenerate.misp.license.put",
+      "version": "1.0",
+      "requestTime": "$TIMESTAMP$",
+      "partnerId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_partnerId$",
+      "policyId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_policyId$",
+      "licenseKeyName": "MISP@#%$^&*!_License_Key11",
+      "expiryDate": "$EXPIRYDATE_10YEARS$"
+}'
+    output: '{
+      "errors": [
+         {
+            "errorCode": "PMS_REQUEST_ERROR_007"
+         }
+      ]
+}'
+  Pms_RegenerateMISPPartnerLicenseNegTC_with_Existing_LicenseKeyName_Neg:
+    endPoint: /v1/partnermanager/misp-licenses/{partnerId}
+    uniqueIdentifier: TC_PMS_RegenerateMISPPartnerLicenseNegTC_09
+    description: Validate that the API returns an error when attempting to regenerate a MISP partner license using a license key name that already exists
+    role: partneradmin
+    restMethod: put
+    inputTemplate: pms/MispLicenseV3/RegenerateMISPPartnerLicense/RegenerateMISPPartnerLicense
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.regenerate.misp.license.put",
+      "version": "1.0",
+      "requestTime": "$TIMESTAMP$",
+      "partnerId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_partnerId$",
+      "policyId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_policyId$",
+      "licenseKeyName": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_licenseKeyName$",
+      "expiryDate": "$EXPIRYDATE_10YEARS$"
+}'
+    output: '{
+      "errors": [
+         {
+            "errorCode": "PMS_MSP_424"
+         }
+      ]
+}'
+  Pms_RegenerateMISPPartnerLicenseNegTC_with_ExpiryDate_Less_Than_Current_Date_Neg:
+    endPoint: /v1/partnermanager/misp-licenses/{partnerId}
+    uniqueIdentifier: TC_PMS_RegenerateMISPPartnerLicenseNegTC_10
+    description: Validate that the API returns an error when attempting to regenerate a MISP partner license with an expiry date earlier than the current date
+    role: partneradmin
+    restMethod: put
+    inputTemplate: pms/MispLicenseV3/RegenerateMISPPartnerLicense/RegenerateMISPPartnerLicense
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.regenerate.misp.license.put",
+      "version": "1.0",
+      "requestTime": "$TIMESTAMP$",
+      "partnerId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_partnerId$",
+      "policyId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_policyId$",
+      "licenseKeyName": "$LICENSE_KEY_NAME$",
+      "expiryDate": "2025-09-08"
+}'
+    output: '{
+      "errors": [
+         {
+            "errorCode": "PMS_MSP_425"
+         }
+      ]
+}'
+  Pms_RegenerateMISPPartnerLicenseNegTC_with_Empty_ExpiryDate_Neg:
+    endPoint: /v1/partnermanager/misp-licenses/{partnerId}
+    uniqueIdentifier: TC_PMS_RegenerateMISPPartnerLicenseNegTC_11
+    description: Validate that the API returns an error when attempting to regenerate a MISP partner license with an empty expiry date
+    role: partneradmin
+    restMethod: put
+    inputTemplate: pms/MispLicenseV3/RegenerateMISPPartnerLicense/RegenerateMISPPartnerLicense
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.regenerate.misp.license.put",
+      "version": "1.0",
+      "requestTime": "$TIMESTAMP$",
+      "partnerId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_partnerId$",
+      "policyId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_policyId$",
+      "licenseKeyName": "$LICENSE_KEY_NAME$",
+      "expiryDate": ""
+}'
+    output: '{
+      "errors": [
+         {
+            "errorCode": "PMS_MSP_436"
+         }
+      ]
+}'
+  Pms_RegenerateMISPPartnerLicenseNegTC_with_Missing_LicenseKeyName_Field_Neg:
+    endPoint: /v1/partnermanager/misp-licenses/{partnerId}
+    uniqueIdentifier: TC_PMS_RegenerateMISPPartnerLicenseNegTC_12
+    description: Validate that the API returns an error when attempting to regenerate a MISP partner license with the license key name field missing from the request
+    role: partneradmin
+    restMethod: put
+    inputTemplate: pms/MispLicenseV3/RegenerateMISPPartnerLicense/RegenerateMISPPartnerLicense
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.regenerate.misp.license.put",
+      "version": "1.0",
+      "requestTime": "$TIMESTAMP$",
+      "partnerId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_partnerId$",
+      "policyId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_policyId$",
+      "expiryDate": "$EXPIRYDATE_10YEARS$"
+}'
+    output: '{
+      "errors": [
+         {
+            "errorCode": "PMS_MSP_422"
+         }
+      ]
+}'
+  Pms_RegenerateMISPPartnerLicenseNegTC_with_Missing_ExpiryDate_Field_Neg:
+    endPoint: /v1/partnermanager/misp-licenses/{partnerId}
+    uniqueIdentifier: TC_PMS_RegenerateMISPPartnerLicenseNegTC_13
+    description: Validate that the API returns an error when attempting to regenerate a MISP partner license with the expiry date field missing from the request
+    role: partneradmin
+    restMethod: put
+    inputTemplate: pms/MispLicenseV3/RegenerateMISPPartnerLicense/RegenerateMISPPartnerLicense
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.regenerate.misp.license.put",
+      "version": "1.0",
+      "requestTime": "$TIMESTAMP$",
+      "partnerId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_partnerId$",
+	  "licenseKeyName": "$LICENSE_KEY_NAME$",
+	  "policyId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_policyId$"
+}'
+    output: '{
+      "errors": [
+         {
+            "errorCode": "PMS_MSP_436"
+         }
+      ]
+}'
+  Pms_RegenerateMISPPartnerLicenseNegTC_with_Empty_Request_id_Neg:
+    endPoint: /v1/partnermanager/misp-licenses/{partnerId}
+    uniqueIdentifier: TC_PMS_RegenerateMISPPartnerLicenseNegTC_14
+    description: Validate that the API returns an error when attempting to regenerate a MISP partner license with an empty request ID
+    role: partneradmin
+    restMethod: put
+    inputTemplate: pms/MispLicenseV3/RegenerateMISPPartnerLicense/RegenerateMISPPartnerLicense
+    outputTemplate: pms/error
+    input: '{
+      "id": "",
+      "version": "1.0",
+      "requestTime": "$TIMESTAMP$",
+      "partnerId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_partnerId$",
+	  "licenseKeyName": "$LICENSE_KEY_NAME$",
+	  "policyId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_policyId$",
+      "expiryDate": "$EXPIRYDATE_10YEARS$"
+}'
+    output: '{
+      "errors": [
+         {
+            "errorCode": "PMS_REQUEST_ERROR_002"
+         }
+      ]
+}'
+  Pms_RegenerateMISPPartnerLicenseNegTC_with_Invalid_Request_id_Neg:
+    endPoint: /v1/partnermanager/misp-licenses/{partnerId}
+    uniqueIdentifier: TC_PMS_RegenerateMISPPartnerLicenseNegTC_15
+    description: Validate that the API returns an error when attempting to regenerate a MISP partner license using an invalid request ID
+    role: partneradmin
+    restMethod: put
+    inputTemplate: pms/MispLicenseV3/RegenerateMISPPartnerLicense/RegenerateMISPPartnerLicense
+    outputTemplate: pms/error
+    input: '{
+      "id": "invalid-id",
+      "version": "1.0",
+      "requestTime": "$TIMESTAMP$",
+      "partnerId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_partnerId$",
+	  "licenseKeyName": "$LICENSE_KEY_NAME$",
+	  "policyId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_policyId$",
+      "expiryDate": "$EXPIRYDATE_10YEARS$"
+}'
+    output: '{
+      "errors": [
+         {
+            "errorCode": "PMS_REQUEST_ERROR_002"
+         }
+      ]
+}'
+  Pms_RegenerateMISPPartnerLicenseNegTC_with_Invalid_Version_Neg:
+    endPoint: /v1/partnermanager/misp-licenses/{partnerId}
+    uniqueIdentifier: TC_PMS_RegenerateMISPPartnerLicenseNegTC_16
+    description: Validate that the API returns an error when attempting to regenerate a MISP partner license using an invalid version value
+    role: partneradmin
+    restMethod: put
+    inputTemplate: pms/MispLicenseV3/RegenerateMISPPartnerLicense/RegenerateMISPPartnerLicense
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.regenerate.misp.license.put",
+      "version": "invalid-version",
+      "requestTime": "$TIMESTAMP$",
+      "partnerId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_partnerId$",
+	  "licenseKeyName": "$LICENSE_KEY_NAME$",
+	  "policyId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_policyId$",
+      "expiryDate": "$EXPIRYDATE_10YEARS$"
+}'
+    output: '{
+      "errors": [
+         {
+            "errorCode": "PMS_REQUEST_ERROR_003"
+         }
+      ]
+}'
+  Pms_RegenerateMISPPartnerLicenseNegTC_with_Empty_RequestTime_Neg:
+    endPoint: /v1/partnermanager/misp-licenses/{partnerId}
+    uniqueIdentifier: TC_PMS_RegenerateMISPPartnerLicenseNegTC_17
+    description: Validate that the API returns an error when attempting to regenerate a MISP partner license with an empty request time
+    role: partneradmin
+    restMethod: put
+    inputTemplate: pms/MispLicenseV3/RegenerateMISPPartnerLicense/RegenerateMISPPartnerLicense
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.regenerate.misp.license.put",
+      "version": "1.0",
+      "requestTime": "",
+      "partnerId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_partnerId$",
+	  "licenseKeyName": "$LICENSE_KEY_NAME$",
+	  "policyId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_policyId$",
+      "expiryDate": "$EXPIRYDATE_10YEARS$"
+}'
+    output: '{
+      "errors": [
+         {
+            "errorCode": "PMS_REQUEST_ERROR_004"
+         }
+      ]
+}'
+  Pms_RegenerateMISPPartnerLicenseNegTC_with_Invalid_RequestTime_Neg:
+    endPoint: /v1/partnermanager/misp-licenses/{partnerId}
+    uniqueIdentifier: TC_PMS_RegenerateMISPPartnerLicenseNegTC_18
+    description: Validate that the API returns an error when attempting to regenerate a MISP partner license using an invalid request time
+    role: partneradmin
+    restMethod: put
+    checkOnlyStatusCodeInResponse: true
+    inputTemplate: pms/MispLicenseV3/RegenerateMISPPartnerLicense/RegenerateMISPPartnerLicense
+    outputTemplate: pms/responseCode
+    input: '{
+      "id": "mosip.pms.regenerate.misp.license.put",
+      "version": "1.0",
+      "requestTime": "invalid-requesttime",
+      "partnerId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_partnerId$",
+	  "licenseKeyName": "$LICENSE_KEY_NAME$",
+	  "policyId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_policyId$",
+      "expiryDate": "$EXPIRYDATE_10YEARS$"
+}'
+    output: '{
+      "responseCode": "400"
+}'
+  Pms_RegenerateMISPPartnerLicenseNegTC_with_Missing_RequestTime_Neg:
+    endPoint: /v1/partnermanager/misp-licenses/{partnerId}
+    uniqueIdentifier: TC_PMS_RegenerateMISPPartnerLicenseNegTC_19
+    description: Validate that the API returns an error when attempting to regenerate a MISP partner license with the request time field missing from the request
+    role: partneradmin
+    restMethod: put
+    inputTemplate: pms/MispLicenseV3/RegenerateMISPPartnerLicense/RegenerateMISPPartnerLicense
+    outputTemplate: pms/error
+    input: '{
+      "id": "mosip.pms.regenerate.misp.license.put",
+      "version": "1.0",
+      "partnerId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_partnerId$",
+	  "licenseKeyName": "$LICENSE_KEY_NAME$",
+	  "policyId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_policyId$",
+      "expiryDate": "$EXPIRYDATE_10YEARS$"
+}'
+    output: '{
+      "errors": [
+         {
+            "errorCode": "PMS_REQUEST_ERROR_004"
+         }
+      ]
+}'

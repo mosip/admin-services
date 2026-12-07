@@ -1,0 +1,158 @@
+uploadPartnerCert:
+   Pms_UploadPartnerCert_All_Valid_Smoke_Sid:
+      endPoint: /v1/partnermanager/partners/certificate/upload
+      uniqueIdentifier: TC_PMS_uploadPartnerCert_01
+      description: Validate that uploading a Partner Certificate with all valid inputs including sid is successful
+      role: partnerauth
+      checkErrorsOnlyInResponse: true
+      additionalDependencies: TC_PMS_UploadCACertificate_01, TC_PMS_UploadCACertificate_02
+      restMethod: post
+      inputTemplate: pms/UploadPartnerCert/uploadCert
+      outputTemplate: pms/UploadPartnerCert/uploadCertResult
+      input: '{  
+  "requesttime": "$TIMESTAMP$",
+  "certificateData": "$PARTNERCERT$",
+  "partnerId": "$ID:PartnerSelfRegistration_All_Valid_Smoke_sid_partnerId$",
+  "partnerDomain": "AUTH"
+}'
+      output: ' {
+}'          
+
+   Pms_UploadPartnerCert_uploadCertificateDeviceProvider_All_Valid_Smoke:
+      endPoint: /v1/partnermanager/partners/certificate/upload
+      uniqueIdentifier: TC_PMS_uploadPartnerCert_03
+      description: Validate that uploading a Partner Certificate and Device Provider Certificate with all valid inputs is successful
+      role: partnerdevice
+      checkErrorsOnlyInResponse: true
+      additionalDependencies: TC_PMS_UploadCACertificate_03, TC_PMS_UploadCACertificate_04
+      restMethod: post
+      inputTemplate: pms/UploadPartnerCert/uploadCert
+      outputTemplate: pms/UploadPartnerCert/uploadCertResult
+      input: '{  
+  "requesttime": "$TIMESTAMP$",
+  "certificateData": "$PARTNERCERT$",
+  "partnerId": "$ID:PartnerSelfRegistration_Device_provider_All_Valid_Smoke_sid_partnerId$",
+  "partnerDomain": "DEVICE"
+}'
+      output: ' {
+}'
+
+   Pms_UploadPartnerCert_missing_PartnerDomain_Neg:
+      endPoint: /v1/partnermanager/partners/certificate/upload
+      uniqueIdentifier: TC_PMS_uploadPartnerCert_04
+      description: Validate that uploading a Partner Certificate fails when the Partner Domain is missing      
+      role: partnerauth
+      restMethod: post
+      inputTemplate: pms/UploadPartnerCert/uploadCert
+      outputTemplate: pms/error
+      input: '{  
+  "requesttime": "$TIMESTAMP$",
+  "certificateData": "$PARTNERCERT$",
+  "partnerId": "$ID:PartnerSelfRegistration_All_Valid_Smoke_sid_partnerId$",
+  "partnerDomain": "$REMOVE$"
+}'
+      output: ' {
+  "errors": [
+        {
+            "errorCode": "PMS_COR_001"
+        }
+    ]
+}'
+   Pms_UploadPartnerCert_invalid_certificate_Neg:
+      endPoint: /v1/partnermanager/partners/certificate/upload
+      uniqueIdentifier: TC_PMS_uploadPartnerCert_05
+      description: Validate that uploading a Partner Certificate fails when an invalid certificate is provided
+      role: partnerauth
+      restMethod: post
+      inputTemplate: pms/UploadPartnerCert/uploadCert
+      outputTemplate: pms/error
+      input: '{  
+  "requesttime": "$TIMESTAMP$",
+  "certificateData": "hgftywqgtftfqgd",
+  "partnerId": "$ID:PartnerSelfRegistration_All_Valid_Smoke_sid_partnerId$",
+  "partnerDomain": "AUTH"
+}'
+      output: ' {
+  "errors": [
+        {
+            "errorCode": "KER-KMS-013"
+        }
+    ]
+}'
+   Pms_UploadPartnerCert_invalid_Domain_Neg:
+      endPoint: /v1/partnermanager/partners/certificate/upload
+      uniqueIdentifier: TC_PMS_uploadPartnerCert_06
+      description: Validate that uploading a Partner Certificate fails when an invalid domain is provided  
+      role: partnerauth
+      restMethod: post
+      inputTemplate: pms/UploadPartnerCert/uploadCert
+      outputTemplate: pms/error
+      input: '{  
+  "requesttime": "$TIMESTAMP$",
+  "certificateData": "$PARTNERCERT$",
+  "partnerId": "$ID:PartnerSelfRegistration_All_Valid_Smoke_sid_partnerId$",
+  "partnerDomain": "dht"
+}'
+      output: ' {
+  "errors": [
+        {
+            "errorCode": "KER-PCM-011"
+        }
+    ]
+}'
+   Pms_UploadPartnerCert_UploadAgain_Neg:
+      endPoint: /v1/partnermanager/partners/certificate/upload
+      role: partnerauth
+      uniqueIdentifier: TC_PMS_uploadPartnerCert_07
+      description: Validate that uploading a Partner Certificate again fails when the certificate already exists
+      checkErrorsOnlyInResponse: true
+      additionalDependencies: TC_PMS_createPartnerSelfRegistration_01,TC_PMS_UploadCACertificate_01, TC_PMS_UploadCACertificate_02
+      restMethod: post
+      inputTemplate: pms/UploadPartnerCert/uploadCert
+      outputTemplate: pms/UploadPartnerCert/uploadCertResult
+      input: '{  
+  "requesttime": "$TIMESTAMP$",
+  "certificateData": "$PARTNERCERT$",
+  "partnerId": "$ID:PartnerSelfRegistration_All_Valid_Smoke_sid_partnerId$",
+  "partnerDomain": "AUTH"
+}'
+      output: ' {
+}' 
+
+   Pms_UploadPartnerCert_uploadCertificateFtmProvider_All_Valid_Smoke:
+      endPoint: /v1/partnermanager/partners/certificate/upload
+      uniqueIdentifier: TC_PMS_uploadPartnerCert_08
+      description: Validate that uploading a Partner Certificate and FTM Provider Certificate with all valid inputs is successful
+      role: partnerftm
+      checkErrorsOnlyInResponse: true
+      additionalDependencies: TC_PMS_createPartnerSelfRegistration_07,TC_PMS_UploadCACertificate_08, TC_PMS_UploadCACertificate_09
+      restMethod: post
+      inputTemplate: pms/UploadPartnerCert/uploadCert
+      outputTemplate: pms/UploadPartnerCert/uploadCertResult
+      input: '{  
+  "requesttime": "$TIMESTAMP$",
+  "certificateData": "$PARTNERCERT$",
+  "partnerId": "$ID:PartnerSelfRegistration_Ftm_provider_All_Valid_Smoke_sid_partnerId$",
+  "partnerDomain": "FTM"
+}'
+      output: ' {
+}'
+
+   Pms_UploadPartnerCert_uploadCertificate_For_Device_Provider:
+      endPoint: /v1/partnermanager/partners/certificate/upload
+      uniqueIdentifier: TC_PMS_uploadPartnerCert_09
+      description: Validate that uploading a Partner Certificate and Device Provider Certificate with all valid inputs is successful
+      role: partnerdevicenew
+      checkErrorsOnlyInResponse: true
+      additionalDependencies: TC_PMS_createPartnerSelfRegistration_21,TC_PMS_UploadCACertificate_10, TC_PMS_UploadCACertificate_11
+      restMethod: post
+      inputTemplate: pms/UploadPartnerCert/uploadCert
+      outputTemplate: pms/UploadPartnerCert/uploadCertResult
+      input: '{
+  "requesttime": "$TIMESTAMP$",
+  "certificateData": "$PARTNERCERT$",
+  "partnerId": "$ID:PartnerSelfRegistration_For_Device_provider_sid_partnerId$",
+  "partnerDomain": "DEVICE"
+}'
+      output: ' {
+}'

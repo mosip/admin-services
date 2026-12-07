@@ -1,0 +1,644 @@
+GenerateMISPPartnerLicenseNegativeScenarios:
+   Pms_GenerateMISPPartnerLicenseNegativeScenarios_without_Access_Token:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicenseNegativeScenarios_01
+      description: Validate that generating a MISP partner license fails when no access token is provided
+      role: invalidtoken
+      restMethod: post
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/error
+      input: '{
+        "id": "mosip.pms.misp.generate.license.post",
+        "version": "1.0",
+        "requestTime": "$TIMESTAMP$",
+        "partnerId": "pms-111555",
+        "policyId": "$ID:DefineMISPPolicy_All_Valid_Smoke_pms_sid_id$",
+        "licenseKeyName": "$LICENSE_KEY_NAME$",
+        "expiryDate": "$EXPIRYDATE$"
+}'
+      output: '{
+	  "errors": [
+      {
+       "errorCode": "KER-ATH-401"
+       }
+       ]
+}'
+   Pms_GenerateMISPPartnerLicenseNegativeScenarios_Invalid_RequestID:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicenseNegativeScenarios_02
+      description: Validate that generating a MISP partner license fails when an invalid request ID is provided
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/error
+      input: '{
+        "id": "mosip.pms.misp.generate.license",
+        "version": "1.0",
+        "requestTime": "$TIMESTAMP$",
+        "partnerId": "pms-111555",
+        "policyId": "$ID:DefineMISPPolicy_All_Valid_Smoke_pms_sid_id$",
+        "licenseKeyName": "$LICENSE_KEY_NAME$",
+        "expiryDate": "$EXPIRYDATE$"
+}'
+      output: '{
+	  "errors": [
+      {
+       "errorCode": "PMS_REQUEST_ERROR_002"
+       }
+       ]
+}'
+   Pms_GenerateMISPPartnerLicenseNegativeScenarios_without_RequestID:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicenseNegativeScenarios_03
+      description: Validate that generating a MISP partner license fails when the request ID is not provided
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/error
+      input: '{
+        "id": "$REMOVE$",
+        "version": "1.0",
+        "requestTime": "$TIMESTAMP$",
+        "partnerId": "pms-111555",
+        "policyId": "$ID:DefineMISPPolicy_All_Valid_Smoke_pms_sid_id$",
+        "licenseKeyName": "$LICENSE_KEY_NAME$",
+        "expiryDate": "$EXPIRYDATE$"
+}'
+      output: '{
+	  "errors": [
+      {
+       "errorCode": "PMS_REQUEST_ERROR_002"
+       }
+       ]
+}'
+   Pms_GenerateMISPPartnerLicenseNegativeScenarios_Null_RequestID:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicenseNegativeScenarios_04
+      description: Validate that generating a MISP partner license fails when the request ID is null
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/error
+      input: '{
+        "id": "null",
+        "version": "1.0",
+        "requestTime": "$TIMESTAMP$",
+        "partnerId": "pms-111555",
+        "policyId": "$ID:DefineMISPPolicy_All_Valid_Smoke_pms_sid_id$",
+        "licenseKeyName": "$LICENSE_KEY_NAME$",
+        "expiryDate": "$EXPIRYDATE$"
+}'
+      output: '{
+	  "errors": [
+      {
+       "errorCode": "PMS_REQUEST_ERROR_002"
+       }
+       ]
+}'
+   Pms_GenerateMISPPartnerLicenseNegativeScenarios_Empty_RequestID:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicenseNegativeScenarios_05
+      description: Validate that generating a MISP partner license fails when the request ID is left empty
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/error
+      input: '{
+        "id": " ",
+        "version": "1.0",
+        "requestTime": "$TIMESTAMP$",
+        "partnerId": "pms-111555",
+        "policyId": "$ID:DefineMISPPolicy_All_Valid_Smoke_pms_sid_id$",
+        "licenseKeyName": "$LICENSE_KEY_NAME$",
+        "expiryDate": "$EXPIRYDATE$"
+}'
+      output: '{
+	  "errors": [
+      {
+       "errorCode": "PMS_REQUEST_ERROR_002"
+       }
+       ]
+}'
+   Pms_GenerateMISPPartnerLicenseNegativeScenarios_Invalid_Version:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicenseNegativeScenarios_06
+      description: Validate that generating a MISP partner license fails when an invalid version is provided
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/error
+      input: '{
+        "id": "mosip.pms.misp.generate.license.post",
+        "version": "10",
+        "requestTime": "$TIMESTAMP$",
+        "partnerId": "pms-111555",
+        "policyId": "$ID:DefineMISPPolicy_All_Valid_Smoke_pms_sid_id$",
+        "licenseKeyName": "$LICENSE_KEY_NAME$",
+        "expiryDate": "$EXPIRYDATE$"
+}'
+      output: '{
+	  "errors": [
+      {
+       "errorCode": "PMS_REQUEST_ERROR_003"
+       }
+       ]
+}'
+   Pms_GenerateMISPPartnerLicenseNegativeScenarios_without_Version:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicenseNegativeScenarios_07
+      description: Validate that generating a MISP partner license fails when the version is not provided
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/error
+      input: '{
+        "id": "mosip.pms.misp.generate.license.post",
+        "version": "$REMOVE$",
+        "requestTime": "$TIMESTAMP$",
+        "partnerId": "pms-111555",
+        "policyId": "$ID:DefineMISPPolicy_All_Valid_Smoke_pms_sid_id$",
+        "licenseKeyName": "$LICENSE_KEY_NAME$",
+        "expiryDate": "$EXPIRYDATE$"
+}'
+      output: '{
+	  "errors": [
+      {
+       "errorCode": "PMS_REQUEST_ERROR_003"
+       }
+       ]
+}'
+   Pms_GenerateMISPPartnerLicenseNegativeScenarios_Null_Version:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicenseNegativeScenarios_08
+      description: Validate that generating a MISP partner license fails when the version is set to null
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/error
+      input: '{
+        "id": "mosip.pms.misp.generate.license.post",
+        "version": "null",
+        "requestTime": "$TIMESTAMP$",
+        "partnerId": "pms-111555",
+        "policyId": "$ID:DefineMISPPolicy_All_Valid_Smoke_pms_sid_id$",
+        "licenseKeyName": "$LICENSE_KEY_NAME$",
+        "expiryDate": "$EXPIRYDATE$"
+}'
+      output: '{
+	  "errors": [
+      {
+       "errorCode": "PMS_REQUEST_ERROR_003"
+       }
+       ]
+}'
+   Pms_GenerateMISPPartnerLicenseNegativeScenarios_Version_value1:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicenseNegativeScenarios_09
+      description: Validate that generating a MISP partner license fails when an unsupported version value 1 is provided
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/error
+      input: '{
+        "id": "mosip.pms.misp.generate.license.post",
+        "version": "1",
+        "requestTime": "$TIMESTAMP$",
+        "partnerId": "pms-111555",
+        "policyId": "$ID:DefineMISPPolicy_All_Valid_Smoke_pms_sid_id$",
+        "licenseKeyName": "$LICENSE_KEY_NAME$",
+        "expiryDate": "$EXPIRYDATE$"
+}'
+      output: '{
+	  "errors": [
+      {
+       "errorCode": "PMS_REQUEST_ERROR_003"
+       }
+       ]
+}'
+   Pms_GenerateMISPPartnerLicenseNegativeScenarios_Version_value0:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicenseNegativeScenarios_10
+      description: Validate that generating a MISP partner license fails when an invalid version value 0 is provided
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/error
+      input: '{
+        "id": "mosip.pms.misp.generate.license.post",
+        "version": "0",
+        "requestTime": "$TIMESTAMP$",
+        "partnerId": "pms-111555",
+        "policyId": "$ID:DefineMISPPolicy_All_Valid_Smoke_pms_sid_id$",
+        "licenseKeyName": "$LICENSE_KEY_NAME$",
+        "expiryDate": "$EXPIRYDATE$"
+}'
+      output: '{
+	  "errors": [
+      {
+       "errorCode": "PMS_REQUEST_ERROR_003"
+       }
+       ]
+}'
+   Pms_GenerateMISPPartnerLicenseNegativeScenarios_past_requestTime:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicenseNegativeScenarios_11
+      description: Validate that generating a MISP partner license fails when the request time is set in the past
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/error
+      input: '{
+        "id": "mosip.pms.misp.generate.license.post",
+        "version": "1.0",
+        "requestTime": "2024-10-09T11:33:18.573Z",
+        "partnerId": "pms-111555",
+        "policyId": "$ID:DefineMISPPolicy_All_Valid_Smoke_pms_sid_id$",
+        "licenseKeyName": "$LICENSE_KEY_NAME$",
+        "expiryDate": "$EXPIRYDATE$"
+}'
+      output: '{
+	  "errors": [
+      {
+       "errorCode": "PMS_REQUEST_ERROR_006"
+       }
+       ]
+}'
+   Pms_GenerateMISPPartnerLicenseNegativeScenarios_without_requestTime:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicenseNegativeScenarios_12
+      description: Validate that generating a MISP partner license fails when the request time is not provided
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/error
+      input: '{
+        "id": "mosip.pms.misp.generate.license.post",
+        "version": "1.0",
+        "requestTime": "$REMOVE$",
+        "partnerId": "pms-111555",
+        "policyId": "$ID:DefineMISPPolicy_All_Valid_Smoke_pms_sid_id$",
+        "licenseKeyName": "$LICENSE_KEY_NAME$",
+        "expiryDate": "$EXPIRYDATE$"
+}'
+      output: '{
+	  "errors": [
+      {
+       "errorCode": "PMS_REQUEST_ERROR_004"
+       }
+       ]
+}'
+   Pms_GenerateMISPPartnerLicenseNegativeScenarios_Invalid_partnerId:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicenseNegativeScenarios_13
+      description: Validate that generating a MISP partner license fails when an invalid partner ID is provided
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/error
+      input: '{
+        "id": "mosip.pms.misp.generate.license.post",
+        "version": "1.0",
+        "requestTime": "$TIMESTAMP$",
+        "partnerId": "pmsapiautomation123456",
+        "policyId": "$ID:DefineMISPPolicy_All_Valid_Smoke_pms_sid_id$",
+        "licenseKeyName": "$LICENSE_KEY_NAME$",
+        "expiryDate": "$EXPIRYDATE$"
+}'
+      output: '{
+	  "errors": [
+      {
+       "errorCode": "PMS_MSP_429"
+       }
+       ]
+}'
+   Pms_GenerateMISPPartnerLicenseNegativeScenarios_Empty_partnerId:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicenseNegativeScenarios_14
+      description: Validate that generating a MISP partner license fails when the partner ID is left empty
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/error
+      input: '{
+        "id": "mosip.pms.misp.generate.license.post",
+        "version": "1.0",
+        "requestTime": "$TIMESTAMP$",
+        "partnerId": " ",
+        "policyId": "$ID:DefineMISPPolicy_All_Valid_Smoke_pms_sid_id$",
+        "licenseKeyName": "$LICENSE_KEY_NAME$",
+        "expiryDate": "$EXPIRYDATE$"
+}'
+      output: '{
+	  "errors": [
+      {
+       "errorCode": "PMS_MSP_423"
+       }
+       ]
+}'
+   Pms_GenerateMISPPartnerLicenseNegativeScenarios_null_partnerId:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicenseNegativeScenarios_15
+      description: Validate that generating a MISP partner license fails when the partner ID is set to null
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/error
+      input: '{
+        "id": "mosip.pms.misp.generate.license.post",
+        "version": "1.0",
+        "requestTime": "$TIMESTAMP$",
+        "partnerId": "null",
+        "policyId": "$ID:DefineMISPPolicy_All_Valid_Smoke_pms_sid_id$",
+        "licenseKeyName": "$LICENSE_KEY_NAME$",
+        "expiryDate": "$EXPIRYDATE$"
+}'
+      output: '{
+	  "errors": [
+      {
+       "errorCode": "PMS_MSP_429"
+       }
+       ]
+}'
+   Pms_GenerateMISPPartnerLicenseNegativeScenarios_invalid_LicenseKeyName:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicenseNegativeScenarios_16
+      description: Validate that generating a MISP partner license fails when an invalid license key name is provided
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/error
+      input: '{
+        "id": "mosip.pms.misp.generate.license.post",
+        "version": "1.0",
+        "requestTime": "$TIMESTAMP$",
+        "partnerId": "pms-111555",
+        "policyId": "$ID:DefineMISPPolicy_All_Valid_Smoke_pms_sid_id$",
+        "licenseKeyName": "&^%$$",
+        "expiryDate": "$EXPIRYDATE$"
+}'
+      output: '{
+	  "errors": [
+      {
+       "errorCode": "PMS_REQUEST_ERROR_007"
+       }
+       ]
+}'
+   Pms_GenerateMISPPartnerLicenseNegativeScenarios_Empty_LicenseKeyName:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicenseNegativeScenarios_17
+      description: Validate that generating a MISP partner license fails when the license key name is left empty
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/error
+      input: '{
+        "id": "mosip.pms.misp.generate.license.post",
+        "version": "1.0",
+        "requestTime": "$TIMESTAMP$",
+        "partnerId": "pms-111555",
+        "policyId": "$ID:DefineMISPPolicy_All_Valid_Smoke_pms_sid_id$",
+        "licenseKeyName": " ",
+        "expiryDate": "$EXPIRYDATE$"
+}'
+      output: '{
+	  "errors": [
+      {
+       "errorCode": "PMS_MSP_422"
+       }
+       ]
+}'
+   Pms_GenerateMISPPartnerLicenseNegativeScenarios_Empty_expiryDate:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicenseNegativeScenarios_18
+      description: Validate that generating a MISP partner license fails when the expiry date is left empty
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/error
+      input: '{
+        "id": "mosip.pms.misp.generate.license.post",
+        "version": "1.0",
+        "requestTime": "$TIMESTAMP$",
+        "partnerId": "pms-111555",
+        "policyId": "$ID:DefineMISPPolicy_All_Valid_Smoke_pms_sid_id$",
+        "licenseKeyName": "$LICENSE_KEY_NAME$",
+        "expiryDate": " "
+}'
+      output: '{
+	  "errors": [
+      {
+       "errorCode": "PMS_MSP_436"
+       }
+       ]
+}'
+   Pms_GenerateMISPPartnerLicenseNegativeScenarios_Past_expiryDate:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicenseNegativeScenarios_19
+      description: Validate that generating a MISP partner license fails when the expiry date is set in the past
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/error
+      input: '{
+        "id": "mosip.pms.misp.generate.license.post",
+        "version": "1.0",
+        "requestTime": "$TIMESTAMP$",
+        "partnerId": "$ID:MISPPartnerRegistration_All_Valid_Smoke_reqsid_Sid_partnerId$",
+        "policyId": "$ID:DefineMISPPolicy_All_Valid_Smoke_pms_sid_id$",
+        "licenseKeyName": "$LICENSE_KEY_NAME$",
+        "expiryDate": "2025-10-08"
+}'
+      output: '{
+	  "errors": [
+      {
+       "errorCode": "PMS_MSP_425"
+       }
+       ]
+}'
+   Pms_GenerateMISPPartnerLicenseNegativeScenarios_Today_expiryDate:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicenseNegativeScenarios_27
+      description: Validate that generating a MISP partner license fails when the expiry date is set to today's date
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/error
+      input: '{
+        "id": "mosip.pms.misp.generate.license.post",
+        "version": "1.0",
+        "requestTime": "$TIMESTAMP$",
+        "partnerId": "$ID:MISPPartnerRegistration_All_Valid_Smoke_reqsid_Sid_partnerId$",
+        "policyId": "$ID:DefineMISPPolicy_All_Valid_Smoke_pms_sid_id$",
+        "licenseKeyName": "$LICENSE_KEY_NAME$",
+        "expiryDate": "$DATESTAMP$"
+}'
+      output: '{
+	  "errors": [
+      {
+       "errorCode": "PMS_MSP_425"
+       }
+       ]
+}'
+   Pms_GenerateMISPPartnerLicenseNegativeScenarios_Already_registered_LicenseKeyName:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicenseNegativeScenarios_20
+      description: Validate that generating a MISP partner license fails when the license key name has already been registered
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/error
+      input: '{
+        "id": "mosip.pms.misp.generate.license.post",
+        "version": "1.0",
+        "requestTime": "$TIMESTAMP$",
+        "partnerId": "$ID:MISPPartnerRegistration_All_Valid_Smoke_reqsid_Sid_partnerId$",
+        "policyId": "$ID:DefineMISPPolicy_All_Valid_Smoke_pms_sid_id$",
+        "licenseKeyName": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_licenseKeyName$",
+        "expiryDate": "$EXPIRYDATE$"
+}'
+      output: '{
+	  "errors": [
+      {
+       "errorCode": "PMS_MSP_424"
+       }
+       ]
+}'
+   Pms_GenerateMISPPartnerLicenseNegativeScenarios_With_Invalid_RequestTime_Neg:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicenseNegativeScenarios_21
+      description: Validate that generating a MISP partner license fails when requestTime is provided in an invalid date-time format
+      role: partneradmin
+      restMethod: post
+      checkOnlyStatusCodeInResponse: true
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/responseCode
+      input: '{
+        "id": "mosip.pms.misp.generate.license.post",
+        "version": "1.0",
+        "requestTime": "2026-05-14",
+        "partnerId": "$ID:MISPPartnerRegistration_All_Valid_Smoke_reqsid_Sid_partnerId$",
+        "policyId": "$ID:DefineMISPPolicy_All_Valid_Smoke_pms_sid_id$",
+        "licenseKeyName": "$LICENSE_KEY_NAME$",
+        "expiryDate": "$EXPIRYDATE$"
+}'
+      output: '{
+	  "responseCode": "400"
+}'
+   Pms_GenerateMISPPartnerLicenseNegativeScenarios_With_Invalid_PolicyId_Neg:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicenseNegativeScenarios_22
+      description: Validate that generating a MISP partner license fails when an invalid policyId is provided
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/error
+      input: '{
+        "id": "mosip.pms.misp.generate.license.post",
+        "version": "1.0",
+        "requestTime": "$TIMESTAMP$",
+        "partnerId": "$ID:MISPPartnerRegistration_All_Valid_Smoke_reqsid_Sid_partnerId$",
+        "policyId": "invalid",
+        "licenseKeyName": "$LICENSE_KEY_NAME$",
+        "expiryDate": "$EXPIRYDATE$"
+}'
+      output: '{
+      "errors": [
+        {
+           "errorCode": "PMS_MSP_437"
+        }
+     ]
+}'
+   Pms_GenerateMISPPartnerLicenseNegativeScenarios_With_Invalid_ExpiryDate_Neg:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicenseNegativeScenarios_23
+      description: Validate that generating a MISP partner license fails when expiryDate is provided in an invalid date format
+      role: partneradmin
+      restMethod: post
+      checkOnlyStatusCodeInResponse: true
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/responseCode
+      input: '{
+        "id": "mosip.pms.misp.generate.license.post",
+        "version": "1.0",
+        "requestTime": "$TIMESTAMP$",
+        "partnerId": "$ID:MISPPartnerRegistration_All_Valid_Smoke_reqsid_Sid_partnerId$",
+        "policyId": "$ID:DefineMISPPolicy_All_Valid_Smoke_pms_sid_id$",
+        "licenseKeyName": "$LICENSE_KEY_NAME$",
+        "expiryDate": "invalid"
+}'
+      output: '{
+	  "responseCode": "400"
+}'
+   Pms_GenerateMISPPartnerLicenseNegativeScenarios_NonMispPartnerType_Neg:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicenseNegativeScenarios_24
+      description: Validate that generating a MISP partner license fails when the given partnerId does not belong to a MISP_Partner type partner
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/error
+      input: '{
+        "id": "mosip.pms.misp.generate.license.post",
+        "version": "1.0",
+        "requestTime": "$TIMESTAMP$",
+        "partnerId": "$ID:PartnerSelfRegistration_credentialpartner_All_Valid_Smoke_sid_partnerId$",
+        "policyId": "$REMOVE$",
+        "licenseKeyName": "$LICENSE_KEY_NAME$",
+        "expiryDate": "$EXPIRYDATE$"
+}'
+      output: '{
+	  "errors": [
+      {
+       "errorCode": "PMS_MSP_431"
+       }
+       ]
+}'
+   Pms_GenerateMISPPartnerLicenseNegativeScenarios_Deactivated_Partner_Neg:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicenseNegativeScenarios_25
+      description: Validate that generating a MISP partner license fails when the given partnerId belongs to a deactivated partner
+      role: partneradmin
+      additionalDependencies: TC_PMS_DeactivateMISPPartner_01
+      restMethod: post
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/error
+      input: '{
+        "id": "mosip.pms.misp.generate.license.post",
+        "version": "1.0",
+        "requestTime": "$TIMESTAMP$",
+        "partnerId": "$ID:MISPPartnerRegistration_valid_langcode_Arabic_sid_partnerId$",
+        "policyId": "$REMOVE$",
+        "licenseKeyName": "$LICENSE_KEY_NAME$",
+        "expiryDate": "$EXPIRYDATE$"
+}'
+      output: '{
+	  "errors": [
+      {
+       "errorCode": "PMS_MSP_430"
+       }
+       ]
+}'
+   Pms_GenerateMISPPartnerLicenseNegativeScenarios_With_Unapproved_PartnerPolicy_Neg:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicenseNegativeScenarios_26
+      description: Validate that generating a MISP partner license fails when the policyId exists but has not been approved for the given partner
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/error
+      input: '{
+        "id": "mosip.pms.misp.generate.license.post",
+        "version": "1.0",
+        "requestTime": "$TIMESTAMP$",
+        "partnerId": "$ID:MISPPartnerRegistration_All_Valid_Smoke_reqsid_Sid_partnerId$",
+        "policyId": "$ID:DefinePolicy_All_Valid_Smoke_pms_sid_id$",
+        "licenseKeyName": "$LICENSE_KEY_NAME$",
+        "expiryDate": "$EXPIRYDATE$"
+}'
+      output: '{
+      "errors": [
+        {
+           "errorCode": "PMS_MSP_438"
+        }
+     ]
+}'

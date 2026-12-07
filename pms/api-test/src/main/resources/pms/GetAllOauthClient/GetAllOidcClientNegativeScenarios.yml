@@ -1,0 +1,37 @@
+GetAllOidcClient:
+   Pms_GetAllOidcClient_without_Auth:
+      endPoint: /v1/partnermanager/oauth/client
+      description: Validate that retrieving OIDC clients fails when no authorization token is provided
+      uniqueIdentifier: TC_PMS_GetAllOidcClient_withoutauth_01
+      role: batch
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetAllOidcClient/getAllOidcClient
+      outputTemplate: pms/GetAllOidcClient/getAllOidcClientResult
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "KER-ATH-401"
+       }
+       ]
+}'
+   Pms_GetAllOidcClient_Invalid_Auth:
+      endPoint: /v1/partnermanager/oauth/client
+      description: Validate that retrieving OIDC clients fails when an invalid authorization token is provided
+      uniqueIdentifier: TC_PMS_GetAllOidcClient_invalidauth_02
+      role: regproc
+      checkErrorsOnlyInResponse: true
+      restMethod: get
+      inputTemplate: pms/GetAllOidcClient/getAllOidcClient
+      outputTemplate: pms/GetAllOidcClient/getAllOidcClientResult
+      input: '{
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "KER-ATH-403"
+       }
+       ]
+}'

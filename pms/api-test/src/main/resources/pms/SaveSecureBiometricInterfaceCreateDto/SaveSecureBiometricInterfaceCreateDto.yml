@@ -1,0 +1,255 @@
+SaveSecureBiometricInterfaceCreateDto:
+   Pms_SaveSecureBiometricInterfaceCreateDto_DeviceProvider_AllValid_Smoke_sid:
+      endPoint: /v1/partnermanager/securebiometricinterface
+      role: partnerdevice
+      description: Validate that secure biometric interface details can be created successfully by a device provider with all valid inputs
+      uniqueIdentifier: TC_PMS_createSaveSecureBiometricInterface_01
+      checkErrorsOnlyInResponse: true
+      restMethod: post
+      inputTemplate: pms/SaveSecureBiometricInterfaceCreateDto/SaveSecureBiometricInterfaceCreateDto
+      outputTemplate: pms/SaveSecureBiometricInterfaceCreateDto/SaveSecureBiometricInterfaceCreateDtoResult
+      input: '{
+      	"swBinaryHash": "devicehaadsassh",
+      	"swVersion": "deviceswasdasd",
+      	"swCreateDateTime": "$TIMESTAMP$",
+      	"swExpiryDateTime": "2033-08-22T12:51:07.794Z",
+      	"providerId": "$ID:PartnerSelfRegistration_Device_provider_All_Valid_Smoke_sid_partnerId$"
+
+}'
+      output: '{
+          
+}'
+
+   Pms_SaveSecureBiometricInterface_All_Valid_Smoke_sid:
+      endPoint: /v1/partnermanager/securebiometricinterface
+      role: partner
+      description: Validate that secure biometric interface details can be saved successfully with all valid inputs
+      checkErrorsOnlyInResponse: true
+      restMethod: post
+      uniqueIdentifier: TC_PMS_createSaveSecureBiometricInterface_10
+      inputTemplate: pms/SaveSecureBiometricInterfaceCreateDto/SaveSecureBiometricInterfaceCreateDto
+      outputTemplate: pms/SaveSecureBiometricInterfaceCreateDto/SaveSecureBiometricInterfaceCreateDtoResult
+      input: '{
+    "swBinaryHash": "0",
+    "swCreateDateTime": "$TIMESTAMP$",
+    "swExpiryDateTime": "2033-08-22T12:51:07.794Z",
+    "swVersion": "MO.TD.01",
+    "requesttime": "$TIMESTAMP$",
+    "providerId": "$ID:PartnerSelfRegistration_Device_provider_All_Valid_Smoke_sid_partnerId$"
+  }'
+      output: '{
+    }'
+   Pms_SaveSecureBiometricInterface_Valid_Smoke_sid:
+      endPoint: /v1/partnermanager/securebiometricinterface
+      uniqueIdentifier: TC_PMS_createSaveSecureBiometricInterface_02
+      description: Validate that secure biometric interface details can be saved successfully with valid inputs
+      role: partner
+      checkErrorsOnlyInResponse: true
+      restMethod: post
+      inputTemplate: pms/SaveSecureBiometricInterfaceCreateDto/SaveSecureBiometricInterfaceCreateDto
+      outputTemplate: pms/SaveSecureBiometricInterfaceCreateDto/SaveSecureBiometricInterfaceCreateDtoResult
+      input: '{
+    "swBinaryHash": "0",
+    "swCreateDateTime": "$TIMESTAMP$",
+    "swExpiryDateTime": "2033-08-22T12:51:07.794Z",
+    "swVersion": "MO.TD.02",
+    "requesttime": "$TIMESTAMP$",
+    "providerId": "$ID:PartnerSelfRegistration_Device_provider_All_Valid_Smoke_sid_partnerId$"
+  }'
+      output: '{
+    }'
+    
+   Pms_SaveSecureBiometricInterface_Valid_Smoke_ForReject_sid:
+      endPoint: /v1/partnermanager/securebiometricinterface
+      uniqueIdentifier: TC_PMS_createSaveSecureBiometricInterface_08
+      description: Validate that secure biometric interface details can be saved successfully for the reject flow with valid inputs
+      role: partner
+      checkErrorsOnlyInResponse: true
+      restMethod: post
+      inputTemplate: pms/SaveSecureBiometricInterfaceCreateDto/SaveSecureBiometricInterfaceCreateDto
+      outputTemplate: pms/SaveSecureBiometricInterfaceCreateDto/SaveSecureBiometricInterfaceCreateDtoResult
+      input: '{
+    "swBinaryHash": "0",
+    "swCreateDateTime": "$TIMESTAMP$",
+    "swExpiryDateTime": "2033-08-22T12:51:07.794Z",
+    "swVersion": "MO.TD.03",
+    "requesttime": "$TIMESTAMP$",
+    "providerId": "$ID:PartnerSelfRegistration_Device_provider_All_Valid_Smoke_sid_partnerId$"
+  }'
+      output: '{
+    }'
+    
+   Pms_SaveSecureBiometricInterface_TO_Map_Smoke_sid:
+      endPoint: /v1/partnermanager/securebiometricinterface
+      uniqueIdentifier: TC_PMS_createSaveSecureBiometricInterface_03
+      description: Validate that secure biometric interface details can be saved successfully to enable mapping with valid inputs
+      role: partner
+      checkErrorsOnlyInResponse: true
+      restMethod: post
+      inputTemplate: pms/SaveSecureBiometricInterfaceCreateDto/SaveSecureBiometricInterfaceCreateDto
+      outputTemplate: pms/SaveSecureBiometricInterfaceCreateDto/SaveSecureBiometricInterfaceCreateDtoResult
+      input: '{
+    "swBinaryHash": "0",
+    "swCreateDateTime": "$TIMESTAMP$",
+    "swExpiryDateTime": "2033-08-22T12:51:07.794Z",
+    "swVersion": "MO.TD.04",
+    "requesttime": "$TIMESTAMP$",
+    "providerId": "$ID:PartnerSelfRegistration_Device_provider_All_Valid_Smoke_sid_partnerId$"
+  }'
+      output: '{
+    }'
+    
+   Pms_SaveSecureBiometricInterface_Valid_ForDeactivate_sid:
+      endPoint: /v1/partnermanager/securebiometricinterface
+      uniqueIdentifier: TC_PMS_createSaveSecureBiometricInterface_09
+      description: Validate that secure biometric interface details can be saved successfully for deactivation with valid inputs
+      role: partner
+      checkErrorsOnlyInResponse: true
+      restMethod: post
+      inputTemplate: pms/SaveSecureBiometricInterfaceCreateDto/SaveSecureBiometricInterfaceCreateDto
+      outputTemplate: pms/SaveSecureBiometricInterfaceCreateDto/SaveSecureBiometricInterfaceCreateDtoResult
+      input: '{
+    "swBinaryHash": "0",
+    "swCreateDateTime": "$TIMESTAMP$",
+    "swExpiryDateTime": "2033-08-22T12:51:07.794Z",
+    "swVersion": "MO.TD.05",
+    "requesttime": "$TIMESTAMP$",
+    "providerId": "$ID:PartnerSelfRegistration_Device_provider_All_Valid_Smoke_sid_partnerId$"
+  }'
+      output: '{
+    }'
+    
+   Pms_SaveSecureBiometricInterface_dublicate_swVersion_Neg:
+      endPoint: /v1/partnermanager/securebiometricinterface
+      uniqueIdentifier: TC_PMS_createSaveSecureBiometricInterface_04
+      description: Validate that saving secure biometric interface fails when a duplicate software version is provided
+      role: partner
+      restMethod: post
+      inputTemplate: pms/SaveSecureBiometricInterfaceCreateDto/SaveSecureBiometricInterfaceCreateDto
+      outputTemplate: pms/error
+      input: '{
+    "swBinaryHash": "0",
+    "swCreateDateTime": "$TIMESTAMP$",
+    "swExpiryDateTime": "2033-08-22T12:51:07.794Z",
+    "swVersion": "MO.TD.01",
+    "requesttime": "$TIMESTAMP$",
+    "providerId": "$ID:PartnerSelfRegistration_Device_provider_All_Valid_Smoke_sid_partnerId$"
+  }'
+      output: '{
+      "errors": [
+    {
+      "errorCode": "PMS_AUT_512"
+    }
+  ]
+    }'
+    
+   Pms_SaveSecureBiometricInterface_Missing_swVersion_Neg:
+      endPoint: /v1/partnermanager/securebiometricinterface
+      uniqueIdentifier: TC_PMS_createSaveSecureBiometricInterface_05
+      description: Validate that saving secure biometric interface fails when the software version is missing
+      role: partner
+      restMethod: post
+      inputTemplate: pms/SaveSecureBiometricInterfaceCreateDto/SaveSecureBiometricInterfaceCreateDto
+      outputTemplate: pms/error
+      input: '{
+    "swBinaryHash": "0",
+    "swCreateDateTime": "$TIMESTAMP$",
+    "swExpiryDateTime": "2222-12-30T08:23:57.986Z",
+    "swVersion": "$REMOVE$",
+    "requesttime": "$TIMESTAMP$",
+    "providerId": "$ID:PartnerSelfRegistration_Device_provider_All_Valid_Smoke_sid_partnerId$"
+  }'
+      output: '{
+      "errors": [
+    {
+      "errorCode": "PMS_COR_001"
+    }
+  ]
+    }'
+
+    
+   Pms_SaveSecureBiometricInterface_Missing_partnerId_Neg:
+      endPoint: /v1/partnermanager/securebiometricinterface
+      uniqueIdentifier: TC_PMS_createSaveSecureBiometricInterface_06
+      description: Validate that saving secure biometric interface fails when the partner ID is missing
+      role: partner
+      restMethod: post
+      inputTemplate: pms/SaveSecureBiometricInterfaceCreateDto/SaveSecureBiometricInterfaceCreateDto
+      outputTemplate: pms/error
+      input: '{
+    "swBinaryHash": "0",
+    "swCreateDateTime": "$TIMESTAMP$",
+    "swExpiryDateTime": "2222-12-30T08:23:57.986Z",
+    "swVersion": "MO.TD.01",
+    "requesttime": "$TIMESTAMP$",
+    "providerId": "$REMOVE$"
+  }'
+      output: '{
+      "errors": [
+    {
+      "errorCode": "PMS_COR_001"
+    }
+  ]
+    }'
+    
+   Pms_SaveSecureBiometricInterface_SpaceVal_partnerId_Neg:
+      endPoint: /v1/partnermanager/securebiometricinterface
+      uniqueIdentifier: TC_PMS_createSaveSecureBiometricInterface_07
+      description: Validate that saving secure biometric interface fails when the partner ID contains only spaces
+      role: partner
+      restMethod: post
+      inputTemplate: pms/SaveSecureBiometricInterfaceCreateDto/SaveSecureBiometricInterfaceCreateDto
+      outputTemplate: pms/error
+      input: '{
+    "swBinaryHash": "0",
+    "swCreateDateTime": "$TIMESTAMP$",
+    "swExpiryDateTime": "2033-08-22T12:51:07.794Z",
+    "swVersion": "MO.TD.01",
+    "requesttime": "$TIMESTAMP$",
+    "providerId": "pms- 111998"
+  }'
+      output: '{
+      "errors": [
+    {
+      "errorCode": "PMS_AUT_002"
+    }
+  ]
+    }'
+   Pms_SaveSecureBiometricInterfaceCreateDto_DeviceProvider_With_FTMPartner_Smoke_sid:
+      endPoint: /v1/partnermanager/securebiometricinterface
+      uniqueIdentifier: TC_PMS_createSaveSecureBiometricInterface_11
+      description: Validate that a device provider can create secure biometric interface details successfully when associated with an FTM partner
+      role: partnerdevice
+      checkErrorsOnlyInResponse: true
+      restMethod: post
+      inputTemplate: pms/SaveSecureBiometricInterfaceCreateDto/SaveSecureBiometricInterfaceCreateDto
+      outputTemplate: pms/SaveSecureBiometricInterfaceCreateDto/SaveSecureBiometricInterfaceCreateDtoResult
+      input: '{
+    "swBinaryHash": "sbi_ftmpartner_hash",
+    "swCreateDateTime": "$TIMESTAMP$",
+    "swExpiryDateTime": "2033-08-22T12:51:07.794Z",
+    "swVersion": "sbi_ftmpartner_version",
+    "providerId": "$ID:PartnerSelfRegistration_Ftm_provider_All_Valid_Smoke_sid_partnerId$"
+  }'
+      output: '{      
+    }'
+   Pms_SaveSecureBiometricInterface_For_Not_Approved_SbiId_sid:
+      endPoint: /v1/partnermanager/securebiometricinterface
+      uniqueIdentifier: TC_PMS_createSaveSecureBiometricInterface_12
+      role: partner
+      description: Validate that secure biometric interface details can be saved successfully with all valid inputs
+      checkErrorsOnlyInResponse: true
+      restMethod: post
+      uniqueIdentifier: TC_PMS_createSaveSecureBiometricInterface_12
+      inputTemplate: pms/SaveSecureBiometricInterfaceCreateDto/SaveSecureBiometricInterfaceCreateDto
+      outputTemplate: pms/SaveSecureBiometricInterfaceCreateDto/SaveSecureBiometricInterfaceCreateDtoResult
+      input: '{
+    "swBinaryHash": "0",
+    "swCreateDateTime": "$TIMESTAMP$",
+    "swExpiryDateTime": "2033-08-22T12:51:07.794Z",
+    "swVersion": "MO.TD.01",
+    "requesttime": "$TIMESTAMP$",
+    "providerId": "$ID:PartnerSelfRegistration_For_Device_provider_sid_partnerId$"
+  }'
+      output: '{
+    }'

@@ -1,0 +1,163 @@
+UpdateDeviceDetail:
+   Pms_ServiceToUpdateDeviceDetail_All_Valid_Smoke:
+      endPoint: /v1/partnermanager/devicedetail
+      uniqueIdentifier: TC_PMS_createServiceToUpdateDeviceDetail_01
+      description: Validate that device details are successfully updated with all valid inputs
+      role: partner
+      checkErrorsOnlyInResponse: true
+      restMethod: put
+      inputTemplate: pms/device/makeAndModel/update/updateDeviceDetail
+      outputTemplate: pms/device/makeAndModel/update/updateDeviceDetailResult
+      input: '{
+    "deviceProviderId": "Tech-123",
+    "deviceSubTypeCode": "Slap",
+    "deviceTypeCode": "Finger",
+    "id": "$ID:ServiceToSaveDeviceDetail_All_Valid_Smoke_sid_id$",
+    "isActive": true,
+    "isItForRegistrationDevice": true,
+    "make": "abcdef",
+    "model": "FRO90000",
+    "partnerOrganizationName": "Techno",
+    "requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+  }'
+
+   Pms_ServiceToUpdateDeviceDetail_afterReject_All_Valid_Smoke:
+      endPoint: /v1/partnermanager/devicedetail
+      uniqueIdentifier: TC_PMS_createServiceToUpdateDeviceDetail_02
+      description: Validate that device details are successfully updated after rejection with all valid inputs
+      role: partner
+      checkErrorsOnlyInResponse: true
+      restMethod: put
+      inputTemplate: pms/device/makeAndModel/update/updateDeviceDetail
+      outputTemplate: pms/device/makeAndModel/update/updateDeviceDetailResult
+      input: '{
+    "deviceProviderId": "Tech-123",
+    "deviceSubTypeCode": "Single",
+    "deviceTypeCode": "Finger",
+    "id": "$ID:ServiceToSaveDeviceDetail_sameMakeModelType_All_Valid_Smoke_sid_id$",
+    "isActive": true,
+    "isItForRegistrationDevice": true,
+    "make": "abcdef",
+    "model": "FRO90000",
+    "partnerOrganizationName": "Techno",
+    "requesttime": "$TIMESTAMP$"
+}'
+      output: '{
+  }'
+
+   Pms_ServiceToUpdateDeviceDetail_Missing_InputParameter_DeviceId:
+      endPoint: /v1/partnermanager/devicedetail
+      uniqueIdentifier: TC_PMS_createServiceToUpdateDeviceDetail_03
+      description: Validate that device detail update fails when the deviceId input parameter is missing
+      role: partner
+      restMethod: put
+      inputTemplate: pms/device/makeAndModel/update/updateDeviceDetail
+      outputTemplate: pms/error
+      input: '{
+    "deviceProviderId": "Tech-123",
+    "deviceSubTypeCode": "Slab",
+    "deviceTypeCode": "Finger",
+    "id": "$REMOVE$",
+    "isActive": true,
+    "isItForRegistrationDevice": true,
+    "make": "abcde",
+    "model": "FRO90000",
+    "partnerOrganizationName": "Techno",
+    "requesttime": "$TIMESTAMP$"
+  }'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS_COR_001"
+    }
+  ]
+}'
+
+
+
+   Pms_ServiceToUpdateDeviceDetail_Missing_InputParameter_deviceProviderId:
+      endPoint: /v1/partnermanager/devicedetail
+      uniqueIdentifier: TC_PMS_createServiceToUpdateDeviceDetail_04
+      description: Validate that device detail update fails when the deviceProviderId input parameter is missing
+      role: partner
+      restMethod: put
+      inputTemplate: pms/device/makeAndModel/update/updateDeviceDetail
+      outputTemplate: pms/error
+      input: '{
+    "deviceProviderId": "$REMOVE$",
+    "deviceSubTypeCode": "Slab",
+    "deviceTypeCode": "Finger",
+    "id": "$ID:ServiceToSaveDeviceDetail_All_Valid_Smoke_sid_id$",
+    "isActive": true,
+    "isItForRegistrationDevice": true,
+    "make": "abcde",
+    "model": "FRO90000",
+    "partnerOrganizationName": "Techno",
+    "requesttime": "$TIMESTAMP$"
+  }'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS_AUT_001"
+    }
+  ]
+}'
+
+
+   Pms_ServiceToUpdateDeviceDetail_Missing_InputParameter_deviceSubTypeCode:
+      endPoint: /v1/partnermanager/devicedetail
+      uniqueIdentifier: TC_PMS_createServiceToUpdateDeviceDetail_05
+      description: Validate that device detail update fails when the deviceSubTypeCode input parameter is missing
+      role: partner
+      restMethod: put
+      inputTemplate: pms/device/makeAndModel/update/updateDeviceDetail
+      outputTemplate: pms/error
+      input: '{
+    "deviceProviderId": "Tech-123",
+    "deviceSubTypeCode": "$REMOVE$",
+    "deviceTypeCode": "Finger",
+    "id": "$ID:ServiceToSaveDeviceDetail_All_Valid_Smoke_sid_id$",
+    "isActive": true,
+    "isItForRegistrationDevice": true,
+    "make": "abcde",
+    "model": "FRO90000",
+    "partnerOrganizationName": "Techno",
+    "requesttime": "$TIMESTAMP$"
+  }'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS_COR_001"
+    }
+  ]
+}'
+
+   Pms_ServiceToUpdateDeviceDetail_Missing_InputParameter_deviceTypeCode:
+      endPoint: /v1/partnermanager/devicedetail
+      uniqueIdentifier: TC_PMS_createServiceToUpdateDeviceDetail_06
+      description: Validate that device detail update fails when the deviceTypeCode input parameter is missing
+      role: partner
+      restMethod: put
+      inputTemplate: pms/device/makeAndModel/update/updateDeviceDetail
+      outputTemplate: pms/error
+      input: '{
+    "deviceProviderId": "Tech-123",
+    "deviceSubTypeCode": "Slab",
+    "deviceTypeCode": "$REMOVE$",
+    "id": "$ID:ServiceToSaveDeviceDetail_All_Valid_Smoke_sid_id$",
+    "isActive": true,
+    "isItForRegistrationDevice": true,
+    "make": "abcde",
+    "model": "FRO90000",
+    "partnerOrganizationName": "Techno",
+    "requesttime": "$TIMESTAMP$"
+  }'
+      output: '{
+   "errors": [
+    {
+      "errorCode": "PMS_COR_001"
+    }
+  ]
+}'

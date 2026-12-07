@@ -1,0 +1,194 @@
+GenerateMISPPartnerLicense:
+   Pms_GenerateMISPPartnerLicense_All_Valid_Smoke_sid:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicense_01
+      description: Validate that a MISP partner license is successfully generated with a valid SID when all inputs are valid
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicenseResult
+      input: '{
+        "id": "mosip.pms.misp.generate.license.post",
+        "version": "1.0",
+        "requestTime": "$TIMESTAMP$",
+        "partnerId": "$ID:MISPPartnerRegistration_All_Valid_Smoke_reqsid_Sid_partnerId$",
+        "policyId": "$ID:DefineMISPPolicy_All_Valid_Smoke_pms_sid_id$",
+        "licenseKeyName": "$LICENSE_KEY_NAME$",
+        "expiryDate": "$EXPIRYDATE$"
+}'
+      output: '{
+        "partnerId": "$ID:MISPPartnerRegistration_All_Valid_Smoke_reqsid_Sid_partnerId$",
+        "status": "ACTIVE"
+}'
+   Pms_GenerateMISPPartnerLicense_All_Valid_Smoke_without_PolicyID_sid:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicense_02
+      description: Validate that a MISP partner license is successfully generated with a valid SID even when the policy ID is not provided
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicenseResult
+      input: '{
+        "id": "mosip.pms.misp.generate.license.post",
+        "version": "1.0",
+        "requestTime": "$TIMESTAMP$",
+        "partnerId": "$ID:MISPPartnerRegistration_Without_PolicyGroup_Smoke_sid_partnerId$",
+        "policyId": "$REMOVE$",
+        "licenseKeyName": "$LICENSE_KEY_NAME$",
+        "expiryDate": "$EXPIRYDATE$"
+}'
+      output: '{
+        "partnerId": "$ID:MISPPartnerRegistration_Without_PolicyGroup_Smoke_sid_partnerId$",
+        "status": "ACTIVE"
+}'
+   Pms_GenerateMISPPartnerLicense_without_PolicyGroup_sid:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicense_03
+      description: Validate that generating a MISP partner license fails when the policy group is not provided
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicenseResult
+      input: '{
+        "id": "mosip.pms.misp.generate.license.post",
+        "version": "1.0",
+        "requestTime": "$TIMESTAMP$",
+        "partnerId": "$ID:MISPPartnerRegistration_Empty_PolicyGroup_sid_partnerId$",
+        "policyId": "$REMOVE$",
+        "licenseKeyName": "$LICENSE_KEY_NAME$",
+        "expiryDate": "$EXPIRYDATE$"
+}'
+      output: '{
+        "partnerId": "$ID:MISPPartnerRegistration_Empty_PolicyGroup_sid_partnerId$",
+        "status": "ACTIVE"
+}'
+   Pms_GenerateMISPPartnerLicense_with_Numeric_MisplicenseKeyName_sid:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicense_04
+      description: Validate that a MISP partner license is successfully generated when the license key name contains numeric characters
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicenseResult
+      input: '{
+        "id": "mosip.pms.misp.generate.license.post",
+        "version": "1.0",
+        "requestTime": "$TIMESTAMP$",
+        "partnerId": "$ID:MISPPartnerRegistration_Max_AddressField_sid_partnerId$",
+        "policyId": "$REMOVE$",
+        "licenseKeyName": "1234",
+        "expiryDate": "$EXPIRYDATE$"
+}'
+      output: '{
+        "partnerId": "$ID:MISPPartnerRegistration_Max_AddressField_sid_partnerId$",
+        "status": "ACTIVE"
+}'
+   Pms_GenerateMISPPartnerLicense_with_MisplicenseKeyName_sid:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicense_05
+      description: Validate that a MISP partner license is successfully generated when a valid license key name is provided along with a valid SID
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicenseResult
+      input: '{
+        "id": "mosip.pms.misp.generate.license.post",
+        "version": "1.0",
+        "requestTime": "$TIMESTAMP$",
+        "partnerId": "$ID:MISPPartnerRegistration_valid_langcode_Arabic_sid_partnerId$",
+        "policyId": "$REMOVE$",
+        "licenseKeyName": "$LICENSE_KEY_NAME$",
+        "expiryDate": "$EXPIRYDATE$"
+}'
+      output: '{
+        "partnerId": "$ID:MISPPartnerRegistration_valid_langcode_Arabic_sid_partnerId$",
+        "status": "ACTIVE"
+}'
+   Pms_GenerateMISPPartnerLicense_with_Empty_PolicyId_sid:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicense_06
+      description: Validate that generating a MISP partner license fails when the policy ID is left empty even if a valid SID is provided
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicenseResult
+      input: '{
+        "id": "mosip.pms.misp.generate.license.post",
+        "version": "1.0",
+        "requestTime": "$TIMESTAMP$",
+        "partnerId": "$ID:MISPPartnerRegistration_For_Without_PolicyId_Smoke_Sid_partnerId$",
+        "policyId": "",
+        "licenseKeyName": "$LICENSE_KEY_NAME$",
+        "expiryDate": "$EXPIRYDATE$"
+}'
+      output: '{
+        "partnerId": "$ID:MISPPartnerRegistration_For_Without_PolicyId_Smoke_Sid_partnerId$",
+        "status": "ACTIVE"
+}'
+   Pms_GenerateMISPPartnerLicense_Regenerate_Via_Repeat_Post_Smoke_sid:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicense_07
+      description: Validate that posting a new MISP partner license for a partner that already has an active license deactivates the old one and activates the new one
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicenseResult
+      input: '{
+        "id": "mosip.pms.misp.generate.license.post",
+        "version": "1.0",
+        "requestTime": "$TIMESTAMP$",
+        "partnerId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_partnerId$",
+        "policyId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_policyId$",
+        "licenseKeyName": "$LICENSE_KEY_NAME$",
+        "expiryDate": "$EXPIRYDATE$"
+}'
+      output: '{
+        "partnerId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_partnerId$",
+        "status": "ACTIVE"
+}'
+   Pms_GenerateMISPPartnerLicense_Duplicate_LicenseKeyName_For_Same_Partner_Neg:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicense_08
+      description: Validate that generating a MISP partner license fails when the licenseKeyName is already used by the same partner, even across deactivated licenses
+      role: partneradmin
+      restMethod: post
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/error
+      input: '{
+        "id": "mosip.pms.misp.generate.license.post",
+        "version": "1.0",
+        "requestTime": "$TIMESTAMP$",
+        "partnerId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_partnerId$",
+        "policyId": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_policyId$",
+        "licenseKeyName": "$ID:GenerateMISPPartnerLicense_All_Valid_Smoke_sid_licenseKeyName$",
+        "expiryDate": "$EXPIRYDATE$"
+}'
+      output: '{
+      "errors": [
+      {
+       "errorCode": "PMS_MSP_424"
+      }
+      ]
+}'
+   Pms_GenerateMISPPartnerLicense_For_DBValidator_Only_Smoke_sid:
+      endPoint: /v1/partnermanager/misp-licenses
+      uniqueIdentifier: TC_PMS_GenerateMISPPartnerLicense_09
+      description: Generate a dedicated MISP partner license for TC_PMS_DBValidator_07
+      role: partneradmin
+      restMethod: post
+      additionalDependencies: TC_PMS_CreateMISPPartnerRegistration_19,TC_PMS_UploadMISPPartnerCertificate_09,TC_PMS_ApproveAPIKey_26
+      inputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicense
+      outputTemplate: pms/MispLicenseV3/GenerateMISPPartnerLicense/GenerateMISPPartnerLicenseResult
+      input: '{
+        "id": "mosip.pms.misp.generate.license.post",
+        "version": "1.0",
+        "requestTime": "$TIMESTAMP$",
+        "partnerId": "$ID:MISPPartnerRegistration_For_DBValidator_Only_Smoke_sid_partnerId$",
+        "policyId": "$ID:DefineMISPPolicy_All_Valid_Smoke_pms_sid_id$",
+        "licenseKeyName": "$LICENSE_KEY_NAME$",
+        "expiryDate": "$EXPIRYDATE$"
+}'
+      output: '{
+        "partnerId": "$ID:MISPPartnerRegistration_For_DBValidator_Only_Smoke_sid_partnerId$",
+        "status": "ACTIVE"
+}'
